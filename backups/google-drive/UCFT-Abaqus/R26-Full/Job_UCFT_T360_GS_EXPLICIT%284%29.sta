@@ -1,0 +1,931 @@
+Abaqus/Explicit 3DEXPERIENCE R2019x              DATE 18-7ÔÂ-2026  TIME 20:40:36
+-------------------------------------------------------------------------------
+ PREPROCESSOR WARNING MESSAGES
+-------------------------------------------------------------------------------
+
+
+***WARNING: There are 3 warning messages in the data (.dat) file.  Please
+            check the data file for possible errors in the input file.
+
+
+
+***WARNING: Nodes of one or more embedded elements are participating in tie
+            constraint. Tie constraint on these nodes is removed.
+
+-------------------------------------------------------------------------------
+           DOMAIN DECOMPOSITION INFORMATION
+-------------------------------------------------------------------------------
+
+
+     DOMAIN 1 HAS 1460 ELEMENTS AND 2258 NODES with WEIGHT 5.0011
+
+     DOMAIN 2 HAS 1456 ELEMENTS AND 2065 NODES with WEIGHT 4.9990
+
+     DOMAIN 3 HAS 1345 ELEMENTS AND 2255 NODES with WEIGHT 4.9986
+
+     DOMAIN 4 HAS 1440 ELEMENTS AND 2415 NODES with WEIGHT 5.0000
+
+     DOMAIN 5 HAS 1249 ELEMENTS AND 1758 NODES with WEIGHT 4.9988
+
+     DOMAIN 6 HAS 1376 ELEMENTS AND 1893 NODES with WEIGHT 5.0011
+
+     DOMAIN 7 HAS 1455 ELEMENTS AND 2297 NODES with WEIGHT 5.0002
+
+     DOMAIN 8 HAS 1246 ELEMENTS AND 1694 NODES with WEIGHT 4.9997
+
+     DOMAIN 9 HAS 1397 ELEMENTS AND 2176 NODES with WEIGHT 4.9991
+
+     DOMAIN 10 HAS 1393 ELEMENTS AND 2166 NODES with WEIGHT 5.0011
+
+     DOMAIN 11 HAS 1422 ELEMENTS AND 2238 NODES with WEIGHT 5.0012
+
+     DOMAIN 12 HAS 1237 ELEMENTS AND 1667 NODES with WEIGHT 5.0003
+
+     DOMAIN 13 HAS 1480 ELEMENTS AND 2565 NODES with WEIGHT 5.0005
+
+     DOMAIN 14 HAS 1259 ELEMENTS AND 1775 NODES with WEIGHT 5.0005
+
+     DOMAIN 15 HAS 1434 ELEMENTS AND 2112 NODES with WEIGHT 4.9988
+
+     DOMAIN 16 HAS 1245 ELEMENTS AND 1712 NODES with WEIGHT 4.9997
+
+     DOMAIN 17 HAS 1442 ELEMENTS AND 2410 NODES with WEIGHT 5.0003
+
+     DOMAIN 18 HAS 1410 ELEMENTS AND 2050 NODES with WEIGHT 5.0008
+
+     DOMAIN 19 HAS 1362 ELEMENTS AND 2289 NODES with WEIGHT 4.9992
+
+     DOMAIN 20 HAS 1464 ELEMENTS AND 2393 NODES with WEIGHT 5.0000
+
+
+-------------------------------------------------------------------------------
+ MODEL INFORMATION (IN GLOBAL X-Y COORDINATES)
+-------------------------------------------------------------------------------
+
+   Total mass (unscaled) in model = 0.97878
+   Center of mass of model (based on unscaled mass) = (-1.945881E-04,-1.765676E-02, 1.499766E+03)
+
+    Moments of Inertia :
+                 About Center of Mass              About Origin
+      I(XX)          7.556146E+05                  2.957192E+06
+      I(YY)          1.029512E+06                  3.231090E+06
+      I(ZZ)          2.884506E+05                  2.884506E+05
+      I(XY)         -2.719444E-03                 -2.722806E-03
+      I(YZ)         -1.241385E+03                 -1.215466E+03
+      I(ZX)         -2.059725E+02                 -2.056868E+02
+
+-------------------------------------------------------------------------------
+ STABLE TIME INCREMENT INFORMATION
+-------------------------------------------------------------------------------
+
+
+  The stable time increment estimate for each element is based on
+  linearization about the initial state. The stable time increment estimates
+  do not account for mass scaling.
+
+
+   Initial time increment = 8.45488E-07
+
+   Statistics for all elements:
+      Mean = 2.21813E-06
+      Standard deviation = 2.06361E-06
+
+   Most critical elements:
+    Element number   Rank    Time increment   Increment ratio
+    (Instance name)
+   ----------------------------------------------------------
+         317          1       8.454879E-07      1.000000E+00
+    PART-27-1-LIN-3-1
+         317          2       8.454927E-07      9.999943E-01
+    PART-27-1-LIN-2-1-1
+         295          3       8.454971E-07      9.999892E-01
+    PART-27-1-LIN-3-1
+         317          4       8.454973E-07      9.999889E-01
+    PART-27-1-LIN-2-1-LIN-5-1
+         317          5       8.454975E-07      9.999887E-01
+    PART-27-1-LIN-4-1
+         317          6       8.454991E-07      9.999868E-01
+    PART-27-1-LIN-2-1-LIN-4-1
+         317          7       8.454998E-07      9.999860E-01
+    PART-27-1-LIN-2-1-LIN-5-1-LIN-2-1
+         295          8       8.455014E-07      9.999841E-01
+    PART-27-1-LIN-4-1
+         295          9       8.455027E-07      9.999826E-01
+    PART-27-1-LIN-2-1-LIN-5-1
+         295         10       8.455044E-07      9.999806E-01
+    PART-27-1-LIN-2-1-1
+
+
+  Instance name for the most critical element will be printed if the critical
+  element changes or at the beginning of a new page.
+
+
+-------------------------------------------------------------------------------
+
+  INFORMATION REGARDING INITIAL CONTACT OVERCLOSURES FOR NEWLY DEFINED GENERAL
+  CONTACT INTERACTIONS IN STEP 1
+
+-------------------------------------------------------------------------------
+
+***WARNING: 19 slave nodes are pinched between tied surfaces. This is most
+            likely a modeling error and should be corrected before continuing
+            the analysis. To help identify the pinched nodes the nset
+            WarnNodePinchedTiedSurf has been created. Check the message file
+            for more detailed information.
+
+
+  Abaqus/Explicit will attempt to resolve 1648 initial node-face
+  overclosure(s).
+
+
+  Maximum initial overclosure for node-face contact is 1.46885E-02 at node
+  4585 of instance C-S-SHELL-1 and face S5 of element 6206 of instance C-C-3.
+
+
+  Abaqus/Explicit will attempt to resolve 13 initial edge-edge overclosure(s).
+
+
+  Maximum initial overclosure for edge-edge contact is 2.18391E-04 between the
+  edge defined by nodes 808 and 807 of instance C-C-3 and the edge defined by
+  nodes 79 and 742 of instance C-S-SHELL-1
+
+
+  Maximum initial contact adjustment is: 1.46904E-02 at node 4585 of instance
+  C-S-SHELL-1.
+
+
+  379 node-face overclosure(s) left unresolved and will be stored as offsets.
+  To help identify the nodes involved in the overclosures a node set
+  InfoNodeUnresolvInitOver has been created. Check the message file for more
+  detailed information.
+
+
+  Maximum unresolved overclosure is 7.90691E-03 at node 1345 of instance C-C-3
+  and face SPOS of element 4417 of instance C-S-SHELL-1.
+
+
+  12 edge-edge overclosure(s) left unresolved and will be stored as offsets.
+  To help identify the nodes involved in the overclosures a node set
+  InfoNodeUnresolvInitOver has been created. Check the message file for more
+  detailed information.
+
+
+  Maximum unresolved overclosure is 2.18391E-04 between the edge defined by
+  nodes 808 and 807 of instance C-C-3 and the edge defined by nodes 79 and 742
+  of instance C-S-SHELL-1
+
+
+  More detailed information on initial overclosures can be found in the
+  message (.msg) file.
+
+
+***NOTE: You can view the deformed configuration due to the resolution of
+         initial overclosures.  In increment 0, draw the deformed shape or
+         draw a symbol plot of vector displacements.
+
+------------------------------------------------------------------------------
+
+
+  -----------------------------------------------------------------------------
+  ---
+
+
+  INFORMATION REGARDING INITIAL CONTACT PAIR OVERCLOSURES THAT Abaqus/Explicit
+
+
+  WILL ATTEMPT TO RESOLVE WITH STRAIN-FREE ADJUSTMENTS TO POSITIONS OF
+  DEFORMABLE
+
+
+  SLAVE NODES Step   1
+
+
+  -----------------------------------------------------------------------------
+  ---
+
+
+
+  Maximum overclosure between surface ASSEMBLY_CP-56-PART-25-1-LIN-3-1-LIN-2-1
+  and surface ASSEMBLY_CP-56-PART-27-1-LIN-5-1-LIN-2-1 is 5.36455E-02.
+
+
+Maximum adjustment for initial overclosure is: 4.98619E-02 at node 16 of instance PART-27-1-LIN-5-1-LIN-2-1.
+
+
+***NOTE: You can view the deformed configuration due to the resolution of
+         initial overclosures.  In increment 0, draw the deformed shape or
+         draw a symbol plot of vector displacements.
+
+
+More detailed overclosure adjustment information can be found in the message file.
+
+
+  -----------------------------------------------------------------------------
+  ---
+
+
+  INFORMATION REGARDING UNRESOLVED INITIAL CONTACT PAIR OVERCLOSURES FOR
+
+
+  SLAVE NODES Step   1
+
+
+  -----------------------------------------------------------------------------
+  ---
+
+
+
+***WARNING: For contact pairs that are not tied, unresolved initial
+            overclosures will result in initial accelerations on the order of
+            the penetration distance divided by the time increment squared,
+            which can lead to significant mesh distortion. These overclosures
+            can be avoided by user adjustment of the mesh.
+
+
+  Maximum overclosure between surface ASSEMBLY_CP-56-PART-25-1-LIN-3-1-LIN-2-1
+  and surface ASSEMBLY_CP-56-PART-27-1-LIN-5-1-LIN-2-1 is 5.65592E-10.
+
+
+
+
+  -----------------------------------------------------------------------------
+  ---
+
+
+  INFORMATION REGARDING INITIAL CONTACT PAIR OVERCLOSURES THAT Abaqus/Explicit
+
+
+  WILL ATTEMPT TO RESOLVE WITH STRAIN-FREE ADJUSTMENTS TO POSITIONS OF
+  DEFORMABLE
+
+
+  SLAVE NODES Step   1
+
+
+  -----------------------------------------------------------------------------
+  ---
+
+
+
+  Maximum overclosure between surface ASSEMBLY_CP-48-PART-25-1-LIN-3-1 and
+  surface ASSEMBLY_CP-48-PART-27-1-LIN-5-1 is 7.74359E-02.
+
+
+Maximum adjustment for initial overclosure is: 7.74359E-02 at node 204 of instance PART-27-1-LIN-5-1.
+
+
+***NOTE: You can view the deformed configuration due to the resolution of
+         initial overclosures.  In increment 0, draw the deformed shape or
+         draw a symbol plot of vector displacements.
+
+
+More detailed overclosure adjustment information can be found in the message file.
+
+
+  -----------------------------------------------------------------------------
+  ---
+
+
+  INFORMATION REGARDING UNRESOLVED INITIAL CONTACT PAIR OVERCLOSURES FOR
+
+
+  SLAVE NODES Step   1
+
+
+  -----------------------------------------------------------------------------
+  ---
+
+
+
+***WARNING: For contact pairs that are not tied, unresolved initial
+            overclosures will result in initial accelerations on the order of
+            the penetration distance divided by the time increment squared,
+            which can lead to significant mesh distortion. These overclosures
+            can be avoided by user adjustment of the mesh.
+
+
+  Maximum overclosure between surface ASSEMBLY_CP-48-PART-25-1-LIN-3-1 and
+  surface ASSEMBLY_CP-48-PART-27-1-LIN-5-1 is 1.84502E-09.
+
+
+
+
+  -----------------------------------------------------------------------------
+  ---
+
+
+  INFORMATION REGARDING INITIAL CONTACT PAIR OVERCLOSURES THAT Abaqus/Explicit
+
+
+  WILL ATTEMPT TO RESOLVE WITH STRAIN-FREE ADJUSTMENTS TO POSITIONS OF
+  DEFORMABLE
+
+
+  SLAVE NODES Step   1
+
+
+  -----------------------------------------------------------------------------
+  ---
+
+
+
+  Maximum overclosure between surface ASSEMBLY_CP-47-PART-25-1-LIN-2-1 and
+  surface ASSEMBLY_CP-47-PART-27-1-LIN-4-1 is 5.17989E-02.
+
+
+Maximum adjustment for initial overclosure is: 4.85497E-02 at node 66 of instance PART-27-1-LIN-4-1.
+
+
+***NOTE: You can view the deformed configuration due to the resolution of
+         initial overclosures.  In increment 0, draw the deformed shape or
+         draw a symbol plot of vector displacements.
+
+
+More detailed overclosure adjustment information can be found in the message file.
+
+
+  -----------------------------------------------------------------------------
+  ---
+
+
+  INFORMATION REGARDING UNRESOLVED INITIAL CONTACT PAIR OVERCLOSURES FOR
+
+
+  SLAVE NODES Step   1
+
+
+  -----------------------------------------------------------------------------
+  ---
+
+
+
+***WARNING: For contact pairs that are not tied, unresolved initial
+            overclosures will result in initial accelerations on the order of
+            the penetration distance divided by the time increment squared,
+            which can lead to significant mesh distortion. These overclosures
+            can be avoided by user adjustment of the mesh.
+
+
+  Maximum overclosure between surface ASSEMBLY_CP-47-PART-25-1-LIN-2-1 and
+  surface ASSEMBLY_CP-47-PART-27-1-LIN-4-1 is 5.76620E-10.
+
+
+
+
+  -----------------------------------------------------------------------------
+  ---
+
+
+  INFORMATION REGARDING INITIAL CONTACT PAIR OVERCLOSURES THAT Abaqus/Explicit
+
+
+  WILL ATTEMPT TO RESOLVE WITH STRAIN-FREE ADJUSTMENTS TO POSITIONS OF
+  DEFORMABLE
+
+
+  SLAVE NODES Step   1
+
+
+  -----------------------------------------------------------------------------
+  ---
+
+
+
+  Maximum overclosure between surface ASSEMBLY_CP-55-PART-25-2-LIN-3-1-LIN-2-1
+  and surface ASSEMBLY_CP-55-PART-27-1-LIN-2-1-LIN-5-1-LIN-2- is 5.23002E-02.
+
+
+Maximum adjustment for initial overclosure is: 4.76908E-02 at node 51 of instance PART-27-1-LIN-2-1-LIN-5-1-LIN-2-1.
+
+
+***NOTE: You can view the deformed configuration due to the resolution of
+         initial overclosures.  In increment 0, draw the deformed shape or
+         draw a symbol plot of vector displacements.
+
+
+More detailed overclosure adjustment information can be found in the message file.
+
+
+  -----------------------------------------------------------------------------
+  ---
+
+
+  INFORMATION REGARDING UNRESOLVED INITIAL CONTACT PAIR OVERCLOSURES FOR
+
+
+  SLAVE NODES Step   1
+
+
+  -----------------------------------------------------------------------------
+  ---
+
+
+
+***WARNING: For contact pairs that are not tied, unresolved initial
+            overclosures will result in initial accelerations on the order of
+            the penetration distance divided by the time increment squared,
+            which can lead to significant mesh distortion. These overclosures
+            can be avoided by user adjustment of the mesh.
+
+
+  Maximum overclosure between surface ASSEMBLY_CP-55-PART-25-2-LIN-3-1-LIN-2-1
+  and surface ASSEMBLY_CP-55-PART-27-1-LIN-2-1-LIN-5-1-LIN-2- is 1.27329E-11.
+
+
+
+
+  -----------------------------------------------------------------------------
+  ---
+
+
+  INFORMATION REGARDING INITIAL CONTACT PAIR OVERCLOSURES THAT Abaqus/Explicit
+
+
+  WILL ATTEMPT TO RESOLVE WITH STRAIN-FREE ADJUSTMENTS TO POSITIONS OF
+  DEFORMABLE
+
+
+  SLAVE NODES Step   1
+
+
+  -----------------------------------------------------------------------------
+  ---
+
+
+
+  Maximum overclosure between surface ASSEMBLY_CP-50-PART-25-2-LIN-3-1 and
+  surface ASSEMBLY_CP-50-PART-27-1-LIN-2-1-LIN-5-1 is 0.12508.
+
+
+Maximum adjustment for initial overclosure is: 0.10716 at node 51 of instance PART-27-1-LIN-2-1-LIN-5-1.
+
+
+***NOTE: You can view the deformed configuration due to the resolution of
+         initial overclosures.  In increment 0, draw the deformed shape or
+         draw a symbol plot of vector displacements.
+
+
+More detailed overclosure adjustment information can be found in the message file.
+
+
+  -----------------------------------------------------------------------------
+  ---
+
+
+  INFORMATION REGARDING INITIAL CONTACT PAIR OVERCLOSURES THAT Abaqus/Explicit
+
+
+  WILL ATTEMPT TO RESOLVE WITH STRAIN-FREE ADJUSTMENTS TO POSITIONS OF
+  DEFORMABLE
+
+
+  SLAVE NODES Step   1
+
+
+  -----------------------------------------------------------------------------
+  ---
+
+
+
+  Maximum overclosure between surface ASSEMBLY_CP-49-PART-25-2-LIN-2-1 and
+  surface ASSEMBLY_CP-49-PART-27-1-LIN-2-1-LIN-4-1 is 7.08282E-02.
+
+
+Maximum adjustment for initial overclosure is: 5.84767E-02 at node 51 of instance PART-27-1-LIN-2-1-LIN-4-1.
+
+
+***NOTE: You can view the deformed configuration due to the resolution of
+         initial overclosures.  In increment 0, draw the deformed shape or
+         draw a symbol plot of vector displacements.
+
+
+More detailed overclosure adjustment information can be found in the message file.
+
+
+  -----------------------------------------------------------------------------
+  ---
+
+
+  INFORMATION REGARDING UNRESOLVED INITIAL CONTACT PAIR OVERCLOSURES FOR
+
+
+  SLAVE NODES Step   1
+
+
+  -----------------------------------------------------------------------------
+  ---
+
+
+
+***WARNING: For contact pairs that are not tied, unresolved initial
+            overclosures will result in initial accelerations on the order of
+            the penetration distance divided by the time increment squared,
+            which can lead to significant mesh distortion. These overclosures
+            can be avoided by user adjustment of the mesh.
+
+
+  Maximum overclosure between surface ASSEMBLY_CP-49-PART-25-2-LIN-2-1 and
+  surface ASSEMBLY_CP-49-PART-27-1-LIN-2-1-LIN-4-1 is 8.13088E-10.
+
+
+
+
+  -----------------------------------------------------------------------------
+  ---
+
+
+  INFORMATION REGARDING INITIAL CONTACT PAIR OVERCLOSURES THAT Abaqus/Explicit
+
+
+  WILL ATTEMPT TO RESOLVE WITH STRAIN-FREE ADJUSTMENTS TO POSITIONS OF
+  DEFORMABLE
+
+
+  SLAVE NODES Step   1
+
+
+  -----------------------------------------------------------------------------
+  ---
+
+
+
+  Maximum overclosure between surface ASSEMBLY_CP-45-PART-25-1 and surface
+  ASSEMBLY_CP-45-PART-27-1-LIN-3-1 is 4.48565E-02.
+
+
+Maximum adjustment for initial overclosure is: 4.29425E-02 at node 7 of instance PART-27-1-LIN-3-1.
+
+
+***NOTE: You can view the deformed configuration due to the resolution of
+         initial overclosures.  In increment 0, draw the deformed shape or
+         draw a symbol plot of vector displacements.
+
+
+More detailed overclosure adjustment information can be found in the message file.
+
+
+  -----------------------------------------------------------------------------
+  ---
+
+
+  INFORMATION REGARDING UNRESOLVED INITIAL CONTACT PAIR OVERCLOSURES FOR
+
+
+  SLAVE NODES Step   1
+
+
+  -----------------------------------------------------------------------------
+  ---
+
+
+
+***WARNING: For contact pairs that are not tied, unresolved initial
+            overclosures will result in initial accelerations on the order of
+            the penetration distance divided by the time increment squared,
+            which can lead to significant mesh distortion. These overclosures
+            can be avoided by user adjustment of the mesh.
+
+
+  Maximum overclosure between surface ASSEMBLY_CP-45-PART-25-1 and surface
+  ASSEMBLY_CP-45-PART-27-1-LIN-3-1 is 1.10890E-09.
+
+
+
+
+  -----------------------------------------------------------------------------
+  ---
+
+
+  INFORMATION REGARDING INITIAL CONTACT PAIR OVERCLOSURES THAT Abaqus/Explicit
+
+
+  WILL ATTEMPT TO RESOLVE WITH STRAIN-FREE ADJUSTMENTS TO POSITIONS OF
+  DEFORMABLE
+
+
+  SLAVE NODES Step   1
+
+
+  -----------------------------------------------------------------------------
+  ---
+
+
+
+  Maximum overclosure between surface ASSEMBLY_CP-51-PART-25-1-LIN-2-1-1 and
+  surface ASSEMBLY_CP-51-PART-27-1-LIN-2-1-1 is 8.25582E-02.
+
+
+
+  Maximum overclosure between surface ASSEMBLY_CP-52-PART-25-1-LIN-3-1-1 and
+  surface ASSEMBLY_CP-52-PART-27-1 is 4.55380E-02.
+
+
+Maximum adjustment for initial overclosure is: 8.01248E-02 at node 224 of instance PART-27-1-LIN-2-1-1.
+
+
+***NOTE: You can view the deformed configuration due to the resolution of
+         initial overclosures.  In increment 0, draw the deformed shape or
+         draw a symbol plot of vector displacements.
+
+
+More detailed overclosure adjustment information can be found in the message file.
+
+
+  -----------------------------------------------------------------------------
+  ---
+
+
+  INFORMATION REGARDING UNRESOLVED INITIAL CONTACT PAIR OVERCLOSURES FOR
+
+
+  SLAVE NODES Step   1
+
+
+  -----------------------------------------------------------------------------
+  ---
+
+
+
+***WARNING: For contact pairs that are not tied, unresolved initial
+            overclosures will result in initial accelerations on the order of
+            the penetration distance divided by the time increment squared,
+            which can lead to significant mesh distortion. These overclosures
+            can be avoided by user adjustment of the mesh.
+
+
+  Maximum overclosure between surface ASSEMBLY_CP-51-PART-25-1-LIN-2-1-1 and
+  surface ASSEMBLY_CP-51-PART-27-1-LIN-2-1-1 is 1.10253E-09.
+
+
+
+  Maximum overclosure between surface ASSEMBLY_CP-52-PART-25-1-LIN-3-1-1 and
+  surface ASSEMBLY_CP-52-PART-27-1 is 3.53339E-10.
+
+
+
+
+  -----------------------------------------------------------------------------
+  ---
+
+
+  INFORMATION REGARDING INITIAL CONTACT PAIR OVERCLOSURES THAT Abaqus/Explicit
+
+
+  WILL ATTEMPT TO RESOLVE WITH STRAIN-FREE ADJUSTMENTS TO POSITIONS OF
+  DEFORMABLE
+
+
+  SLAVE NODES Step   1
+
+
+  -----------------------------------------------------------------------------
+  ---
+
+
+
+  Maximum overclosure between surface ASSEMBLY_CP-46-PART-25-2 and surface
+  ASSEMBLY_CP-46-PART-27-1-LIN-2-1-LIN-3-1 is 7.06277E-02.
+
+
+Maximum adjustment for initial overclosure is: 5.84195E-02 at node 16 of instance PART-27-1-LIN-2-1-LIN-3-1.
+
+
+***NOTE: You can view the deformed configuration due to the resolution of
+         initial overclosures.  In increment 0, draw the deformed shape or
+         draw a symbol plot of vector displacements.
+
+
+More detailed overclosure adjustment information can be found in the message file.
+
+
+  -----------------------------------------------------------------------------
+  ---
+
+
+  INFORMATION REGARDING UNRESOLVED INITIAL CONTACT PAIR OVERCLOSURES FOR
+
+
+  SLAVE NODES Step   1
+
+
+  -----------------------------------------------------------------------------
+  ---
+
+
+
+***WARNING: For contact pairs that are not tied, unresolved initial
+            overclosures will result in initial accelerations on the order of
+            the penetration distance divided by the time increment squared,
+            which can lead to significant mesh distortion. These overclosures
+            can be avoided by user adjustment of the mesh.
+
+
+  Maximum overclosure between surface ASSEMBLY_CP-46-PART-25-2 and surface
+  ASSEMBLY_CP-46-PART-27-1-LIN-2-1-LIN-3-1 is 4.15866E-10.
+
+
+
+
+  -----------------------------------------------------------------------------
+  ---
+
+
+  INFORMATION REGARDING INITIAL CONTACT PAIR OVERCLOSURES THAT Abaqus/Explicit
+
+
+  WILL ATTEMPT TO RESOLVE WITH STRAIN-FREE ADJUSTMENTS TO POSITIONS OF
+  DEFORMABLE
+
+
+  SLAVE NODES Step   1
+
+
+  -----------------------------------------------------------------------------
+  ---
+
+
+
+  Maximum overclosure between surface ASSEMBLY_CP-53-PART-25-2-LIN-2-1-1 and
+  surface ASSEMBLY_CP-53-PART-27-1-LIN-2-1-LIN-2-1 is 0.12483.
+
+
+Maximum adjustment for initial overclosure is: 0.10710 at node 16 of instance PART-27-1-LIN-2-1-LIN-2-1.
+
+
+***NOTE: You can view the deformed configuration due to the resolution of
+         initial overclosures.  In increment 0, draw the deformed shape or
+         draw a symbol plot of vector displacements.
+
+
+More detailed overclosure adjustment information can be found in the message file.
+
+
+  -----------------------------------------------------------------------------
+  ---
+
+
+  INFORMATION REGARDING UNRESOLVED INITIAL CONTACT PAIR OVERCLOSURES FOR
+
+
+  SLAVE NODES Step   1
+
+
+  -----------------------------------------------------------------------------
+  ---
+
+
+
+***WARNING: For contact pairs that are not tied, unresolved initial
+            overclosures will result in initial accelerations on the order of
+            the penetration distance divided by the time increment squared,
+            which can lead to significant mesh distortion. These overclosures
+            can be avoided by user adjustment of the mesh.
+
+
+  Maximum overclosure between surface ASSEMBLY_CP-53-PART-25-2-LIN-2-1-1 and
+  surface ASSEMBLY_CP-53-PART-27-1-LIN-2-1-LIN-2-1 is 9.21318E-10.
+
+
+
+
+  -----------------------------------------------------------------------------
+  ---
+
+
+  INFORMATION REGARDING INITIAL CONTACT PAIR OVERCLOSURES THAT Abaqus/Explicit
+
+
+  WILL ATTEMPT TO RESOLVE WITH STRAIN-FREE ADJUSTMENTS TO POSITIONS OF
+  DEFORMABLE
+
+
+  SLAVE NODES Step   1
+
+
+  -----------------------------------------------------------------------------
+  ---
+
+
+
+  Maximum overclosure between surface ASSEMBLY_CP-54-PART-25-2-LIN-3-1-1 and
+  surface ASSEMBLY_CP-54-PART-27-1-LIN-2-1 is 5.21883E-02.
+
+
+Maximum adjustment for initial overclosure is: 4.76686E-02 at node 16 of instance PART-27-1-LIN-2-1.
+
+
+***NOTE: You can view the deformed configuration due to the resolution of
+         initial overclosures.  In increment 0, draw the deformed shape or
+         draw a symbol plot of vector displacements.
+
+
+More detailed overclosure adjustment information can be found in the message file.
+
+Abaqus/Explicit 3DEXPERIENCE R2019x              DATE 18-7ÔÂ-2026  TIME 20:40:40
+
+The single precision Abaqus/Explicit executable will be used in this analysis.
+
+The model has been decomposed into 20 domains.
+Domain level parallelization will be used with 20 processors.
+
+-------------------------------------------------------------------------------
+ SOLUTION PROGRESS
+-------------------------------------------------------------------------------
+
+ STEP 1  ORIGIN 0.0000
+
+  Total memory used for step 1 is approximately 143.2 megabytes.
+  Element by element stable time estimation algorithm will be used.
+  Scaling factor:  1.0000
+  Variable mass scaling factor at zero increment: 1.0000
+              STEP     TOTAL       CPU      STABLE    CRITICAL    KINETIC      TOTAL    PERCENT
+INCREMENT     TIME      TIME      TIME   INCREMENT     ELEMENT     ENERGY     ENERGY  CHNG MASS
+        0  0.000E+00 0.000E+00  00:00:00 1.439E-06        1694  0.000E+00  3.019E-03  1.067E+01
+INSTANCE WITH CRITICAL ELEMENT: GS_LOAD-1
+ODB Field Frame Number      0 of    100 requested intervals at increment zero.
+ODB Field Frame Number      0 of     20 requested intervals at increment zero.
+
+***WARNING: THE ANALYSIS NEEDS AN EXTREMELY LARGE NUMBER OF INCREMENTS (MORE
+            THAN 2,000,000). CHECK THE PROPERTIES OF THE MOST CRITICAL
+            ELEMENTS AND THE DATA FILE FOR WARNING MESSAGES.
+
+
+***WARNING: THE ANALYSIS MAY NEED A LARGE NUMBER OF INCREMENTS (MORE THAN
+            300000), AND IT MAY BE AFFECTED BY ROUND-OFF ERRORS. RUNNING THE
+            DOUBLE PRECISION EXECUTABLE IS RECOMMENDED.
+
+
+***WARNING:  Step  1, Increment   229:    1 material point(s) failed to
+            converge in the material constitutive routines.
+
+
+***ERROR: The Abaqus time increment has become negative?? = -3.52669E-04
+
+
+***ERROR: Excessive incremental rotation of element number 1967 of instance
+          GS_FIX-1.
+
+
+***ERROR: Excessive incremental rotation of element number 1968 of instance
+          GS_FIX-1.
+
+
+***ERROR: Excessive incremental rotation of element number 1975 of instance
+          GS_FIX-1.
+
+
+***ERROR: Excessive incremental rotation of element number 1976 of instance
+          GS_FIX-1.
+
+
+***WARNING: In element 2018 of instance GS_FIX-1 the ratio of deformation
+            speed to wave speed is 53003. at increment 396. See the message
+            file for further information.
+
+
+***ERROR: Excessive incremental rotation of element number 1959 of instance
+          GS_FIX-1.
+
+
+***ERROR: Excessive incremental rotation of element number 1960 of instance
+          GS_FIX-1.
+
+
+***WARNING: In element 1960 of instance GS_FIX-1 the ratio of deformation
+            speed to wave speed is 0.36330 at increment 396. See the message
+            file for further information.
+
+
+***ERROR: There are a total of 6 elements with excessive rotations
+
+
+***ERROR: The ratio of deformation speed to wave speed exceeds 1.0000 in at
+          least one element. This usually indicates an error with the model
+          definition. Additional diagnostic information may be found in the
+          message file.
+
+
+***ERROR: The fatal error will generate a new field output in the last
+          increment. All variables applicable to the current procedure and
+          material type(s) will be written to the output database.
+
+      397  5.429E-04 5.429E-04  00:00:01 1.000E-14        1968  1.346E+13  1.957E+13  1.067E+01
+INSTANCE WITH CRITICAL ELEMENT: GS_FIX-1
+A special ODB Field Frame with all relevant variables was written at     5.429E-04
+
+SUMMARY FOR STEP 1
+
+
+   The maximum number of points that failed to converge in the material
+  constitutive routines was       3 in increment     249.
+
+
+  The material constitutive routines failed to converge in 30 increments.
+
+  EXPLICIT EXECUTABLE TIME SUMMARY
+    USER TIME (SEC)      =   2.1000
+    SYSTEM TIME (SEC)    =  0.50000
+    WALLCLOCK TIME (SEC) =          3
+
+  THE ANALYSIS HAS NOT BEEN COMPLETED
+

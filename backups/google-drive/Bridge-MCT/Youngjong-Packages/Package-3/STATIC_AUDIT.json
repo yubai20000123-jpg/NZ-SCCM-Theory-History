@@ -1,0 +1,111 @@
+{
+  "checks": [
+    {
+      "path": "/mnt/data/Youngjong_先缆后梁_临时地锚五级体系转换/Youngjong_CableFirst_15Stages_SELFWEIGHT_ONLY.mct",
+      "stages": 15,
+      "original_elements": 2092,
+      "extra_temp_ties": 20,
+      "nodes": 1382,
+      "original_nodes": 1362,
+      "temporary_earth_anchor_nodes": 20,
+      "final_active_elements": 2092,
+      "deactivated_tie_groups": 5,
+      "source_initial_axial_force_entries": 1648
+    },
+    {
+      "path": "/mnt/data/Youngjong_先缆后梁_临时地锚五级体系转换/Youngjong_CableFirst_16Stages_LC02_LC03_TEST.mct",
+      "stages": 16,
+      "original_elements": 2092,
+      "extra_temp_ties": 20,
+      "nodes": 1382,
+      "original_nodes": 1362,
+      "temporary_earth_anchor_nodes": 20,
+      "final_active_elements": 2092,
+      "deactivated_tie_groups": 5,
+      "source_initial_axial_force_entries": 1648
+    }
+  ],
+  "source": "/mnt/data/Youngjong_施工阶段_字段修复_V4/Youngjong_2092_CS_ERECTION_LOADGROUP_FIXED_V3_STAGE6_V4.mct",
+  "source_sha256": "7c5e4141dbaaa1a511b952e8a63b476ceecda1a09ef30e9bcacd69430b02ae6e",
+  "original_element_types": {
+    "BEAM": 1930,
+    "TRUSS": 162
+  },
+  "physical_categories": {
+    "Tower": 192,
+    "Girder": 1738,
+    "Main cable": 84,
+    "Hangers": 78
+  },
+  "new_assembly_group_counts": {
+    "CS_TOWER": 192,
+    "CS_END_BLOCK": 172,
+    "CS_SIDE_OUT": 292,
+    "CS_SIDE_IN": 312,
+    "CS_MAIN_01": 208,
+    "CS_MAIN_02": 182,
+    "CS_MAIN_03": 208,
+    "CS_MAIN_04": 182,
+    "CS_MAIN_05": 78,
+    "CS_CLOSURE": 104,
+    "CS_MAIN_CABLE": 84,
+    "CS_HANGER_END_BLOCK": 4,
+    "CS_HANGER_SIDE_OUT": 12,
+    "CS_HANGER_SIDE_IN": 16,
+    "CS_HANGER_MAIN_01": 8,
+    "CS_HANGER_MAIN_02": 8,
+    "CS_HANGER_MAIN_03": 12,
+    "CS_HANGER_MAIN_04": 8,
+    "CS_HANGER_MAIN_05": 4,
+    "CS_HANGER_CLOSURE": 6,
+    "CS_TIE_01": 4,
+    "CS_TIE_02": 4,
+    "CS_TIE_03": 4,
+    "CS_TIE_04": 4,
+    "CS_TIE_05": 4
+  },
+  "cable_endpoints": {
+    "221": [
+      12.5,
+      -15.96,
+      48.6918
+    ],
+    "233": [
+      12.5,
+      15.96,
+      48.6918
+    ],
+    "4421": [
+      537.5,
+      -15.96,
+      48.6918
+    ],
+    "4433": [
+      537.5,
+      15.96,
+      48.6918
+    ]
+  },
+  "stages": [
+    "CF01_TOWER_END",
+    "CF02_CABLE_TIES",
+    "CF03_SIDE_OUT",
+    "CF04_SIDE_IN",
+    "CF05_MAIN_01",
+    "CF06_MAIN_02",
+    "CF07_MAIN_03",
+    "CF08_MAIN_04",
+    "CF09_MAIN_05",
+    "CF10_CLOSURE",
+    "CF11_REL_01",
+    "CF12_REL_02",
+    "CF13_REL_03",
+    "CF14_REL_04",
+    "CF15_REL_05",
+    "CF16_FINISH"
+  ],
+  "source_shoring_constraints_removed": 10,
+  "source_original_tower_deck_constraints_preserved": 10,
+  "temp_tie_preload_method": "Axial Lu/L from measured saved IFGS cable force and analytical X projection; NOT rebalanced by FE",
+  "remarks": "Static field/referential checks only, NOT MIDAS importer verified nor physical nonlinear equilibrium proved"
+}

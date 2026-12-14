@@ -1,0 +1,1813 @@
+# -*- coding: ascii -*-
+from __future__ import print_function
+
+from abaqus import mdb
+import hashlib
+import math
+import os
+import traceback
+
+
+SCRIPT_NAME = (
+    'UCFT_STAGE1_NATIVE_PARTINSTANCE_'
+    'SOURCE_CONTRACT_PROBE.py'
+)
+SCRIPT_REVISION = 1
+SCRIPT_BUILD_MARKER = (
+    'UCFT_STAGE1_NATIVE_INSTANCE_R1_'
+    'PART_DEPENDENCY_CANONICAL_TRANSFORM_NODE_CLOSURE'
+)
+
+EXPECTED_CAE_PATH = (
+    r'C:\03SCI\abaqus-UCFT test\GS_boundary.cae'
+)
+EXPECTED_WORKING_DIRECTORY = (
+    r'C:\03SCI\abaqus-UCFT test'
+)
+
+MODEL_SPECS = (
+    (
+        'T120',
+        'Buckle-Test-T120-0707',
+        r'C:\03SCI\abaqus-UCFT test'
+        r'\UCFT_T120_NATIVE_CANONICAL_EXPORT.inp',
+        2520741,
+        '38a6c82fce9fce7d85134bafe9595bb4'
+        '164527eddba452990fd7207de850c173',
+    ),
+    (
+        'T360',
+        'Buckle-Test-T120-360-0707',
+        r'C:\03SCI\abaqus-UCFT test'
+        r'\UCFT_T360_NATIVE_CANONICAL_EXPORT.inp',
+        2114793,
+        'bf5c21d85c52ee5c67d926ea9b144f7'
+        '263c34191b03aa8daf064258e8014f8d1',
+    ),
+)
+
+TARGET_MODEL_NAMES = (
+    'UCFT_T120_NATIVE_REBUILD_STAGE1',
+    'UCFT_T360_NATIVE_REBUILD_STAGE1',
+)
+
+BUILD_SCRIPT_REV2_PATH = (
+    r'C:\03SCI\abaqus-UCFT test'
+    r'\UCFT_STAGE1_NATIVE_OBJECT_REBUILD_SCRIPT_REV2.py'
+)
+EXPECTED_BUILD_SCRIPT_REV2_SIZE = 90596
+EXPECTED_BUILD_SCRIPT_REV2_SHA256 = (
+    '790e12ba27daaf1098b84670869e4a57'
+    'd0c8b8cf53a176937df3aaf4aab8e874'
+)
+
+EXPECTED_KEYWORDBLOCKS = {
+    'T120': (
+        1,
+        1785628349.41,
+        703,
+        'ccf75506e581a5cd08d6dabfd5e0c303'
+        '2aae0dbb0db8902b80f23fd18a7e6375',
+        1,
+        0,
+        0,
+    ),
+    'T360': (
+        1,
+        1785633564.41,
+        703,
+        '2a16132ead2c7715676ce4ed1bf03866'
+        'f8369e9dcee06cd40450ff9f5b1c119b',
+        1,
+        0,
+        0,
+    ),
+}
+
+EXPECTED_INSTANCE_COUNT = 88
+COORDINATE_TOLERANCE = 1.0e-6
+TRANSFORM_TOLERANCE = 1.0e-8
+ANGLE_TOLERANCE = 1.0e-8
+
+CURRENT_STAGE = 'NOT_STARTED'
+CURRENT_MODEL_LABEL = 'NONE'
+CURRENT_MODEL_NAME = 'NONE'
+CURRENT_INSTANCE_NAME = 'NONE'
+CURRENT_PART_NAME = 'NONE'
+CURRENT_PATH = 'NONE'
+CURRENT_DETAIL = 'NONE'
+
+
+class PartInstanceSourceProbeError(Exception):
+    pass
+
+
+def yes_no(value):
+    if value:
+        return 'YES'
+    return 'NO'
+
+
+def set_context(
+        stage,
+        model_label,
+        model_name,
+        instance_name,
+        part_name,
+        path,
+        detail):
+
+    global CURRENT_STAGE
+    global CURRENT_MODEL_LABEL
+    global CURRENT_MODEL_NAME
+    global CURRENT_INSTANCE_NAME
+    global CURRENT_PART_NAME
+    global CURRENT_PATH
+    global CURRENT_DETAIL
+
+    CURRENT_STAGE = stage
+    CURRENT_MODEL_LABEL = model_label
+    CURRENT_MODEL_NAME = model_name
+    CURRENT_INSTANCE_NAME = instance_name
+    CURRENT_PART_NAME = part_name
+    CURRENT_PATH = path
+    CURRENT_DETAIL = detail
+
+
+def normalize_path(path):
+    return os.path.normcase(
+        os.path.normpath(
+            os.path.abspath(path)
+        )
+    )
+
+
+def sorted_keys(repository):
+    values = list(repository.keys())
+    values.sort()
+    return tuple(values)
+
+
+def value_bytes(value):
+    if isinstance(value, bytes):
+        return value
+    return value.encode('utf-8')
+
+
+def read_binary(path):
+    handle = open(path, 'rb')
+    try:
+        return handle.read()
+    finally:
+        handle.close()
+
+
+def decode_binary_text(data):
+    try:
+        return data.decode('latin-1')
+    except Exception:
+        raise PartInstanceSourceProbeError(
+            'LATIN1_BINARY_TEXT_DECODE_FAILED'
+        )
+
+
+def file_signature(path):
+    if not os.path.isfile(path):
+        return {
+            'exists': False,
+            'size': -1,
+            'sha256': 'NONE',
+        }
+
+    data = read_binary(path)
+    return {
+        'exists': True,
+        'size': len(data),
+        'sha256': hashlib.sha256(data).hexdigest(),
+    }
+
+
+def exact_file_contract(path, expected_size, expected_hash):
+    signature = file_signature(path)
+    result = (
+        signature['exists'] and
+        signature['size'] == expected_size and
+        signature['sha256'] == expected_hash
+    )
+    return signature, result
+
+
+def keyword_name(block):
+    for line in block.splitlines():
+        stripped = line.strip()
+
+        if not stripped:
+            continue
+        if stripped.startswith('**'):
+            continue
+        if not stripped.startswith('*'):
+            return 'NONE'
+
+        return stripped[1:].split(',', 1)[0].strip().upper()
+
+    return 'NONE'
+
+
+def keyword_snapshot(model):
+    blocks = tuple(model.keywordBlock.sieBlocks)
+    digest = hashlib.sha256()
+    counts = {
+        'CLOAD': 0,
+        'DLOAD': 0,
+        'DSLOAD': 0,
+    }
+
+    for block in blocks:
+        data = value_bytes(block)
+        digest.update(str(len(data)).encode('ascii'))
+        digest.update(b':')
+        digest.update(data)
+        digest.update(b'\n')
+
+        current_name = keyword_name(block)
+        if current_name in counts:
+            counts[current_name] += 1
+
+    return (
+        int(model.keywordBlock.edited),
+        float(model.keywordBlock.lastSynchCount),
+        len(blocks),
+        digest.hexdigest(),
+        counts['CLOAD'],
+        counts['DLOAD'],
+        counts['DSLOAD'],
+    )
+
+
+def keyword_snapshot_matches(label, actual):
+    expected = EXPECTED_KEYWORDBLOCKS[label]
+
+    return (
+        actual[0] == expected[0] and
+        abs(actual[1] - expected[1]) <= 0.1 and
+        actual[2] == expected[2] and
+        actual[3] == expected[3] and
+        actual[4:] == expected[4:]
+    )
+
+
+def normalized_keyword(line):
+    stripped = line.strip()
+
+    if not stripped.startswith('*'):
+        return 'NONE'
+    if stripped.startswith('**'):
+        return 'COMMENT'
+
+    return stripped[1:].split(',', 1)[0].strip().upper()
+
+
+def keyword_parameter(line, parameter_name):
+    target = parameter_name.strip().upper()
+    fragments = line.split(',')
+    index = 1
+
+    while index < len(fragments):
+        pieces = fragments[index].strip().split('=', 1)
+
+        if (
+                len(pieces) == 2 and
+                pieces[0].strip().upper() == target):
+            return pieces[1].strip()
+
+        index += 1
+
+    return 'NONE'
+
+
+def float_tokens(line):
+    records = []
+
+    for fragment in line.split(','):
+        token = fragment.strip()
+        if not token:
+            continue
+
+        try:
+            records.append(float(token))
+        except Exception:
+            raise PartInstanceSourceProbeError(
+                'NONFLOAT_INSTANCE_POSITIONING_TOKEN'
+            )
+
+    return tuple(records)
+
+
+def zero_vector():
+    return (0.0, 0.0, 0.0)
+
+
+def vector_add(left_value, right_value):
+    return (
+        left_value[0] + right_value[0],
+        left_value[1] + right_value[1],
+        left_value[2] + right_value[2],
+    )
+
+
+def vector_subtract(left_value, right_value):
+    return (
+        left_value[0] - right_value[0],
+        left_value[1] - right_value[1],
+        left_value[2] - right_value[2],
+    )
+
+
+def vector_scale(value, scale):
+    return (
+        value[0] * scale,
+        value[1] * scale,
+        value[2] * scale,
+    )
+
+
+def vector_dot(left_value, right_value):
+    return (
+        left_value[0] * right_value[0] +
+        left_value[1] * right_value[1] +
+        left_value[2] * right_value[2]
+    )
+
+
+def vector_cross(left_value, right_value):
+    return (
+        left_value[1] * right_value[2] -
+        left_value[2] * right_value[1],
+        left_value[2] * right_value[0] -
+        left_value[0] * right_value[2],
+        left_value[0] * right_value[1] -
+        left_value[1] * right_value[0],
+    )
+
+
+def vector_norm(value):
+    return math.sqrt(vector_dot(value, value))
+
+
+def normalize_vector(value):
+    magnitude = vector_norm(value)
+
+    if magnitude <= TRANSFORM_TOLERANCE:
+        raise PartInstanceSourceProbeError(
+            'ZERO_ROTATION_AXIS_DIRECTION'
+        )
+
+    return vector_scale(value, 1.0 / magnitude)
+
+
+def vector_equal(left_value, right_value, tolerance):
+    return (
+        abs(left_value[0] - right_value[0]) <= tolerance and
+        abs(left_value[1] - right_value[1]) <= tolerance and
+        abs(left_value[2] - right_value[2]) <= tolerance
+    )
+
+
+def vector_text(value):
+    return '%.17g,%.17g,%.17g' % (
+        value[0],
+        value[1],
+        value[2],
+    )
+
+
+def rotation_text(axis_point, axis_direction, angle):
+    return (
+        'POINT=(%s)|DIRECTION=(%s)|ANGLE=%.17g' % (
+            vector_text(axis_point),
+            vector_text(axis_direction),
+            angle,
+        )
+    )
+
+
+def rotate_point(
+        point,
+        axis_point,
+        axis_direction,
+        angle_degrees):
+
+    if abs(angle_degrees) <= ANGLE_TOLERANCE:
+        return point
+
+    direction = normalize_vector(axis_direction)
+    relative = vector_subtract(point, axis_point)
+    angle_radians = angle_degrees * math.pi / 180.0
+    cosine = math.cos(angle_radians)
+    sine = math.sin(angle_radians)
+
+    first_term = vector_scale(relative, cosine)
+    second_term = vector_scale(
+        vector_cross(direction, relative),
+        sine,
+    )
+    third_term = vector_scale(
+        direction,
+        vector_dot(direction, relative) * (1.0 - cosine),
+    )
+
+    return vector_add(
+        axis_point,
+        vector_add(
+            first_term,
+            vector_add(second_term, third_term),
+        ),
+    )
+
+
+def apply_instance_transform(
+        local_point,
+        translation,
+        rotation_point,
+        rotation_direction,
+        rotation_angle):
+
+    translated = vector_add(local_point, translation)
+
+    return rotate_point(
+        translated,
+        rotation_point,
+        rotation_direction,
+        rotation_angle,
+    )
+
+
+def finalize_instance_record(
+        records,
+        instance_name,
+        part_name,
+        position_lines):
+
+    if instance_name in records:
+        raise PartInstanceSourceProbeError(
+            'DUPLICATE_CANONICAL_INSTANCE_NAME'
+        )
+
+    if len(position_lines) > 2:
+        raise PartInstanceSourceProbeError(
+            'INSTANCE_POSITIONING_DATA_LINE_COUNT_EXCEEDS_TWO'
+        )
+
+    translation = zero_vector()
+    rotation_point = zero_vector()
+    rotation_direction = zero_vector()
+    rotation_angle = 0.0
+
+    if len(position_lines) >= 1:
+        translation_values = float_tokens(
+            position_lines[0][1]
+        )
+
+        if len(translation_values) != 3:
+            raise PartInstanceSourceProbeError(
+                'INSTANCE_TRANSLATION_RECORD_LENGTH_INVALID'
+            )
+
+        translation = tuple(translation_values)
+
+    if len(position_lines) == 2:
+        rotation_values = float_tokens(
+            position_lines[1][1]
+        )
+
+        if len(rotation_values) != 7:
+            raise PartInstanceSourceProbeError(
+                'INSTANCE_ROTATION_RECORD_LENGTH_INVALID'
+            )
+
+        point_a = (
+            rotation_values[0],
+            rotation_values[1],
+            rotation_values[2],
+        )
+        point_b = (
+            rotation_values[3],
+            rotation_values[4],
+            rotation_values[5],
+        )
+
+        rotation_point = point_a
+        rotation_direction = vector_subtract(
+            point_b,
+            point_a,
+        )
+        rotation_angle = rotation_values[6]
+
+        if (
+                abs(rotation_angle) > ANGLE_TOLERANCE and
+                vector_norm(rotation_direction) <=
+                TRANSFORM_TOLERANCE):
+            raise PartInstanceSourceProbeError(
+                'INSTANCE_ROTATION_AXIS_DEGENERATE'
+            )
+
+    records[instance_name] = {
+        'instance_name': instance_name,
+        'part_name': part_name,
+        'translation': translation,
+        'rotation_point': rotation_point,
+        'rotation_direction': rotation_direction,
+        'rotation_angle': rotation_angle,
+        'position_line_count': len(position_lines),
+        'position_source_lines': tuple(
+            value[0]
+            for value in position_lines
+        ),
+    }
+
+
+def parse_canonical_instance_contracts(path):
+    set_context(
+        'PARSE_CANONICAL_INSTANCE_CONTRACTS',
+        CURRENT_MODEL_LABEL,
+        CURRENT_MODEL_NAME,
+        'NONE',
+        'NONE',
+        path,
+        'ASSEMBLY_INSTANCE_POSITIONING_DATA',
+    )
+
+    text = decode_binary_text(read_binary(path))
+    lines = text.splitlines()
+
+    part_depth = 0
+    assembly_depth = 0
+    instance_depth = 0
+
+    active_instance = 'NONE'
+    active_part = 'NONE'
+    active_position_lines = []
+    positioning_open = False
+
+    records = {}
+    line_number = 0
+
+    for line in lines:
+        line_number += 1
+        stripped = line.strip()
+
+        if not stripped:
+            continue
+        if stripped.startswith('**'):
+            continue
+
+        if stripped.startswith('*'):
+            current_keyword = normalized_keyword(stripped)
+
+            if (
+                    active_instance != 'NONE' and
+                    positioning_open and
+                    current_keyword != 'END INSTANCE'):
+                positioning_open = False
+
+            if current_keyword == 'PART':
+                part_depth += 1
+                continue
+
+            if current_keyword == 'END PART':
+                part_depth -= 1
+                continue
+
+            if current_keyword == 'ASSEMBLY':
+                assembly_depth += 1
+                continue
+
+            if current_keyword == 'END ASSEMBLY':
+                assembly_depth -= 1
+                continue
+
+            if (
+                    current_keyword == 'INSTANCE' and
+                    assembly_depth > 0 and
+                    part_depth == 0):
+
+                if active_instance != 'NONE':
+                    raise PartInstanceSourceProbeError(
+                        'NESTED_CANONICAL_INSTANCE_DEFINITION'
+                    )
+
+                active_instance = keyword_parameter(
+                    stripped,
+                    'NAME',
+                )
+                active_part = keyword_parameter(
+                    stripped,
+                    'PART',
+                )
+                active_position_lines = []
+                positioning_open = True
+                instance_depth += 1
+
+                if (
+                        active_instance == 'NONE' or
+                        active_part == 'NONE'):
+                    raise PartInstanceSourceProbeError(
+                        'CANONICAL_INSTANCE_NAME_OR_PART_MISSING'
+                    )
+
+                continue
+
+            if (
+                    current_keyword == 'END INSTANCE' and
+                    active_instance != 'NONE'):
+
+                finalize_instance_record(
+                    records,
+                    active_instance,
+                    active_part,
+                    active_position_lines,
+                )
+
+                active_instance = 'NONE'
+                active_part = 'NONE'
+                active_position_lines = []
+                positioning_open = False
+                instance_depth -= 1
+                continue
+
+            continue
+
+        if (
+                active_instance != 'NONE' and
+                positioning_open):
+            active_position_lines.append(
+                (
+                    line_number,
+                    stripped,
+                )
+            )
+
+    if active_instance != 'NONE':
+        raise PartInstanceSourceProbeError(
+            'CANONICAL_INSTANCE_NOT_CLOSED'
+        )
+
+    if (
+            part_depth != 0 or
+            assembly_depth != 0 or
+            instance_depth != 0):
+        raise PartInstanceSourceProbeError(
+            'CANONICAL_SCOPE_DEPTH_NOT_CLOSED'
+        )
+
+    return records
+
+
+def validate_sequence3(value, contract_name):
+    try:
+        length_value = len(value)
+    except Exception:
+        raise PartInstanceSourceProbeError(
+            contract_name +
+            '_LENGTH_UNAVAILABLE'
+        )
+
+    if length_value != 3:
+        raise PartInstanceSourceProbeError(
+            contract_name +
+            '_LENGTH_INVALID'
+        )
+
+    try:
+        return (
+            float(value[0]),
+            float(value[1]),
+            float(value[2]),
+        )
+    except Exception:
+        raise PartInstanceSourceProbeError(
+            contract_name +
+            '_ITEM_CONVERSION_FAILED'
+        )
+
+
+def read_get_rotation(instance):
+    value = instance.getRotation()
+
+    try:
+        length_value = len(value)
+    except Exception:
+        raise PartInstanceSourceProbeError(
+            'GETROTATION_LENGTH_UNAVAILABLE'
+        )
+
+    if length_value != 3:
+        raise PartInstanceSourceProbeError(
+            'GETROTATION_OUTER_LENGTH_INVALID'
+        )
+
+    point = validate_sequence3(
+        value[0],
+        'GETROTATION_POINT',
+    )
+    direction = validate_sequence3(
+        value[1],
+        'GETROTATION_DIRECTION',
+    )
+
+    try:
+        angle = float(value[2])
+    except Exception:
+        raise PartInstanceSourceProbeError(
+            'GETROTATION_ANGLE_CONVERSION_FAILED'
+        )
+
+    return point, direction, angle
+
+
+def point_on_same_axis(
+        first_point,
+        second_point,
+        axis_direction):
+
+    if vector_norm(axis_direction) <= TRANSFORM_TOLERANCE:
+        return vector_equal(
+            first_point,
+            second_point,
+            TRANSFORM_TOLERANCE,
+        )
+
+    offset = vector_subtract(
+        first_point,
+        second_point,
+    )
+    cross_value = vector_cross(
+        offset,
+        axis_direction,
+    )
+
+    return (
+        vector_norm(cross_value) <=
+        TRANSFORM_TOLERANCE *
+        max(
+            1.0,
+            vector_norm(axis_direction),
+        )
+    )
+
+
+def rotation_contract_matches(
+        api_point,
+        api_direction,
+        api_angle,
+        canonical_point,
+        canonical_direction,
+        canonical_angle):
+
+    if (
+            abs(api_angle) <= ANGLE_TOLERANCE and
+            abs(canonical_angle) <= ANGLE_TOLERANCE):
+        return True
+
+    if abs(api_angle - canonical_angle) <= ANGLE_TOLERANCE:
+        api_unit = normalize_vector(api_direction)
+        canonical_unit = normalize_vector(
+            canonical_direction
+        )
+
+        return (
+            vector_equal(
+                api_unit,
+                canonical_unit,
+                TRANSFORM_TOLERANCE,
+            ) and
+            point_on_same_axis(
+                api_point,
+                canonical_point,
+                canonical_direction,
+            )
+        )
+
+    if abs(api_angle + canonical_angle) <= ANGLE_TOLERANCE:
+        api_unit = normalize_vector(api_direction)
+        canonical_unit = normalize_vector(
+            canonical_direction
+        )
+
+        return (
+            vector_equal(
+                api_unit,
+                vector_scale(canonical_unit, -1.0),
+                TRANSFORM_TOLERANCE,
+            ) and
+            point_on_same_axis(
+                api_point,
+                canonical_point,
+                canonical_direction,
+            )
+        )
+
+    return False
+
+
+def deterministic_sample_indices(count):
+    if count <= 0:
+        return ()
+
+    records = [0]
+
+    if count > 2:
+        records.append(count // 2)
+
+    if count > 1:
+        records.append(count - 1)
+
+    unique = []
+
+    for value in records:
+        if value not in unique:
+            unique.append(value)
+
+    unique.sort()
+    return tuple(unique)
+
+
+def validate_instance_node_transform(
+        source_part,
+        source_instance,
+        canonical_record):
+
+    part_node_count = len(source_part.nodes)
+    instance_node_count = len(source_instance.nodes)
+
+    if part_node_count != instance_node_count:
+        raise PartInstanceSourceProbeError(
+            'PART_INSTANCE_NODE_COUNT_MISMATCH'
+        )
+
+    if part_node_count <= 0:
+        return {
+            'sample_mode': 'NO_NODES',
+            'sample_count': 0,
+            'max_coordinate_error': 0.0,
+        }
+
+    sample_indices = deterministic_sample_indices(
+        part_node_count
+    )
+    maximum_error = 0.0
+
+    for index in sample_indices:
+        part_node = source_part.nodes[index]
+        instance_node = source_instance.nodes[index]
+
+        if int(part_node.label) != int(instance_node.label):
+            raise PartInstanceSourceProbeError(
+                'PART_INSTANCE_SAMPLE_NODE_LABEL_MISMATCH'
+            )
+
+        local_coordinates = validate_sequence3(
+            part_node.coordinates,
+            'PART_NODE_COORDINATES',
+        )
+        actual_coordinates = validate_sequence3(
+            instance_node.coordinates,
+            'INSTANCE_NODE_COORDINATES',
+        )
+        predicted_coordinates = apply_instance_transform(
+            local_coordinates,
+            canonical_record['translation'],
+            canonical_record['rotation_point'],
+            canonical_record['rotation_direction'],
+            canonical_record['rotation_angle'],
+        )
+
+        coordinate_error = vector_norm(
+            vector_subtract(
+                actual_coordinates,
+                predicted_coordinates,
+            )
+        )
+
+        if coordinate_error > maximum_error:
+            maximum_error = coordinate_error
+
+        if coordinate_error > COORDINATE_TOLERANCE:
+            raise PartInstanceSourceProbeError(
+                'CANONICAL_INSTANCE_TRANSFORM_NODE_CLOSURE_FAILED'
+            )
+
+    return {
+        'sample_mode': 'NODE',
+        'sample_count': len(sample_indices),
+        'max_coordinate_error': maximum_error,
+    }
+
+
+def instance_semantic_record(
+        source_model,
+        instance_name,
+        canonical_record,
+        print_record):
+
+    source_instance = (
+        source_model.rootAssembly.instances[
+            instance_name
+        ]
+    )
+    part_name = str(source_instance.partName)
+
+    set_context(
+        'VALIDATE_INSTANCE_CONTRACT',
+        CURRENT_MODEL_LABEL,
+        CURRENT_MODEL_NAME,
+        str(instance_name),
+        part_name,
+        CURRENT_PATH,
+        'PART_DEPENDENCY_TRANSFORM_NODE_CLOSURE',
+    )
+
+    if str(source_instance.name) != str(instance_name):
+        raise PartInstanceSourceProbeError(
+            'INSTANCE_NAME_MEMBER_MISMATCH'
+        )
+
+    if part_name not in source_model.parts.keys():
+        raise PartInstanceSourceProbeError(
+            'INSTANCE_PART_NAME_NOT_IN_SOURCE_MODEL'
+        )
+
+    if part_name != canonical_record['part_name']:
+        raise PartInstanceSourceProbeError(
+            'INSTANCE_PART_NAME_CANONICAL_MISMATCH'
+        )
+
+    dependent = bool(source_instance.dependent)
+    excluded = bool(
+        source_instance.excludedFromSimulation
+    )
+    analysis_type = str(source_instance.analysisType)
+
+    api_translation = validate_sequence3(
+        source_instance.getTranslation(),
+        'GETTRANSLATION',
+    )
+    (
+        api_rotation_point,
+        api_rotation_direction,
+        api_rotation_angle,
+    ) = read_get_rotation(source_instance)
+
+    translation_match = vector_equal(
+        api_translation,
+        canonical_record['translation'],
+        TRANSFORM_TOLERANCE,
+    )
+    rotation_match = rotation_contract_matches(
+        api_rotation_point,
+        api_rotation_direction,
+        api_rotation_angle,
+        canonical_record['rotation_point'],
+        canonical_record['rotation_direction'],
+        canonical_record['rotation_angle'],
+    )
+
+    node_validation = validate_instance_node_transform(
+        source_model.parts[part_name],
+        source_instance,
+        canonical_record,
+    )
+
+    if not translation_match:
+        raise PartInstanceSourceProbeError(
+            'INSTANCE_API_CANONICAL_TRANSLATION_MISMATCH'
+        )
+
+    if not rotation_match:
+        raise PartInstanceSourceProbeError(
+            'INSTANCE_API_CANONICAL_ROTATION_MISMATCH'
+        )
+
+    record = (
+        str(instance_name),
+        part_name,
+        dependent,
+        excluded,
+        analysis_type,
+        canonical_record['translation'],
+        canonical_record['rotation_point'],
+        canonical_record['rotation_direction'],
+        canonical_record['rotation_angle'],
+        canonical_record['position_line_count'],
+        node_validation['sample_mode'],
+        node_validation['sample_count'],
+        node_validation['max_coordinate_error'],
+    )
+
+    if print_record:
+        print('PARTINSTANCE_RECORD_BEGIN')
+        print('INSTANCE_NAME=%s' % instance_name)
+        print('PART_NAME=%s' % part_name)
+        print('DEPENDENT=%s' % yes_no(dependent))
+        print(
+            'EXCLUDED_FROM_SIMULATION=%s' %
+            yes_no(excluded)
+        )
+        print('ANALYSIS_TYPE=%s' % analysis_type)
+        print(
+            'CANONICAL_POSITION_LINE_COUNT=%d' %
+            canonical_record['position_line_count']
+        )
+        print(
+            'CANONICAL_TRANSLATION=%s' %
+            vector_text(
+                canonical_record['translation']
+            )
+        )
+        print(
+            'API_TRANSLATION=%s|MATCH=%s' % (
+                vector_text(api_translation),
+                yes_no(translation_match),
+            )
+        )
+        print(
+            'CANONICAL_ROTATION=%s' %
+            rotation_text(
+                canonical_record['rotation_point'],
+                canonical_record['rotation_direction'],
+                canonical_record['rotation_angle'],
+            )
+        )
+        print(
+            'API_ROTATION=%s|MATCH=%s' % (
+                rotation_text(
+                    api_rotation_point,
+                    api_rotation_direction,
+                    api_rotation_angle,
+                ),
+                yes_no(rotation_match),
+            )
+        )
+        print(
+            'NODE_VALIDATION_MODE=%s' %
+            node_validation['sample_mode']
+        )
+        print(
+            'NODE_VALIDATION_SAMPLE_COUNT=%d' %
+            node_validation['sample_count']
+        )
+        print(
+            'NODE_VALIDATION_MAX_COORDINATE_ERROR=%.17g' %
+            node_validation['max_coordinate_error']
+        )
+        print('PARTINSTANCE_RECORD_END')
+
+    return record
+
+
+def branch_instance_contract(
+        label,
+        model_name,
+        canonical_path):
+
+    set_context(
+        'VALIDATE_BRANCH_INSTANCE_CONTRACT',
+        label,
+        model_name,
+        'NONE',
+        'NONE',
+        canonical_path,
+        'ALL_PART_INSTANCES',
+    )
+
+    source_model = mdb.models[model_name]
+    canonical_records = (
+        parse_canonical_instance_contracts(
+            canonical_path
+        )
+    )
+    source_names = sorted_keys(
+        source_model.rootAssembly.instances
+    )
+    canonical_names = list(
+        canonical_records.keys()
+    )
+    canonical_names.sort()
+    canonical_names = tuple(canonical_names)
+
+    print('PARTINSTANCE_BRANCH_BEGIN')
+    print('MODEL_LABEL=%s' % label)
+    print('MODEL_NAME=%s' % model_name)
+    print(
+        'CANONICAL_INPUT_PATH=%s' %
+        canonical_path
+    )
+    print(
+        'SOURCE_INSTANCE_COUNT=%d' %
+        len(source_names)
+    )
+    print(
+        'CANONICAL_INSTANCE_COUNT=%d' %
+        len(canonical_names)
+    )
+    print(
+        'EXPECTED_INSTANCE_COUNT=%d' %
+        EXPECTED_INSTANCE_COUNT
+    )
+    print(
+        'INSTANCE_NAME_SET_MATCH=%s' %
+        yes_no(
+            source_names == canonical_names
+        )
+    )
+
+    if (
+            len(source_names) != EXPECTED_INSTANCE_COUNT or
+            len(canonical_names) != EXPECTED_INSTANCE_COUNT or
+            source_names != canonical_names):
+        raise PartInstanceSourceProbeError(
+            'BRANCH_INSTANCE_NAME_INVENTORY_MISMATCH'
+        )
+
+    records = []
+    dependent_count = 0
+    independent_count = 0
+    excluded_count = 0
+    translated_count = 0
+    rotated_count = 0
+    no_node_count = 0
+    maximum_coordinate_error = 0.0
+
+    for instance_name in source_names:
+        record = instance_semantic_record(
+            source_model,
+            instance_name,
+            canonical_records[instance_name],
+            True,
+        )
+        records.append(record)
+
+        if record[2]:
+            dependent_count += 1
+        else:
+            independent_count += 1
+
+        if record[3]:
+            excluded_count += 1
+
+        if not vector_equal(
+                record[5],
+                zero_vector(),
+                TRANSFORM_TOLERANCE):
+            translated_count += 1
+
+        if abs(record[8]) > ANGLE_TOLERANCE:
+            rotated_count += 1
+
+        if record[10] == 'NO_NODES':
+            no_node_count += 1
+
+        if record[12] > maximum_coordinate_error:
+            maximum_coordinate_error = record[12]
+
+    print(
+        'DEPENDENT_INSTANCE_COUNT=%d' %
+        dependent_count
+    )
+    print(
+        'INDEPENDENT_INSTANCE_COUNT=%d' %
+        independent_count
+    )
+    print(
+        'EXCLUDED_INSTANCE_COUNT=%d' %
+        excluded_count
+    )
+    print(
+        'TRANSLATED_INSTANCE_COUNT=%d' %
+        translated_count
+    )
+    print(
+        'ROTATED_INSTANCE_COUNT=%d' %
+        rotated_count
+    )
+    print(
+        'NO_NODE_INSTANCE_COUNT=%d' %
+        no_node_count
+    )
+    print(
+        'BRANCH_MAX_NODE_COORDINATE_ERROR=%.17g' %
+        maximum_coordinate_error
+    )
+    print(
+        'INSTANCE_RECONSTRUCTION_ROUTE='
+        'TARGET_PART_PLUS_DEPENDENT_PLUS_'
+        'TRANSLATE_THEN_ROTATE'
+    )
+    print('PARTINSTANCE_BRANCH_CONTRACT=PASS')
+    print('PARTINSTANCE_BRANCH_END')
+
+    return tuple(records)
+
+
+def source_snapshot():
+    records = []
+
+    for (
+            label,
+            model_name,
+            canonical_path,
+            expected_size,
+            expected_hash,
+            ) in MODEL_SPECS:
+
+        model = mdb.models[model_name]
+        instance_records = []
+
+        for instance_name in sorted_keys(
+                model.rootAssembly.instances):
+
+            instance = (
+                model.rootAssembly.instances[
+                    instance_name
+                ]
+            )
+            translation = validate_sequence3(
+                instance.getTranslation(),
+                'SNAPSHOT_GETTRANSLATION',
+            )
+            (
+                rotation_point,
+                rotation_direction,
+                rotation_angle,
+            ) = read_get_rotation(instance)
+
+            instance_records.append(
+                (
+                    str(instance_name),
+                    str(instance.partName),
+                    bool(instance.dependent),
+                    bool(
+                        instance.excludedFromSimulation
+                    ),
+                    str(instance.analysisType),
+                    translation,
+                    rotation_point,
+                    rotation_direction,
+                    rotation_angle,
+                    len(instance.nodes),
+                    len(instance.elements),
+                )
+            )
+
+        canonical_signature = file_signature(
+            canonical_path
+        )
+
+        records.append(
+            (
+                label,
+                model_name,
+                keyword_snapshot(model),
+                tuple(instance_records),
+                canonical_signature['size'],
+                canonical_signature['sha256'],
+            )
+        )
+
+    return tuple(records)
+
+
+def capture_snapshot():
+    build_signature = file_signature(
+        BUILD_SCRIPT_REV2_PATH
+    )
+
+    return {
+        'mdb_path': normalize_path(mdb.pathName),
+        'working_directory': normalize_path(
+            os.getcwd()
+        ),
+        'model_names': sorted_keys(mdb.models),
+        'job_names': sorted_keys(mdb.jobs),
+        'source_snapshot': source_snapshot(),
+        'build_script_rev2': (
+            build_signature['size'],
+            build_signature['sha256'],
+        ),
+    }
+
+
+def compare_snapshots(
+        before_snapshot,
+        after_snapshot):
+
+    checks = (
+        (
+            'MDB_PATH_NAME_UNCHANGED',
+            before_snapshot['mdb_path'] ==
+            after_snapshot['mdb_path'],
+        ),
+        (
+            'WORKING_DIRECTORY_UNCHANGED',
+            before_snapshot['working_directory'] ==
+            after_snapshot['working_directory'],
+        ),
+        (
+            'MODEL_NAMES_UNCHANGED',
+            before_snapshot['model_names'] ==
+            after_snapshot['model_names'],
+        ),
+        (
+            'JOB_NAMES_UNCHANGED',
+            before_snapshot['job_names'] ==
+            after_snapshot['job_names'],
+        ),
+        (
+            'SOURCE_PARTINSTANCE_CONTRACTS_UNCHANGED',
+            before_snapshot['source_snapshot'] ==
+            after_snapshot['source_snapshot'],
+        ),
+        (
+            'BUILD_SCRIPT_REV2_UNCHANGED',
+            before_snapshot['build_script_rev2'] ==
+            after_snapshot['build_script_rev2'],
+        ),
+    )
+
+    print(
+        'PARTINSTANCE_READ_ONLY_COMPARISON_BEGIN'
+    )
+
+    all_pass = True
+
+    for label, result in checks:
+        print('%s=%s' % (
+            label,
+            yes_no(result),
+        ))
+
+        if not result:
+            all_pass = False
+
+    print(
+        'READ_ONLY_INVARIANTS=%s' % (
+            'PASS'
+            if all_pass
+            else
+            'FAIL'
+        )
+    )
+    print(
+        'PARTINSTANCE_READ_ONLY_COMPARISON_END'
+    )
+
+    return all_pass
+
+
+def validate_environment():
+    set_context(
+        'VALIDATE_ENVIRONMENT',
+        'GLOBAL',
+        'NONE',
+        'NONE',
+        'NONE',
+        'NONE',
+        'CAE_CWD_SOURCE_TARGET_CANONICAL_'
+        'AND_BUILD_SCRIPT',
+    )
+
+    print(
+        'PARTINSTANCE_ENVIRONMENT_VALIDATION_BEGIN'
+    )
+
+    cae_match = (
+        normalize_path(mdb.pathName) ==
+        normalize_path(EXPECTED_CAE_PATH)
+    )
+    cwd_match = (
+        normalize_path(os.getcwd()) ==
+        normalize_path(
+            EXPECTED_WORKING_DIRECTORY
+        )
+    )
+
+    print(
+        'EXACT_CAE_PATH_MATCH=%s' %
+        yes_no(cae_match)
+    )
+    print(
+        'EXACT_WORKING_DIRECTORY_MATCH=%s' %
+        yes_no(cwd_match)
+    )
+
+    sources_present = True
+    canonical_files_pass = True
+
+    for (
+            label,
+            model_name,
+            canonical_path,
+            expected_size,
+            expected_hash,
+            ) in MODEL_SPECS:
+
+        model_present = (
+            model_name in mdb.models.keys()
+        )
+        signature, file_pass = (
+            exact_file_contract(
+                canonical_path,
+                expected_size,
+                expected_hash,
+            )
+        )
+
+        print(
+            'SOURCE_MODEL=%s|NAME=%s|PRESENT=%s' % (
+                label,
+                model_name,
+                yes_no(model_present),
+            )
+        )
+        print(
+            'CANONICAL_INPUT=%s|PRESENT=%s|'
+            'SIZE=%d|EXPECTED_SIZE=%d|'
+            'SIZE_MATCH=%s|SHA256=%s|'
+            'EXPECTED_SHA256=%s|HASH_MATCH=%s|'
+            'CONTRACT=%s' % (
+                label,
+                yes_no(signature['exists']),
+                signature['size'],
+                expected_size,
+                yes_no(
+                    signature['size'] ==
+                    expected_size
+                ),
+                signature['sha256'],
+                expected_hash,
+                yes_no(
+                    signature['sha256'] ==
+                    expected_hash
+                ),
+                yes_no(file_pass),
+            )
+        )
+
+        if not model_present:
+            sources_present = False
+
+        if not file_pass:
+            canonical_files_pass = False
+
+    targets_absent = True
+
+    for target_name in TARGET_MODEL_NAMES:
+        absent = (
+            target_name not in mdb.models.keys()
+        )
+        print(
+            'TARGET_MODEL=%s|ABSENT=%s' % (
+                target_name,
+                yes_no(absent),
+            )
+        )
+
+        if not absent:
+            targets_absent = False
+
+    build_signature, build_pass = (
+        exact_file_contract(
+            BUILD_SCRIPT_REV2_PATH,
+            EXPECTED_BUILD_SCRIPT_REV2_SIZE,
+            EXPECTED_BUILD_SCRIPT_REV2_SHA256,
+        )
+    )
+
+    print(
+        'BUILD_SCRIPT_REV2_CONTRACT=%s|'
+        'SIZE=%d|SHA256=%s' % (
+            yes_no(build_pass),
+            build_signature['size'],
+            build_signature['sha256'],
+        )
+    )
+
+    contract = (
+        cae_match and
+        cwd_match and
+        sources_present and
+        canonical_files_pass and
+        targets_absent and
+        build_pass
+    )
+
+    print(
+        'PARTINSTANCE_ENVIRONMENT_CONTRACT=%s' %
+        yes_no(contract)
+    )
+    print(
+        'PARTINSTANCE_ENVIRONMENT_VALIDATION_END'
+    )
+
+    if not contract:
+        raise PartInstanceSourceProbeError(
+            'ENVIRONMENT_CONTRACT_FAILED'
+        )
+
+
+def validate_keywordblocks():
+    print(
+        'PARTINSTANCE_KEYWORDBLOCK_VALIDATION_BEGIN'
+    )
+
+    all_pass = True
+
+    for (
+            label,
+            model_name,
+            canonical_path,
+            expected_size,
+            expected_hash,
+            ) in MODEL_SPECS:
+
+        actual = keyword_snapshot(
+            mdb.models[model_name]
+        )
+        result = keyword_snapshot_matches(
+            label,
+            actual,
+        )
+
+        print(
+            'NATIVE_KEYWORDBLOCK=%s|MODEL=%s|'
+            'PASS=%s' % (
+                label,
+                model_name,
+                yes_no(result),
+            )
+        )
+
+        if not result:
+            all_pass = False
+
+    print(
+        'PARTINSTANCE_KEYWORDBLOCK_CONTRACT=%s' %
+        yes_no(all_pass)
+    )
+    print(
+        'PARTINSTANCE_KEYWORDBLOCK_VALIDATION_END'
+    )
+
+    if not all_pass:
+        raise PartInstanceSourceProbeError(
+            'KEYWORDBLOCK_CONTRACT_FAILED'
+        )
+
+
+def print_header():
+    print(
+        'STAGE1_NATIVE_PARTINSTANCE_'
+        'SOURCE_CONTRACT_PROBE_BEGIN'
+    )
+    print('SCRIPT_NAME=%s' % SCRIPT_NAME)
+    print('SCRIPT_REVISION=%d' % SCRIPT_REVISION)
+    print(
+        'SCRIPT_BUILD_MARKER=%s' %
+        SCRIPT_BUILD_MARKER
+    )
+    print(
+        'PREVIOUS_BUILD_RESULT='
+        'FAILED_SAFE_AT_FIRST_CROSS_MODEL_'
+        'INSTANCE_COPY'
+    )
+    print(
+        'PREVIOUS_FAILURE='
+        'ASSEMBLY_INSTANCE_OBJECTTOCOPY_'
+        'CROSS_MODEL_SOURCE_NOT_RESOLVED'
+    )
+    print(
+        'CROSS_MODEL_INSTANCE_OBJECTTOCOPY_ALLOWED=NO'
+    )
+    print(
+        'OFFICIAL_INSTANCE_CREATION_ROUTE='
+        'INSTANCE_NAME_PART_DEPENDENT'
+    )
+    print(
+        'OFFICIAL_POSITION_READ_ROUTE='
+        'GETTRANSLATION_AND_GETROTATION'
+    )
+    print(
+        'CANONICAL_POSITION_ORDER='
+        'TRANSLATION_THEN_ROTATION'
+    )
+    print('READ_ONLY_AUDIT=YES')
+    print('MODEL_CREATION_ATTEMPTED=NO')
+    print('MODEL_DELETION_ATTEMPTED=NO')
+    print('JOB_ACTION_ATTEMPTED=NO')
+    print('FILE_WRITE_ATTEMPTED=NO')
+    print('MDB_SAVE_ATTEMPTED=NO')
+    print(
+        'KEYWORDBLOCK_SYNCH_VERSIONS_ATTEMPTED=NO'
+    )
+    print('REFLECTION_API_USED=NO')
+    print(
+        'BUILD_SCRIPT_REVISION_3_GENERATION_'
+        'AUTHORIZED=NO'
+    )
+    print('STAGE1_BUILD_AUTHORIZED_NOW=False')
+
+
+def print_failure():
+    print(
+        'STAGE1_NATIVE_PARTINSTANCE_'
+        'SOURCE_CONTRACT_PROBE_FAILED'
+    )
+    print('FAILED_STAGE=%s' % CURRENT_STAGE)
+    print(
+        'FAILED_MODEL_LABEL=%s' %
+        CURRENT_MODEL_LABEL
+    )
+    print(
+        'FAILED_MODEL_NAME=%s' %
+        CURRENT_MODEL_NAME
+    )
+    print(
+        'FAILED_INSTANCE_NAME=%s' %
+        CURRENT_INSTANCE_NAME
+    )
+    print(
+        'FAILED_PART_NAME=%s' %
+        CURRENT_PART_NAME
+    )
+    print('FAILED_PATH=%s' % CURRENT_PATH)
+    print('FAILED_DETAIL=%s' % CURRENT_DETAIL)
+    print('ORIGINAL_TRACEBACK_BEGIN')
+    traceback.print_exc()
+    print('ORIGINAL_TRACEBACK_END')
+
+
+def main():
+    before_snapshot = None
+    print_header()
+
+    try:
+        validate_environment()
+        validate_keywordblocks()
+        before_snapshot = capture_snapshot()
+
+        branch_records = {}
+
+        for (
+                label,
+                model_name,
+                canonical_path,
+                expected_size,
+                expected_hash,
+                ) in MODEL_SPECS:
+
+            branch_records[label] = (
+                branch_instance_contract(
+                    label,
+                    model_name,
+                    canonical_path,
+                )
+            )
+
+        cross_branch_match = (
+            branch_records['T120'] ==
+            branch_records['T360']
+        )
+
+        print('PARTINSTANCE_CROSS_BRANCH_BEGIN')
+        print(
+            'T120_T360_PARTINSTANCE_'
+            'SEMANTIC_CONTRACT_MATCH=%s' %
+            yes_no(cross_branch_match)
+        )
+        print(
+            'CROSS_BRANCH_MATCH_REQUIRED_FOR_'
+            'PER_BRANCH_SOURCE_CLOSURE=NO'
+        )
+        print('PARTINSTANCE_CROSS_BRANCH_END')
+
+        after_snapshot = capture_snapshot()
+        read_only_pass = compare_snapshots(
+            before_snapshot,
+            after_snapshot,
+        )
+
+        if not read_only_pass:
+            raise PartInstanceSourceProbeError(
+                'READ_ONLY_INVARIANTS_FAILED'
+            )
+
+        print(
+            'STAGE1_NATIVE_PARTINSTANCE_'
+            'SOURCE_CONTRACT_PROBE_'
+            'COMPLETED_SUCCESSFULLY'
+        )
+        print(
+            'PARTINSTANCE_SOURCE_CONTRACT=PASS'
+        )
+        print(
+            'PARTINSTANCE_RECONSTRUCTION_ROUTE='
+            'TARGET_PART_PLUS_DEPENDENT_PLUS_'
+            'TRANSLATE_THEN_ROTATE'
+        )
+        print(
+            'INSTANCE_PART_SOURCE='
+            'SOURCE_PARTINSTANCE_PARTNAME_TO_'
+            'TARGET_PART_REPOSITORY'
+        )
+        print(
+            'INSTANCE_DEPENDENCY_SOURCE='
+            'SOURCE_PARTINSTANCE_DEPENDENT_MEMBER'
+        )
+        print(
+            'INSTANCE_EXCLUSION_SOURCE='
+            'SOURCE_PARTINSTANCE_'
+            'EXCLUDEDFROMSIMULATION_MEMBER'
+        )
+        print(
+            'INSTANCE_TRANSFORM_SOURCE='
+            'LOCKED_CANONICAL_INPUT_INSTANCE_'
+            'POSITIONING_DATA'
+        )
+        print(
+            'INSTANCE_TRANSFORM_CROSSCHECK='
+            'GETTRANSLATION_GETROTATION_AND_'
+            'NODE_COORDINATE_CLOSURE'
+        )
+        print(
+            'CANONICAL_TRANSFORM_APPLICATION_ORDER='
+            'TRANSLATION_THEN_ROTATION'
+        )
+        print(
+            'CROSS_MODEL_INSTANCE_OBJECTTOCOPY_ALLOWED=NO'
+        )
+        print(
+            'BUILD_SCRIPT_REVISION_3_GENERATION_'
+            'AUTHORIZED=YES'
+        )
+        print(
+            'BUILD_SCRIPT_REVISION_3_RUN_'
+            'AUTHORIZED=NO'
+        )
+        print('STAGE1_BUILD_AUTHORIZED_NOW=False')
+        print(
+            'NEXT_STEP=GENERATE_STAGE1_NATIVE_'
+            'OBJECT_REBUILD_SCRIPT_REVISION_3'
+        )
+        print('READ_ONLY_INVARIANTS_FINAL=PASS')
+        print(
+            'STAGE1_NATIVE_PARTINSTANCE_'
+            'SOURCE_CONTRACT_PROBE_END'
+        )
+        print('SCRIPT_END=NORMAL')
+
+    except Exception:
+        print_failure()
+        read_only_pass = False
+
+        if before_snapshot is not None:
+            try:
+                read_only_pass = compare_snapshots(
+                    before_snapshot,
+                    capture_snapshot(),
+                )
+            except Exception:
+                read_only_pass = False
+
+        print(
+            'READ_ONLY_INVARIANTS_AFTER_FAILURE=%s' % (
+                'PASS'
+                if read_only_pass
+                else
+                'NOT_PROVEN'
+            )
+        )
+        print(
+            'PARTINSTANCE_SOURCE_CONTRACT=FAILED_SAFE'
+        )
+        print(
+            'BUILD_SCRIPT_REVISION_3_GENERATION_'
+            'AUTHORIZED=NO'
+        )
+        print(
+            'BUILD_SCRIPT_REVISION_3_RUN_'
+            'AUTHORIZED=NO'
+        )
+        print('STAGE1_BUILD_AUTHORIZED_NOW=False')
+
+        if read_only_pass:
+            print(
+                'SCRIPT_END=NORMAL_AFTER_READ_FAILURE'
+            )
+        else:
+            print(
+                'SCRIPT_END=NORMAL_AFTER_FAILURE_'
+                'WITH_PARTIAL_SAFETY_EVALUATION'
+            )
+
+
+main()
