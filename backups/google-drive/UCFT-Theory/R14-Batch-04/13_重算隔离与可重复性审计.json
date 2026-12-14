@@ -1,0 +1,27 @@
+{
+  "theory_root_count": 5877,
+  "theory_path_count": 954,
+  "cases": [
+    "BH005",
+    "BH010",
+    "BH020",
+    "BH032",
+    "BH050",
+    "BH060",
+    "BH070",
+    "BH085",
+    "BH100"
+  ],
+  "C0_rule": "only global C0=B/400, B is full steel-UHPC plate width",
+  "FEM_input_for_theory": false,
+  "FEM_post_plot_only": true,
+  "min_analytic_residual_scaled": 0.0,
+  "max_analytic_residual_scaled": 1.4160858346725896e-08,
+  "pointwise_energy_derivative_test": "independently rechecked P=dPi/dDelta for BH100/BH050/BH020",
+  "reference_path_selection": "nearest stable root, not physically unique continuation",
+  "theory_sha256": {
+    "01_缺陷R16全部根支_无FEM.csv": "b97fd625b149cbb45ff0cf136711336681e03e45b3890d437e590ee1844a3724",
+    "02_缺陷R16连续稳定路径_无FEM.csv": "22e0d964ab7082b7e20532682e88d4157d23af08c8865bfec012d9706b4b3e64",
+    "03_根支数量稳定性诊断_无FEM.csv": "0589679a7dc11efc4b76dacad255e278d4ef6325f468dec08903aae51e17f7b0"
+  }
+}
