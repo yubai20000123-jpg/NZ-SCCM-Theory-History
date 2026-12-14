@@ -1,0 +1,78 @@
+{
+  "model": "normalized_box.py / calculate() / copied unchanged",
+  "date": "2026-11-12",
+  "materials": {
+    "Q355": {
+      "fy_MPa": 355.0,
+      "Es_MPa": 206000.0,
+      "nu": 0.3,
+      "gamma_kN_m3": 78.5
+    },
+    "UC180": {
+      "fu_MPa": 126,
+      "Eu_MPa": 48600,
+      "nu": 0.2,
+      "gamma_kN_m3": 25.0
+    },
+    "C60": {
+      "fu_MPa": 42,
+      "Eu_MPa": 36000,
+      "nu": 0.2,
+      "gamma_kN_m3": 25.0
+    }
+  },
+  "delta_tweb_over_B": 0.002,
+  "n_equiv_web_per_wall": 9,
+  "kappa_ring_depth_over_B": 0.2,
+  "alpha_definition": "2 steel face plates combined thickness / T; excludes equivalent interior webs",
+  "xi_definition": "b/T, b=B-2T",
+  "beta_definition": "L/b",
+  "grid32": {
+    "xi_count": 31,
+    "beta_count": 31,
+    "alpha_count": 181,
+    "rows": {
+      "UC180": 173941,
+      "C60": 173941
+    }
+  },
+  "grid33": {
+    "xi_count": 41,
+    "beta_count": 111,
+    "alpha_count": 91,
+    "rows": 414141
+  },
+  "n_representative_3p1": 23,
+  "n_representative_3p3": 42,
+  "historical_benchmarks_passed": 4,
+  "files": {
+    "3p2_UC180_完整效率母表.csv.gz": {
+      "size": 25665565,
+      "sha256": "2c3aa8933cea8af9cafe8b940de24e003c72923ccbd40d36f5b95e83c1f46bae"
+    },
+    "3p1_材料_刚度_承载代表点.csv": {
+      "size": 9870,
+      "sha256": "c51c546f9a79d2d10f4939478bc48898e4b773c737c39641300e7691a3abfd64"
+    },
+    "3p3_UC180_完整箱柱所有配置母表.csv.gz": {
+      "size": 32673588,
+      "sha256": "4bc6d8e8181e3e14e8757858187f171fd11df3eb9f9f890e1816a2ce2cc8b5d4"
+    },
+    "3p3_代表工况_含钢率精细复核.csv": {
+      "size": 10956,
+      "sha256": "0f3a1853c58ecfb66c2d4f21ba442ce1e0584f9ce2e663e36e3107314aee86b4"
+    },
+    "3p3_几何点_壁板与完整柱最优对照.csv": {
+      "size": 1315367,
+      "sha256": "e90adaf638edf7d345f0f134e2a2b97e4366ef3fe3c3d40601d59d1c1a8bc2b5"
+    },
+    "3p2_几何点效率与较优配置摘要.csv": {
+      "size": 447064,
+      "sha256": "82fdc630c9fcf2bcb43f36bab615a9b640aa80c6cf5cfc6ceedef061faf525d6"
+    },
+    "3p2_C60_完整效率母表.csv.gz": {
+      "size": 25124097,
+      "sha256": "2857fcc9b027cbd1b30e9a0dd987fe02542c5a49efb13c280996f7f1f8d8905c"
+    }
+  }
+}
