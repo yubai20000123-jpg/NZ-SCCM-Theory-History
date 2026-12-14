@@ -1,0 +1,8 @@
+Purpose: prove that the R1 strict evaluator rejects reusing the N=60 fixed mask at N=40.
+Command:
+  core/eval_stepmask_strict core 1e-6 40 fixed core/Case21_local_step_masks.bin
+Observed return code: 92
+Observed terminal identity:
+  fixed_calls=1351/2021
+  MASK_CALL_COUNT_MISMATCH
+Decision: PASS_NEGATIVE_TEST (invalid N/mask combination is no longer silently accepted).

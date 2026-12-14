@@ -1,0 +1,12 @@
+﻿source,program_variable,code_function,test,status
+Nguyen Ch.4 Q4 membrane analysis / RECAP load step,"q=[u,v], concrete/steel committed state",Chapter4InPlaneModel.evaluate; solve_load_step,test_chapter4_in_plane_boundary_matches_nguyen_figure_5_3; full regression,PASS_COMPONENT
+Nguyen Ch.4 four-node 16-DOF plate,"[w,wx,wy,wxy] per node",Hermite16Rectangle,test_exact_hermite_simple_support_has_zero_trace,PASS_COMPONENT
+Four simply-supported out-of-plane edges,fixed w and edge-tangential derivative,chapter4_simply_supported_dofs,test_exact_hermite_simple_support_has_zero_trace; test_w_only_boundary_does_not_enforce_zero_edge_trace,TRACE_PASS_SOURCE_ID_STAB_OPEN
+Nguyen Eqs. (4.18)-(4.19),"K_material, S_geometric",chapter4_concrete_element_matrices,test_chapter4_concrete_matrices_are_symmetric_and_scale_correctly,PASS
+Nguyen Eqs. (4.36)-(4.37),"steel beam K,S",chapter4_reinforcement_element_matrices,test_reinforcement_closed_form_matches_gauss_integration,PASS
+Appendix-B kernel,"Et1,Et2,E12t,beta,crack flags,principal stress angle",_chapter4_appendix_b_global_tangent,test_appendix_b_kernel_transcription_for_all_crack_flag_routes,PASS_TRANSCRIPTION
+Appendix-B stab_conc scratch sig(6),principal_angle_rad,_chapter4_point_from_response,test_chapter4_scratch_angle_is_principal_stress_angle_not_strain_angle,PASS_CORRECTED
+Nguyen Sec.4.3.3 determinant search,"determinant_sign,signed_log10_absdet",search_chapter4_critical_load,test_source_determinant_search_stops_when_even_crossings_hide_sign_change,OPEN_SOURCE_LOAD_INCREMENT
+Nguyen Eq.(4.51)/Appendix-B forced mode,P_RT and critical_mode,_chapter4_source_forced_mode,test_chapter4_critical_search_returns_source_mode_with_exact_trace,OPEN_TEXT_CODE_MODE_CONFLICT
+Nguyen Table 5.1 p nominal total steel ratio,rho_direction_layer=p/(2*n_layers),swartz_reinforcement_lines,test_equivalent_line_areas_split_nguyen_nominal_total_ratio_between_directions,PASS_CORRECTED_R22_INVALIDATED
+Nguyen Ch.6 full residual initialization,critical in-plane state and mode seed,not authorized in R23,none until Ch.4 source gate closes,OPEN
