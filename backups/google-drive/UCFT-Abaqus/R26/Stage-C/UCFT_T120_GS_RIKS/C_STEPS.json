@@ -1,0 +1,41 @@
+{
+  "Initial": {
+    "attributes": {
+      "description": "", 
+      "explicit": false, 
+      "nlgeom": 0, 
+      "previous": "", 
+      "procedureType": "NONE"
+    }, 
+    "object_type": "InitialStep", 
+    "repr": "({'adaptiveMeshConstraintStates': 'Repository object', 'adaptiveMeshDomains': 'unknown', 'allowAdaptiveMeshDomains': False, 'boundaryConditionStates': 'Repository object', 'control': 'unknown', 'description': '', 'diagnosticPrint': 'unknown', 'explicit': False, 'fieldOutputRequestStates': 'Repository object', 'historyOutputRequestStates': 'Repository object', 'interactionStates': 'Repository object', 'loadCases': 'unknown', 'loadStates': 'Repository object', 'monitor': 'unknown', 'name': 'Initial', 'nlgeom': OFF, 'nonmechanical': False, 'perturbation': False, 'predefinedFieldStates': 'Repository object', 'previous': '', 'procedureType': NONE, 'restart': 'unknown', 'solverControl': 'unknown', 'suppressed': False})"
+  }, 
+  "Step-1": {
+    "attributes": {
+      "description": "", 
+      "dof": 3, 
+      "explicit": false, 
+      "initialArcInc": 0.01, 
+      "matrixStorage": "UNSYMMETRIC", 
+      "maxArcInc": 0.05, 
+      "maxLPF": 1.2, 
+      "maxNumInc": 1000, 
+      "maximumDisplacement": 15.0, 
+      "minArcInc": 1e-07, 
+      "nlgeom": 1, 
+      "nodeOn": 1, 
+      "previous": "Initial", 
+      "procedureType": "STATIC_RIKS", 
+      "region": [
+        "RP_LOAD_GS", 
+        "Assembly", 
+        1, 
+        4, 
+        0
+      ], 
+      "totalArcLength": 1.0
+    }, 
+    "object_type": "StaticRiksStep", 
+    "repr": "({'adaptiveMeshConstraintStates': 'Repository object', 'adaptiveMeshDomains': 'Repository object', 'adiabatic': OFF, 'allowAdaptiveMeshDomains': False, 'boundaryConditionStates': 'Repository object', 'control': 'Control object', 'convertSDI': PROPAGATED, 'description': '', 'diagnosticPrint': 'DiagnosticPrint object', 'dof': 3, 'explicit': False, 'extrapolation': LINEAR, 'fieldOutputRequestStates': 'Repository object', 'fullyPlastic': '', 'historyOutputRequestStates': 'Repository object', 'initialArcInc': 0.01, 'interactionStates': 'Repository object', 'loadCases': 'Repository object', 'loadStates': 'Repository object', 'matrixSolver': DIRECT, 'matrixStorage': UNSYMMETRIC, 'maxArcInc': 0.05, 'maxLPF': 1.2, 'maxNumInc': 1000, 'maximumDisplacement': 15.0, 'minArcInc': 1e-07, 'monitor': 'unknown', 'name': 'Step-1', 'nlgeom': ON, 'noStop': OFF, 'nodeOn': ON, 'nonmechanical': False, 'perturbation': False, 'predefinedFieldStates': 'Repository object', 'previous': 'Initial', 'procedureType': STATIC_RIKS, 'region': ('RP_LOAD_GS', 'Assembly', 1, 4, 0), 'restart': 'Restart object', 'solverControl': 'unknown', 'suppressed': False, 'timeIncrementationMethod': AUTOMATIC, 'totalArcLength': 1.0, 'useLongTermSolution': False})"
+  }
+}

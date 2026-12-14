@@ -1,0 +1,28 @@
+{
+  "Initial": {
+    "attributes": {
+      "description": "", 
+      "explicit": false, 
+      "nlgeom": 0, 
+      "previous": "", 
+      "procedureType": "NONE"
+    }, 
+    "object_type": "InitialStep", 
+    "repr": "({'adaptiveMeshConstraintStates': 'Repository object', 'adaptiveMeshDomains': 'unknown', 'allowAdaptiveMeshDomains': False, 'boundaryConditionStates': 'Repository object', 'control': 'unknown', 'description': '', 'diagnosticPrint': 'unknown', 'explicit': False, 'fieldOutputRequestStates': 'Repository object', 'historyOutputRequestStates': 'Repository object', 'interactionStates': 'Repository object', 'loadCases': 'unknown', 'loadStates': 'Repository object', 'monitor': 'unknown', 'name': 'Initial', 'nlgeom': OFF, 'nonmechanical': False, 'perturbation': False, 'predefinedFieldStates': 'Repository object', 'previous': '', 'procedureType': NONE, 'restart': 'unknown', 'solverControl': 'unknown', 'suppressed': False})"
+  }, 
+  "Step-1": {
+    "attributes": {
+      "description": "", 
+      "eigensolver": "SUBSPACE", 
+      "explicit": false, 
+      "matrixStorage": "SYMMETRIC", 
+      "nlgeom": 0, 
+      "numEigen": 10, 
+      "previous": "Initial", 
+      "procedureType": "BUCKLE", 
+      "vectors": 18
+    }, 
+    "object_type": "BuckleStep", 
+    "repr": "({'adaptiveMeshConstraintStates': 'Repository object', 'adaptiveMeshDomains': 'Repository object', 'allowAdaptiveMeshDomains': False, 'blockSize': 2147483647, 'boundaryConditionStates': 'Repository object', 'control': 'Control object', 'convertSDI': PROPAGATED, 'description': '', 'diagnosticPrint': 'DiagnosticPrint object', 'eigensolver': SUBSPACE, 'explicit': False, 'fieldOutputRequestStates': 'Repository object', 'historyOutputRequestStates': 'Repository object', 'interactionStates': 'Repository object', 'loadCases': 'Repository object', 'loadStates': 'Repository object', 'matrixSolver': DIRECT, 'matrixStorage': SYMMETRIC, 'maxBlocks': 2147483647, 'maxEigen': 1.79769313486232e+308, 'maxIterations': 300, 'minEigen': 1.79769313486232e+308, 'monitor': 'unknown', 'name': 'Step-1', 'nlgeom': OFF, 'nonmechanical': False, 'numEigen': 10, 'perturbation': True, 'predefinedFieldStates': 'Repository object', 'previous': 'Initial', 'procedureType': BUCKLE, 'restart': 'Restart object', 'solverControl': 'unknown', 'suppressed': False, 'vectors': 18})"
+  }
+}

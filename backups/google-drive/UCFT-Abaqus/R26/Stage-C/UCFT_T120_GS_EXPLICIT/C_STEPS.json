@@ -1,0 +1,26 @@
+{
+  "Initial": {
+    "attributes": {
+      "description": "", 
+      "explicit": false, 
+      "nlgeom": 1, 
+      "previous": "", 
+      "procedureType": "NONE"
+    }, 
+    "object_type": "InitialStep", 
+    "repr": "({'adaptiveMeshConstraintStates': 'Repository object', 'adaptiveMeshDomains': 'unknown', 'allowAdaptiveMeshDomains': False, 'boundaryConditionStates': 'Repository object', 'control': 'unknown', 'description': '', 'diagnosticPrint': 'unknown', 'explicit': False, 'fieldOutputRequestStates': 'Repository object', 'historyOutputRequestStates': 'Repository object', 'interactionStates': 'Repository object', 'loadCases': 'unknown', 'loadStates': 'Repository object', 'monitor': 'unknown', 'name': 'Initial', 'nlgeom': ON, 'nonmechanical': False, 'perturbation': False, 'predefinedFieldStates': 'Repository object', 'previous': '', 'procedureType': NONE, 'restart': 'unknown', 'solverControl': 'unknown', 'suppressed': False})"
+  }, 
+  "Step-1": {
+    "attributes": {
+      "description": "", 
+      "explicit": true, 
+      "matrixStorage": "SOLVER_DEFAULT", 
+      "nlgeom": 1, 
+      "previous": "Initial", 
+      "procedureType": "DYNAMIC_EXPLICIT", 
+      "timePeriod": 5.0
+    }, 
+    "object_type": "ExplicitDynamicsStep", 
+    "repr": "({'adaptiveMeshConstraintStates': 'Repository object', 'adaptiveMeshDomains': 'Repository object', 'adiabatic': OFF, 'allowAdaptiveMeshDomains': True, 'boundaryConditionStates': 'Repository object', 'control': 'Control object', 'convertSDI': PROPAGATED, 'description': '', 'diagnosticPrint': 'DiagnosticPrint object', 'explicit': True, 'fieldOutputRequestStates': 'Repository object', 'historyOutputRequestStates': 'Repository object', 'improvedDtMethod': True, 'interactionStates': 'Repository object', 'linearBulkViscosity': 0.06, 'loadCases': 'Repository object', 'loadStates': 'Repository object', 'massScaling': 'MassScalingArray object', 'matrixSolver': DIRECT, 'matrixStorage': SOLVER_DEFAULT, 'maxIncrement': 1.79769313486232e+308, 'monitor': 'unknown', 'name': 'Step-1', 'nlgeom': ON, 'nonmechanical': False, 'perturbation': False, 'predefinedFieldStates': 'Repository object', 'previous': 'Initial', 'procedureType': DYNAMIC_EXPLICIT, 'quadBulkViscosity': 1.2, 'restart': 'Restart object', 'scaleFactor': 1.0, 'solverControl': 'unknown', 'suppressed': False, 'timeIncrementationMethod': AUTOMATIC_GLOBAL, 'timePeriod': 5.0, 'userDefinedInc': 1.79769313486232e+308})"
+  }
+}
