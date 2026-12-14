@@ -1,0 +1,12 @@
+﻿family,level,Nu_N,lambda_u,relative_change,status,elapsed_seconds,note
+ritz,Level-1,4112611.1774738478,0.0037998812917471184,,PASS_BASE,,Production audit baseline.
+ritz,Level-2,4112611.177473847,0.0037998812917471184,2.264552943192503e-16,PASS,2.94,Level-1 to Level-2 result is numerically unchanged.
+integration,Gauss-xy2-z2,4112611.1774738478,0.0037998812917471184,,COARSE_REFERENCE,,Coarse through-thickness quadrature; not accepted as converged reference.
+integration,Gauss-xy2-z3,3891535.851787718,0.002928612524224981,0.05680927379470776,INTERMEDIATE,10.54,Large change from z2 exposes coarse z2 bias.
+integration,Gauss-xy2-z4,3888197.502076813,0.0029156509826187456,0.000858585426568962,PASS_FINE_PAIR,23.1242,z3 to z4 relative change is 8.586e-4.
+step,scale-1,4112611.1774738478,0.0037998812917471184,,COARSE_REFERENCE,,Baseline path step.
+step,scale-0.95,3961875.260233364,0.0030526459729624932,0.038046608572831486,FINE_REFERENCE,12.43,Smaller step selected a different equilibrium branch/path neighborhood.
+step,scale-0.9,3961875.2406943752,0.003052625591993746,4.9317526771764976e-09,PASS_FINE_PAIR_WITH_COARSE_BRANCH_SENSITIVITY,20.73,0.95 and 0.90 scales agree; scale-1 branch sensitivity remains recorded.
+imperfection_to_zero,scale-1,4112611.1774738478,0.0037998812917471184,,REFERENCE,,Original imperfection amplitudes.
+imperfection_to_zero,scale-0.8,4129130.122822516,0.003785099550499537,0.0040005872562273856,CHECK_POINT,2.27,Reduced imperfection; path response is not monotonic.
+imperfection_to_zero,scale-0.6,4104909.562140756,0.0032276269410125096,0.005900388380086264,CHECK_EXECUTED_NOT_YET_ASYMPTOTIC,11.08,Sequence has not yet demonstrated an asymptotic zero-imperfection limit.

@@ -1,0 +1,122 @@
+{
+  "case_id": "A8S6U1",
+  "integration": [
+    {
+      "pair": "Q0->Q1",
+      "Nu_relative": 2.5419049406749473e-09,
+      "lambda_relative": 1.0786376626518758e-05,
+      "parts_over_total": 2.5419048450259665e-09,
+      "amplitude_over_Bc": 2.7185900625068907e-08,
+      "branch_identity_same": true,
+      "postpeak_sufficient": true,
+      "force_energy_pass": true,
+      "pass": true
+    }
+  ],
+  "mode": [
+    {
+      "pair": "M0->M1",
+      "Nu_relative": 0.004543588678289335,
+      "lambda_relative": 0.008714592856076746,
+      "parts_over_total": 0.004543588678289335,
+      "amplitude_over_Bc": 1.9305526383437735e-05,
+      "branch_identity_same": true,
+      "postpeak_sufficient": true,
+      "force_energy_pass": true,
+      "pass": false
+    },
+    {
+      "pair": "M1->M2",
+      "Nu_relative": 0.0,
+      "lambda_relative": 9.499196372117969e-13,
+      "parts_over_total": 0.0,
+      "amplitude_over_Bc": 2.619895041651906e-15,
+      "branch_identity_same": true,
+      "postpeak_sufficient": true,
+      "force_energy_pass": true,
+      "pass": true
+    }
+  ],
+  "accepted_discretization": "L4_G4_C20x20x9_S10x10",
+  "integration_pass": true,
+  "mode_pass": true,
+  "formal_pass": true,
+  "runs": [
+    {
+      "label": "Q0",
+      "tag": "L2_G2_C16x16x7_S8x8",
+      "seconds": 4.012729167938232,
+      "case_id": "A8S6U1",
+      "status": "PASS",
+      "peak_branch": "primary",
+      "Nu_N": 19473758.488527678,
+      "Nu_MN": 19.47375848852768,
+      "lambda_u": 0.003003566013012854,
+      "peak_step": 17,
+      "n_branches": 1,
+      "accepted_points": 24,
+      "newton_iterations": 71,
+      "matrix_assemblies": 95,
+      "rejected_steps": 0,
+      "line_search_trials": 69,
+      "line_search_rejections": 0
+    },
+    {
+      "label": "Q1",
+      "tag": "L2_G2_C20x20x9_S10x10",
+      "seconds": 5.908836126327515,
+      "case_id": "A8S6U1",
+      "status": "PASS",
+      "peak_branch": "primary",
+      "Nu_N": 19473758.53802812,
+      "Nu_MN": 19.47375853802812,
+      "lambda_u": 0.0030035336157680638,
+      "peak_step": 17,
+      "n_branches": 1,
+      "accepted_points": 24,
+      "newton_iterations": 71,
+      "matrix_assemblies": 95,
+      "rejected_steps": 0,
+      "line_search_trials": 69,
+      "line_search_rejections": 0
+    },
+    {
+      "label": "M1",
+      "tag": "L3_G3_C20x20x9_S10x10",
+      "seconds": 6.947869777679443,
+      "case_id": "A8S6U1",
+      "status": "PASS",
+      "peak_branch": "primary",
+      "Nu_N": 19385677.99098731,
+      "Nu_MN": 19.385677990987308,
+      "lambda_u": 0.0029775851732885632,
+      "peak_step": 17,
+      "n_branches": 1,
+      "accepted_points": 24,
+      "newton_iterations": 79,
+      "matrix_assemblies": 103,
+      "rejected_steps": 0,
+      "line_search_trials": 75,
+      "line_search_rejections": 0
+    },
+    {
+      "label": "M2",
+      "tag": "L4_G4_C20x20x9_S10x10",
+      "seconds": 9.620286226272583,
+      "case_id": "A8S6U1",
+      "status": "PASS",
+      "peak_branch": "primary",
+      "Nu_N": 19385677.99098731,
+      "Nu_MN": 19.385677990987308,
+      "lambda_u": 0.0029775851732913917,
+      "peak_step": 17,
+      "n_branches": 1,
+      "accepted_points": 24,
+      "newton_iterations": 79,
+      "matrix_assemblies": 103,
+      "rejected_steps": 0,
+      "line_search_trials": 75,
+      "line_search_rejections": 0
+    }
+  ]
+}
