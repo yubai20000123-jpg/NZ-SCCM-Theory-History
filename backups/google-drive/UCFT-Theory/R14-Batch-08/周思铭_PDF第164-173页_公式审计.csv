@@ -1,0 +1,89 @@
+﻿pdf_page,printed_page,chapter,type,number,latex,context,links,status,issue
+164,141,第5章,编号公式,(5-37),"N_{y0,\mathrm{cr}}=\frac{\dfrac{\pi^2\sqrt{D_xD_y}}{b^2}\left[\left(\sqrt[4]{\frac{D_x}{D_y}}\frac{a}{mb}+\sqrt[4]{\frac{D_y}{D_x}}\frac{mb}{a}\right)^2+2\left(\frac{H}{\sqrt{D_xD_y}}-1\right)\right]}{1-\dfrac{\psi}{2}}",1×1系数矩阵的临界荷载集度；当ψ=0时原文称退化为式（5-76）。,引前（5-36）；引后（5-76）,原图逐符号首轮核对；待独立复核,
+164,141,第5章,编号公式,(5-38),"\begin{aligned}
+&\left\{\left[D_x\left(\frac\pi b\right)^4+D_y\left(\frac{m\pi}{a}\right)^4+2H\left(\frac{m\pi}{a}\right)^2\left(\frac\pi b\right)^2\right]-N_{y0}\left[\left(\frac{m\pi}{a}\right)^2-\frac\psi2\left(\frac{m\pi}{a}\right)^2\right]\right\}A_{11}-N_{y0}\frac{16m^2\psi}{9a^2}A_{12}=0,\\[5pt]
+&-N_{y0}\frac{16m^2\psi}{9a^2}A_{11}+\left\{\left[D_x\left(\frac{2\pi}{b}\right)^4+D_y\left(\frac{m\pi}{a}\right)^4+2H\left(\frac{m\pi}{a}\right)^2\left(\frac{2\pi}{b}\right)^2\right]-N_{y0}\left[\left(\frac{m\pi}{a}\right)^2-\frac\psi2\left(\frac{m\pi}{a}\right)^2\right]\right\}A_{12}=0
+\end{aligned}",选取2×2模态系数矩阵，原文打印为两行线性齐次方程；m按前文取定。,由（5-35），引出（5-39）,原图逐符号首轮核对；待独立复核,PDF第164页原式（5-38）第二行和第一行均对角括号中含同一(mπ/a)²项；不擅自改写。
+164,141,第5章,编号公式,(5-39),\left[\left(\frac{16m^2\psi}{9a^2}\right)^2-\left(\frac{m\pi}{a}\right)^4\left(1-\frac\psi2\right)^2\right]N_{y0}^2+(A+B)\left(\frac{m\pi}{a}\right)^2\left(1-\frac\psi2\right)N_{y0}-AB=0,由（5-38）系数行列式等于零得到荷载的二次方程；A、B见（5-40）、（5-41）。,（5-38）→（5-39）→（5-42）（5-44）,原图逐符号首轮核对；待独立复核,
+164,141,第5章,编号公式,(5-40),A=\frac{\pi^2m^2}{a^2}\cdot\frac{\pi^2\sqrt{D_xD_y}}{b^2}\left[\left(\sqrt[4]{\frac{D_x}{D_y}}\frac{a}{mb}+\sqrt[4]{\frac{D_y}{D_x}}\frac{mb}{a}\right)^2+2\left(\frac H{\sqrt{D_xD_y}}-1\right)\right],式（5-39）中A的定义。,代入（5-39）,原图逐符号首轮核对；待独立复核,
+164,141,第5章,编号公式,(5-41),B=\frac{\pi^2m^2}{a^2}\cdot\frac{\pi^2\sqrt{D_xD_y}}{(b/2)^2}\left[\left(\sqrt[4]{\frac{D_x}{D_y}}\frac{2a}{mb}+\sqrt[4]{\frac{D_y}{D_x}}\frac{mb}{2a}\right)^2+2\left(\frac H{\sqrt{D_xD_y}}-1\right)\right],式（5-39）中B的定义，采用b/2的形式。,代入（5-39）,原图逐符号首轮核对；待独立复核,
+164,141,第5章,编号公式,(5-42),-\left(\frac{m\pi}{a}\right)^4N_{y0}^2+(A+B)\left(\frac{m\pi}{a}\right)^2N_{y0}-AB=0,取ψ=0轴压工况，由（5-39）得到的二次式。,（5-39） ψ=0,原图逐符号首轮核对；待独立复核,
+164,141,第5章,编号公式,(5-43),"N_{y0,\mathrm{cr}}=\frac{\pi^2\sqrt{D_xD_y}}{b^2}\left[\left(\sqrt[4]{\frac{D_x}{D_y}}\frac{a}{mb}+\sqrt[4]{\frac{D_y}{D_x}}\frac{mb}{a}\right)^2+2\left(\frac H{\sqrt{D_xD_y}}-1\right)\right]",由（5-42）二次方程求轴压临界荷载；原文指出同式（5-76）。,（5-42）→（5-43）；比对（5-76）,原图逐符号首轮核对；待独立复核,
+164,141,第5章,无编号实质性数学关系/参数表/图标,荷载工况,"\psi=0\;(\mathrm{轴压}),\qquad\psi=2\;(\mathrm{纯弯})",式（5-37）与（5-39）附近给出的两种退化工况。,,原始图表或正文视觉核对；非独立编号公式,
+165,142,第5章,编号公式,(5-44),\left(\frac{32}{9}\frac{m^2}{a^2}\right)^2N_{y0}^2-AB=0,令ψ=2表示纯弯，式（5-39）退化。,（5-39） ψ=2,原图逐符号首轮核对；待独立复核,
+165,142,第5章,编号公式,(5-45),"N_{y0,\mathrm{cr}}=\frac{\pi^2\sqrt{D_xD_y}}{b^2}\sqrt{\frac{81\pi^4}{256}\left[\left(\sqrt[4]{\frac{D_x}{D_y}}\frac a{mb}+\sqrt[4]{\frac{D_y}{D_x}}\frac{mb}a\right)^2+2\left(\frac H{\sqrt{D_xD_y}}-1\right)\right]\left[\left(\sqrt[4]{\frac{D_x}{D_y}}\frac{2a}{mb}+\sqrt[4]{\frac{D_y}{D_x}}\frac{mb}{2a}\right)^2+2\left(\frac H{\sqrt{D_xD_y}}-1\right)\right]}",2×2系数矩阵在纯弯工况下x=0边缘的临界荷载集度。,（5-44）→（5-45）,原图逐符号首轮核对；待独立复核,
+165,142,第5章,编号公式,(5-46),"N_{y0,\mathrm{cr}}=\frac{\pi^2\sqrt{D_xD_y}}{b^2}\left[\frac{9\pi^2}{16}\left(\frac a{mb}+\frac{mb}a\right)\left(\frac{2a}{mb}+\frac{mb}{2a}\right)\right]",各向同性退化，原文令D=Dx=Dy，H=D，但式中前因子仍印作√(DxDy)。,（5-45）→（5-46）,原图逐符号首轮核对；待独立复核,各向同性条件后（5-46）前因子仍印作√(DxDy)，按原图照录。
+165,142,第5章,编号公式,(5-47),k=\frac{9\pi^2}{16}\left(2\beta^2+\frac1{2\beta^2}+\frac52\right)\ge\frac{81\pi^2}{32}=24.98,四边简支各向同性纯弯情况下2阶系数矩阵屈曲系数下界；β=a/(mb)。,（5-46）→（5-47）,原图逐符号首轮核对；待独立复核,
+165,142,第5章,编号公式,(5-48),\begin{vmatrix}C_{11}&C_{12}&0\\C_{21}&C_{22}&C_{23}\\0&C_{32}&C_{33}\end{vmatrix}=0,3×3系数矩阵行列式为零。,（5-48）→（5-49）,原图逐符号首轮核对；待独立复核,
+165,142,第5章,编号公式,(5-49),C_{11}C_{22}C_{33}-C_{11}C_{23}^2-C_{33}C_{12}^2=0,三阶矩阵行列式展开；原文注明C12=C21、C23=C32。,（5-48）→（5-49）,原图逐符号首轮核对；待独立复核,
+165,142,第5章,编号公式,(5-50),"C_{11}=\left(\frac{m\pi}a\right)^2\left[N_{\mathrm{cr},\psi=0,b}-N_{y0}\left(1-\frac\psi2\right)\right]",第一个对角元采用宽度b的均布轴压临界荷载。,用于（5-49）,原图逐符号首轮核对；待独立复核,
+165,142,第5章,编号公式,(5-51),"C_{22}=\left(\frac{m\pi}a\right)^2\left[N_{\mathrm{cr},\psi=0,b/2}-N_{y0}\left(1-\frac\psi2\right)\right]",第二个对角元采用宽度b/2的均布轴压临界荷载。,用于（5-49）,原图逐符号首轮核对；待独立复核,
+165,142,第5章,编号公式,(5-52),"C_{33}=\left(\frac{m\pi}a\right)^2\left[N_{\mathrm{cr},\psi=0,b/3}-N_{y0}\left(1-\frac\psi2\right)\right]",第三个对角元采用宽度b/3的均布轴压临界荷载。,用于（5-49）,原图逐符号首轮核对；待独立复核,
+165,142,第5章,编号公式,(5-53),C_{12}=C_{21}=-N_{y0}\cdot\frac{m^2\psi}{a^2}\cdot\frac{16}{9},1、2模态相邻耦合系数。,（5-50）—（5-54）→（5-49）,原图逐符号首轮核对；待独立复核,
+165,142,第5章,编号公式,(5-54),C_{23}=C_{32}=-N_{y0}\cdot\frac{m^2\psi}{a^2}\cdot\frac{48}{25},2、3模态相邻耦合系数。,（5-50）—（5-54）→（5-49）,原图逐符号首轮核对；待独立复核,
+165,142,第5章,无编号实质性数学关系/参数表/图标,各向同性退化,"D=D_x=D_y,\quad H=D,\qquad\beta=\frac a{mb}",（5-46）与（5-47）之间的原文条件。,,原始图表或正文视觉核对；非独立编号公式,
+166,143,第5章,编号公式,(5-55),"N_{\mathrm{cr},\psi=0,b}=\frac{\pi^2\sqrt{D_xD_y}}{b^2}\left[\left(\sqrt[4]{\frac{D_x}{D_y}}\frac{a}{mb}+\sqrt[4]{\frac{D_y}{D_x}}\frac{mb}{a}\right)^2+2\left(\frac H{\sqrt{D_xD_y}}-1\right)\right]",ψ=0，墙宽为b时的轴压临界荷载；用于三阶矩阵C_ii的定义。,（5-50）—（5-52）→（5-55）—（5-57）,原图逐符号首轮核对；待独立复核,
+166,143,第5章,编号公式,(5-56),"N_{\mathrm{cr},\psi=0,b/2}=\frac{4\pi^2\sqrt{D_xD_y}}{b^2}\left[\left(\sqrt[4]{\frac{D_x}{D_y}}\frac{2a}{mb}+\sqrt[4]{\frac{D_y}{D_x}}\frac{mb}{2a}\right)^2+2\left(\frac H{\sqrt{D_xD_y}}-1\right)\right]",ψ=0，墙宽为b/2时的轴压临界荷载；用于三阶矩阵C_ii的定义。,（5-50）—（5-52）→（5-55）—（5-57）,原图逐符号首轮核对；待独立复核,
+166,143,第5章,编号公式,(5-57),"N_{\mathrm{cr},\psi=0,b/3}=\frac{9\pi^2\sqrt{D_xD_y}}{b^2}\left[\left(\sqrt[4]{\frac{D_x}{D_y}}\frac{3a}{mb}+\sqrt[4]{\frac{D_y}{D_x}}\frac{mb}{3a}\right)^2+2\left(\frac H{\sqrt{D_xD_y}}-1\right)\right]",ψ=0，墙宽为b/3时的轴压临界荷载；用于三阶矩阵C_ii的定义。,（5-50）—（5-52）→（5-55）—（5-57）,原图逐符号首轮核对；待独立复核,
+166,143,第5章,编号公式,(5-58),"\begin{aligned}
+&\left[\frac{2304}{625}\left(1-\frac\psi2\right)\frac{m^2\psi^2}{a^4}+\frac{256}{81}\left(1-\frac\psi2\right)\frac{m^2\psi^2}{a^4}-\left(\frac\pi a\right)^4\left(1-\frac\psi2\right)^3\right]N_{y0}^3\\
+&+\Bigg[\left(\frac{m\pi}a\right)^4\left(1-\frac\psi2\right)^2N_{\mathrm{cr},\psi=0,b}+\left(\frac{m\pi}a\right)^4\left(1-\frac\psi2\right)^2N_{\mathrm{cr},\psi=0,b/2}\\
+&\quad+\left(\frac{m\pi}a\right)^4\left(1-\frac\psi2\right)^2N_{\mathrm{cr},\psi=0,b/3}-\frac{2304}{625}\frac{m^2\psi^2}{a^4}N_{\mathrm{cr},\psi=0,b}-\frac{256}{81}\frac{m^2\psi^2}{a^4}N_{\mathrm{cr},\psi=0,b/3}\Bigg]N_{y0}^2\\
+&-\Bigg[\left(\frac{m\pi}a\right)^4\left(1-\frac\psi2\right)N_{\mathrm{cr},\psi=0,b}\,N_{\mathrm{cr},\psi=0,b/2}\\
+&\quad+\left(\frac{m\pi}a\right)^4\left(1-\frac\psi2\right)N_{\mathrm{cr},\psi=0}\,N_{\mathrm{cr},\psi=0,b/3}\\
+&\quad+\left(\frac{m\pi}a\right)^4\left(1-\frac\psi2\right)N_{\mathrm{cr},\psi=0,b/2}\,N_{\mathrm{cr},\psi=0,b/3}\Bigg]N_{y0}\\
+&+\left(\frac{m\pi}a\right)^4N_{\mathrm{cr},\psi=0,b}\,N_{\mathrm{cr},\psi=0,b/2}\,N_{\mathrm{cr},\psi=0,b/3}=0
+\end{aligned}",3×3矩阵特征方程化成关于Ny0的三次多项式，逐行保留原印刷项。,（5-49）+（5-50）—（5-54）→（5-58）,完整视觉转写；复杂长式需独立逐项复核,"原式第二个交叉乘积中的N_cr,ψ=0缺少b后缀；另三次项中m²ψ²/a⁴与前三项量纲不完全一致。均按原图保留。"
+166,143,第5章,编号公式,(5-59),"N_{y0,\mathrm{cr}}=\frac{\pi^2\sqrt{D_xD_y}}{b^2}\sqrt{\frac{\pi^4\left[\left(\sqrt[4]{\frac{D_x}{D_y}}\frac{ma}{b}+\sqrt[4]{\frac{D_y}{D_x}}\frac{b}{ma}\right)^2+2\left(\frac{H}{\sqrt{D_xD_y}}-1\right)\right]\left[\left(\sqrt[4]{\frac{D_x}{D_y}}\frac{2a}{mb}+\sqrt[4]{\frac{D_y}{D_x}}\frac{mb}{2a}\right)^2+2\left(\frac H{\sqrt{D_xD_y}}-1\right)\right]\left[\left(\sqrt[4]{\frac{D_x}{D_y}}\frac{3a}{mb}+\sqrt[4]{\frac{D_y}{D_x}}\frac{mb}{3a}\right)^2+2\left(\frac H{\sqrt{D_xD_y}}-1\right)\right]}{\frac{256}{625}\left[\left(\sqrt[4]{\frac{D_x}{D_y}}\frac a{mb}+\sqrt[4]{\frac{D_y}{D_x}}\frac{mb}a\right)^2+2\left(\frac H{\sqrt{D_xD_y}}-1\right)\right]+\frac{256}{81}\left[\left(\sqrt[4]{\frac{D_x}{D_y}}\frac{3a}{mb}+\sqrt[4]{\frac{D_y}{D_x}}\frac{mb}{3a}\right)^2+2\left(\frac H{\sqrt{D_xD_y}}-1\right)\right]}}",ψ=2纯弯时三阶系数矩阵的x=0临界荷载集度；保留三个模态因子以及分母两项。,（5-58） ψ=2→（5-59）,完整视觉转写；长根式须独立复核,第一乘积因子在原图印作ma/b与b/ma，而相邻因子采用a/(mb)与mb/a；没有擅自统一。
+166,143,第5章,编号公式,(5-60),k=\sqrt{\frac{\pi^4\left(\frac a{mb}+\frac{mb}a\right)^2\left(\frac{2a}{mb}+\frac{mb}{2a}\right)^2\left(\frac{3a}{mb}+\frac{mb}{3a}\right)^2}{\frac{256}{625}\left(\frac a{mb}+\frac{mb}a\right)^2+\frac{256}{81}\left(\frac{3a}{mb}+\frac{mb}{3a}\right)^2}},各向同性下3阶矩阵纯弯屈曲系数，原文报告k最小23.94，2阶最小24.98，差4.3%。,（5-59）→（5-60）,原图逐符号首轮核对；待独立复核,
+166,143,第5章,无编号实质性数学关系/参数表/图标,纯弯比较,"k_{2\times2,\min}=24.98,\qquad k_{3\times3,\min}=23.94,\qquad\mathrm{差异}=4.3\%",（5-60）后的原作者比较结果。,,原始图表或正文视觉核对；非独立编号公式,
+167,144,第5章,编号公式,(5-61),M_x=-\left(D_x\frac{\partial^2w}{\partial x^2}+D_\mu\frac{\partial^2w}{\partial y^2}\right),沿x法向的弯矩与正交各向异性曲率及泊松附加刚度关系。,（5-61）—（5-64）→（5-65）—（5-68）,原图逐符号首轮核对；待独立复核,
+167,144,第5章,编号公式,(5-62),M_y=-\left(D_y\frac{\partial^2w}{\partial y^2}+D_\mu\frac{\partial^2w}{\partial x^2}\right),沿y法向的弯矩。,（5-61）—（5-64）→（5-68）,原图逐符号首轮核对；待独立复核,
+167,144,第5章,编号公式,(5-63),M_{xy}=-D_{xy}\frac{\partial^2w}{\partial x\cdot\partial y},x面扭矩与混合二阶导数关系，按原图保留中间乘号。,（5-61）—（5-64）→（5-68）,原图逐符号首轮核对；待独立复核,
+167,144,第5章,编号公式,(5-64),M_{yx}=-D_{yx}\frac{\partial^2w}{\partial x\cdot\partial y},y面扭矩关系；原图用D_yx并未直接代换D_xy。,（5-61）—（5-64）→（5-68）,原图逐符号首轮核对；待独立复核,
+167,144,第5章,编号公式,(5-65),\frac{\partial M_x}{\partial x}+\frac{\partial M_{yx}}{\partial y}=Q_x,x面上弯矩和扭矩产生z向剪力平衡。,（5-61）—（5-67）→（5-68）,原图逐符号首轮核对；待独立复核,
+167,144,第5章,编号公式,(5-66),\frac{\partial M_y}{\partial y}+\frac{\partial M_{xy}}{\partial x}=Q_y,y面上的剪力平衡。,（5-61）—（5-67）→（5-68）,原图逐符号首轮核对；待独立复核,
+167,144,第5章,编号公式,(5-67),\frac{\partial Q_x}{\partial x}+\frac{\partial Q_y}{\partial y}=N\frac{\partial^2w}{\partial y^2},面外平衡；原文N为y方向均布荷载。,（5-61）—（5-67）→（5-68）,原图逐符号首轮核对；待独立复核,
+167,144,第5章,无编号实质性数学关系/参数表/图标,面内与横向内力,"M_x,\,M_y,\,M_{xy},\,M_{yx},\,Q_x,\,Q_y,\,N",图5.1前的各内力、弯矩、扭矩和剪力符号定义：N为y向均布荷载。,,原始图表或正文视觉核对；非独立编号公式,
+168,145,第5章,编号公式,(5-68),D_x\frac{\partial^4w}{\partial x^4}+2(D_{xy}+D_\mu)\frac{\partial^4w}{\partial x^2\partial y^2}+D_y\frac{\partial^4w}{\partial y^4}=-N\frac{\partial^2w}{\partial y^2},把弯矩、扭矩本构式代入剪力与面外平衡，形成四阶屈曲微分方程。,（5-61）—（5-67）→（5-68）,原图逐符号首轮核对；待独立复核,
+168,145,第5章,编号公式,(5-69),\theta=\frac H{\sqrt{D_xD_y}},将D_xy与D_mu合成为H后引入无量纲参数θ。,（5-68）→（5-70）,原图逐符号首轮核对；待独立复核,
+168,145,第5章,编号公式,(5-70),"D_x\frac{\partial^4w}{\partial x^4}+2\sqrt{D_xD_y}\,\theta\frac{\partial^4w}{\partial x^2\partial y^2}+D_y\frac{\partial^4w}{\partial y^4}=-N\frac{\partial^2w}{\partial y^2}",屈曲微分方程改为θ形式。,（5-69）代入（5-68）,原图逐符号首轮核对；待独立复核,
+168,145,第5章,编号公式,(5-71),w=\sum_{m=1}^{\infty}\sum_{n=1}^{\infty}A_{mn}\cdot\sin\frac{n\pi x}{b}\cdot\sin\frac{m\pi y}{a},作者取四边简支双重正弦位移函数：m为高度y方向半波数、n为宽度x方向半波数。,（5-71）代入（5-70）,原图逐符号首轮核对；待独立复核,
+168,145,第5章,无编号实质性数学关系/参数表/图标,H的定义,H=D_{xy}+D_\mu,（5-68）后正文将自由扭转刚度与泊松附加刚度合并为H。,,原始图表或正文视觉核对；非独立编号公式,
+168,145,第5章,无编号实质性数学关系/参数表/图标,半波指标,m:\ y\text{方向半波数};\quad n:\ x\text{方向半波数};\quad A_{mn}:\text{幅值},（5-71）后的原文符号定义。,,原始图表或正文视觉核对；非独立编号公式,
+169,146,第5章,编号公式,(5-72),"\begin{aligned}
+&\sum_{m=1}^{\infty}\sum_{n=1}^{\infty}A_{mn}\cdot\left[D_x\left(\frac{n\pi}{b}\right)^4+2\sqrt{D_xD_y}\,\theta\left(\frac{n\pi}{b}\right)^2\left(\frac{m\pi}{a}\right)^2+D_y\left(\frac{m\pi}{a}\right)^4\right]\cdot\left(\sin\frac{n\pi x}{b}\cdot\sin\frac{m\pi y}{a}\right)\\
+&\qquad=N\cdot\sum_{m=1}^{\infty}\sum_{n=1}^{\infty}A_{mn}\cdot\left[\left(\frac{m\pi}{a}\right)^2\sin\frac{n\pi x}{b}\cdot\sin\frac{m\pi y}{a}\right]
+\end{aligned}",将式（5-71）代入屈曲微分方程（5-70）；保留两边双求和结构。,（5-70）+（5-71）→（5-72）,原图逐符号首轮核对；待独立复核,
+169,146,第5章,编号公式,(5-73),"\begin{cases}\displaystyle\int_0^b\left(\sin\frac{n\pi x}{b}\cdot\sin\frac{n'\pi x}{b}\right)\mathrm dx=0,&n\ne n',\\[5pt]\displaystyle\int_0^b\left(\sin\frac{n\pi x}{b}\cdot\sin\frac{n'\pi x}{b}\right)\mathrm dx=\frac b2,&n=n'.\end{cases}","[0,b]区间内的正弦正交关系，乘以sin(n′πx/b)后积分。",（5-72）+（5-73）→（5-74）,原图逐符号首轮核对；待独立复核,
+169,146,第5章,编号公式,(5-74),"\begin{aligned}
+&\sum_{m=1}^{\infty}A_{mn'}\left[D_x\left(\frac{n'\pi}{b}\right)^4+2\sqrt{D_xD_y}\,\theta\left(\frac{n'\pi}{b}\right)^2\left(\frac{m\pi}{a}\right)^2+D_y\left(\frac{m\pi}{a}\right)^4\right]\cdot\sin\frac{m\pi y}{a}\\
+&\qquad=N\cdot\sum_{m=1}^{\infty}A_{mn'}\cdot\left[\left(\frac{m\pi}{a}\right)^2\sin\frac{m\pi y}{a}\right]
+\end{aligned}",沿宽度方向x正交积分后，消去n求和，仅余m求和。,（5-72）+（5-73）→（5-74）,原图逐符号首轮核对；待独立复核,
+169,146,第5章,编号公式,(5-75),"A_{m'n'}\left[D_x\left(\frac{n'\pi}{b}\right)^4+2\sqrt{D_xD_y}\,\theta\left(\frac{n'\pi}{b}\right)^2\left(\frac{m'\pi}{a}\right)^2+D_y\left(\frac{m'\pi}{a}\right)^4\right]=N\cdot A_{m'n'}\left(\frac{m'\pi}{a}\right)^2",第二次正交后得到单个模态幅值代数方程。,（5-74）→（5-75）,原图逐符号首轮核对；待独立复核,"第169页正文称两边乘sin(m′πx/b)·dx并在[0,b]积分，但上式应在y方向积分才与印刷（5-75）形式相符；此处正文错误照录疑点，不修订原式。"
+169,146,第5章,无编号实质性数学关系/参数表/图标,图5.2半波示例,"m=4,\qquad n=1",图5.2标识的高度方向四半波、宽度方向一半波。,,原始图表或正文视觉核对；非独立编号公式,
+170,147,第5章,编号公式,(5-76),N_{\mathrm{cr}}=\left\{\left[\left(\frac{D_x}{D_y}\right)^{\frac14}\frac a{mb}+\left(\frac{D_y}{D_x}\right)^{\frac14}\frac{mb}a\right]^2+2(\theta-1)\right\}\cdot\frac{\pi^2\sqrt{D_xD_y}}{b^2},作者称n=1给出轴压弹性屈曲荷载；与ψ=0的能量法一阶结果（5-37）吻合。,（5-75）取n=1→（5-76）；对比（5-37）,原图逐符号首轮核对；待独立复核,
+170,147,第5章,编号公式,(5-77),k_{\mathrm{th}}=\left[\left(\frac{D_x}{D_y}\right)^{\frac14}\frac a{mb}+\left(\frac{D_y}{D_x}\right)^{\frac14}\frac{mb}a\right]^2+2(\theta-1),理论屈曲系数k_th的表达式。,（5-76）→（5-77）,原图逐符号首轮核对；待独立复核,
+170,147,第5章,编号公式,(5-78),N_{\mathrm{cr}}=\left(\frac a{mb}+\frac{mb}a\right)^2\cdot\frac{\pi^2D}{b^2},各向同性退化，原文令D=Dx=Dy=H。,（5-76）各向同性退化,原图逐符号首轮核对；待独立复核,
+170,147,第5章,编号公式,(5-79),N_{\mathrm{cr}}=\frac{a^2}{m^2b^2}\cdot\frac{\pi^2D_x}{b^2}+\frac{m^2\pi^2D_y}{a^2}+\frac{2\pi^2H}{b^2},作者将四边简支轴压屈曲荷载拆成Dx、Dy及H三个刚度贡献，并给出物理解释。,（5-76）的等价物理分项形式,原图逐符号首轮核对；待独立复核,原图第一项为a²/(m²b²)×π²Dx/b²，按原文保留，即使可能与式（5-76）按量纲等价关系存疑。
+170,147,第5章,编号公式,(5-80),\beta=\left(\frac{D_x}{D_y}\right)^{\frac14}\frac ab,定义转换高宽比β。,（5-77）→（5-81）,原图逐符号首轮核对；待独立复核,
+170,147,第5章,编号公式,(5-81),k_{\mathrm{th}}=\left(\frac\beta m+\frac m\beta\right)^2+2(\theta-1),用转换高宽比β表达理论屈曲系数。,（5-80）代入（5-77）,原图逐符号首轮核对；待独立复核,
+170,147,第5章,无编号实质性数学关系/参数表/图标,半波选择条件,n=1,作者在从（5-75）推（5-76）时给出的宽度方向半波选择。,,原始图表或正文视觉核对；非独立编号公式,
+171,148,第5章,编号公式,(5-82),"m=\begin{cases}m_1,&\displaystyle\frac\beta{m_1}+\frac{m_1}\beta\le\frac\beta{m_2}+\frac{m_2}\beta,\\[6pt]m_2,&\displaystyle\frac\beta{m_1}+\frac{m_1}\beta\ge\frac\beta{m_2}+\frac{m_2}\beta.\end{cases}",m1、m2为β相邻正整数，按式（5-81）的最小值择取；正文另规定β≤1时m=1。,（5-81）→（5-82）,原图逐符号首轮核对；待独立复核,相等号时两分支条件同时成立，原文没有规定平局策略；只保留原印刷不等式。
+171,148,第5章,无编号实质性数学关系/参数表/图标,连续m最优点,"m=\beta,\qquad k_{\min}=4+2(\theta-1)",（5-82）前作者将m暂当连续未知量求下包络最低点。,,原始图表或正文视觉核对；非独立编号公式,
+171,148,第5章,无编号实质性数学关系/参数表/图标,低转换高宽比规则,\beta\le1\ \Longrightarrow\ m=1,（5-82）下方文字给出的特殊取值规则。,,原始图表或正文视觉核对；非独立编号公式,
+171,148,第5章,无编号实质性数学关系/参数表/图标,图5.3函数,k_{\mathrm{th}}=\left(\beta/m+m/\beta\right)^2+2(\theta-1),图5.3曲线标注；与式（5-81）重复，是图形中的表达。,,原始图表或正文视觉核对；非独立编号公式,
+171,148,第5章,无编号实质性数学关系/参数表/图标,材料变化,"f_y=235,355,460\ \mathrm{MPa};\qquad f_{cu}=40,50,60\ \mathrm{MPa}",表5.1前正文说明四边简支轴压算例材料取值。,,原始图表或正文视觉核对；非独立编号公式,
+171,148,第5章,无编号实质性数学关系/参数表/图标,墙厚变化,"h=100,130,150,160,180,200\ \mathrm{mm}",表5.1前第3组试件墙厚度取值。,,原始图表或正文视觉核对；非独立编号公式,
+171,148,第5章,无编号实质性数学关系/参数表/图标,高度宽度范围,a=3000\text{--}9000\ \mathrm{mm};\qquad b=2000\text{--}12000\ \mathrm{mm},第4组几何参数范围，原文给定间隔1000mm。,,原始图表或正文视觉核对；非独立编号公式,
+172,149,第5章,编号公式,(5-83),k_{\mathrm{FE}}=\frac{P_{\mathrm{eig}}\cdot b}{\pi^2\sqrt{D_xD_y}},将有限元特征值Peig转换为有限元屈曲系数k_FE，与式（5-81）的k_th比较。,（5-81）理论系数 vs （5-83）有限元系数,原图逐符号首轮核对；待独立复核,
+172,149,第5章,无编号实质性数学关系/参数表/图标,表5.1第1组,"n_s=30,\ l_s=200\,\mathrm{mm},\ h=100--130\,\mathrm{mm},\ t_s=4\,\mathrm{mm},\ f_y=235--460\,\mathrm{MPa},\ f_{cu}=40\,\mathrm{MPa},\ a=6000\,\mathrm{mm},\ b=6000\,\mathrm{mm}",表5.1按列逐行转写，符号和数值与原图对应。,,原始图表或正文视觉核对；非独立编号公式,
+172,149,第5章,无编号实质性数学关系/参数表/图标,表5.1第2组,"n_s=30,\ l_s=200\,\mathrm{mm},\ h=100--130\,\mathrm{mm},\ t_s=4\,\mathrm{mm},\ f_y=355\,\mathrm{MPa},\ f_{cu}=40--60\,\mathrm{MPa},\ a=6000\,\mathrm{mm},\ b=6000\,\mathrm{mm}",表5.1按列逐行转写，符号和数值与原图对应。,,原始图表或正文视觉核对；非独立编号公式,
+172,149,第5章,无编号实质性数学关系/参数表/图标,表5.1第3组,"n_s=40,\ l_s=200\,\mathrm{mm},\ h=100--200\,\mathrm{mm},\ t_s=4\,\mathrm{mm},\ f_y=355\,\mathrm{MPa},\ f_{cu}=40\,\mathrm{MPa},\ a=6000\,\mathrm{mm},\ b=8000\,\mathrm{mm}",表5.1按列逐行转写，符号和数值与原图对应。,,原始图表或正文视觉核对；非独立编号公式,
+172,149,第5章,无编号实质性数学关系/参数表/图标,表5.1第4组,"n_s=10--60,\ l_s=200\,\mathrm{mm},\ h=100--130\,\mathrm{mm},\ t_s=4\,\mathrm{mm},\ f_y=355\,\mathrm{MPa},\ f_{cu}=40\,\mathrm{MPa},\ a=3000--9000\,\mathrm{mm},\ b=2000--12000\,\mathrm{mm}",表5.1按列逐行转写，符号和数值与原图对应。,,原始图表或正文视觉核对；非独立编号公式,
+172,149,第5章,无编号实质性数学关系/参数表/图标,图5.4误差公式,\mathrm{Error}=\frac{k_{\mathrm{th}}-k_{\mathrm{FE}}}{k_{\mathrm{FE}}},图5.4(b)印刷的误差定义，未取绝对值。,,原始图表或正文视觉核对；非独立编号公式,
+172,149,第5章,无编号实质性数学关系/参数表/图标,误差占比,<5\%:68.7\%;\quad5\%\text{--}10\%:23\%;\quad>10\%:8.3\%;\quad\overline{\mathrm{error}}=5.14\%,图5.4及相邻正文给出的误差分布。,,原始图表或正文视觉核对；非独立编号公式,
+173,150,第5章,无编号实质性数学关系/参数表/图标,四边简支非加载边,"u_z=0,\quad u_x=u_y=u_{rx}=u_{ry}=u_{rz}=\mathrm{unset}",第173页正文直接打印的非加载边约束条件。,,原始图表或正文视觉核对；非独立编号公式,
+173,150,第5章,无编号实质性数学关系/参数表/图标,例证试件参数,"a=6000\,\mathrm{mm},\ b=6000\,\mathrm{mm},\ h=130\,\mathrm{mm},\ f_y=355\,\mathrm{MPa},\ f_{cu}=40\,\mathrm{MPa}",图5.5算例的原文参数。,,原始图表或正文视觉核对；非独立编号公式,
+173,150,第5章,无编号实质性数学关系/参数表/图标,Mises未屈服区域,\sigma_{\mathrm{VM}}=233\text{--}294\ \mathrm{MPa},图5.5钢管束正背面应力分布正文范围。,,原始图表或正文视觉核对；非独立编号公式,
+173,150,第5章,无编号实质性数学关系/参数表/图标,墙宽分区,"0\text{--}\frac b3,\quad \frac b3\text{--}\frac{2b}3,\quad\frac{2b}3\text{--}b",第173页末尾正文说明将宽度分为三个区域，后文跨页接续。,,原始图表或正文视觉核对；非独立编号公式,原文在此页结尾尚未完整介绍第三分区；只记录可核的区间。
