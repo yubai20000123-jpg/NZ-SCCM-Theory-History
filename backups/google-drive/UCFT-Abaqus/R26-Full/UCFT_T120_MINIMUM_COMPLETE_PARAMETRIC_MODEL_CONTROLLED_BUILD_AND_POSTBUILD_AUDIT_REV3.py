@@ -1,0 +1,3257 @@
+# -*- coding: ascii -*-
+from __future__ import print_function
+
+from abaqus import mdb
+from abaqusConstants import *
+import hashlib
+import imp
+import math
+import mesh
+import os
+import traceback
+
+
+SCRIPT_NAME = (
+    'UCFT_T120_MINIMUM_COMPLETE_PARAMETRIC_MODEL_'
+    'CONTROLLED_BUILD_AND_POSTBUILD_AUDIT_REV3.py'
+)
+SCRIPT_REVISION = 3
+SCRIPT_BUILD_MARKER = (
+    'UCFT_T120_MINIMUM_COMPLETE_R3_ABSTRACT_SECTION_'
+    'COPY_CONSTRUCTOR_FIVE_CORE_OBJECTS_AND_'
+    'TRANSACTION_ROLLBACK'
+)
+
+TARGET_MODEL_NAME = (
+    'UCFT_T120_PARAMETRIC_MINIMUM_V1'
+)
+
+SOURCE_NATIVE_MODEL_NAME = (
+    'Buckle-Test-T120-0707'
+)
+SOURCE_ANALYSIS_MODEL_NAME = (
+    'UCFT_T120_GS_EXPLICIT'
+)
+
+EXPECTED_CAE_PATH = (
+    r'C:\03SCI\abaqus-UCFT test\GS_boundary.cae'
+)
+EXPECTED_WORKING_DIRECTORY = (
+    r'C:\03SCI\abaqus-UCFT test'
+)
+
+EXACT_RECIPE_PATH = (
+    r'C:\03SCI\abaqus-UCFT test'
+    r'\UCFT_STAGE1B_EXACT_GEOMETRY_'
+    r'RECIPE_IMPLEMENTATION_REV3.py'
+)
+EXACT_RECIPE_SIZE = 45809
+EXACT_RECIPE_SHA256 = (
+    '99d955e93c9eb71d7c417bca0b0af82a'
+    '6420a7519e445b48296a89c560f13795'
+)
+EXACT_RECIPE_EXECUTION_TOKEN = (
+    'UCFT_STAGE1B_EXACT_RECIPE_BUILD_R1_EXPLICIT'
+)
+
+BRANCH_NAME = 'T120'
+
+CORE_PART_NAMES = (
+    'c-c',
+    'c-s-shell',
+    'Part-25',
+    'Part-27',
+    'GS_SHELL_PART_V23',
+)
+
+DEPRECATED_PART_NAMES = (
+    'DB',
+    'DB-Jiao',
+)
+
+EXPECTED_INSTANCE_COUNT = 28
+EXPECTED_CONNECTOR_INSTANCE_COUNT = 12
+EXPECTED_PIN_INSTANCE_COUNT = 12
+EXPECTED_GS_INSTANCE_COUNT = 2
+
+EXPECTED_CONSTRAINT_COUNT = 43
+EXPECTED_INTERACTION_COUNT = 16
+EXPECTED_REFERENCE_POINT_COUNT = 2
+EXPECTED_STEP_COUNT = 2
+
+COORD_TOL = 1.0e-6
+GEOMETRY_CLASSIFICATION_TOL = 1.0e-5
+
+UHPC_SEED_SIZE = 50.0
+SHELL_SEED_SIZE = 50.0
+CONNECTOR_SEED_SIZE = 10.0
+PIN_SEED_SIZE = 10.0
+
+PIN_DIAMETER = 50.0
+PIN_RADIUS = 25.0
+PIN_LENGTH = 260.0
+CONNECTOR_HOLE_RADIUS = 25.0
+
+GS_WIDTH = 1600.0
+GS_DEPTH = 50.0
+GS_HALF_WIDTH = 800.0
+GS_HALF_DEPTH = 25.0
+GS_INNER_HALF_BAND = 6.25
+GS_X_DIVISIONS = 256
+GS_OUTER_Y_DIVISIONS = 3
+GS_INNER_Y_DIVISIONS = 1
+
+STEP_TIME_PERIOD = 5.0
+LOAD_DISPLACEMENT_U3 = 15.0
+FRICTION_COEFFICIENT = 0.4
+
+BUILD_STAGE = 'NOT_STARTED'
+BUILD_OBJECT = 'NONE'
+BUILD_DETAIL = 'NONE'
+BUILD_SUCCESS = False
+TARGET_CREATED = False
+BUILD_RECORDS = []
+
+
+class MinimumBuildError(Exception):
+    pass
+
+
+def set_context(stage, object_name, detail):
+    global BUILD_STAGE
+    global BUILD_OBJECT
+    global BUILD_DETAIL
+
+    BUILD_STAGE = stage
+    BUILD_OBJECT = object_name
+    BUILD_DETAIL = detail
+
+
+def text_value(value):
+    try:
+        return str(value)
+    except Exception:
+        return '<UNPRINTABLE>'
+
+
+def yes_no(value):
+    if value:
+        return 'YES'
+    return 'NO'
+
+
+def native_sorted_keys(repository):
+    keys = []
+
+    for key in repository.keys():
+        keys.append(key)
+
+    keys.sort()
+    return tuple(keys)
+
+
+def normalized_path(path):
+    return os.path.normcase(
+        os.path.normpath(path)
+    )
+
+
+def sha256_file(path):
+    digest = hashlib.sha256()
+    handle = open(path, 'rb')
+
+    try:
+        while True:
+            block = handle.read(1024 * 1024)
+
+            if not block:
+                break
+
+            digest.update(block)
+    finally:
+        handle.close()
+
+    return digest.hexdigest()
+
+
+def file_contract(
+        path,
+        expected_size,
+        expected_sha256):
+
+    present = os.path.isfile(path)
+
+    if not present:
+        return {
+            'pass': False,
+            'present': False,
+            'size': -1,
+            'sha256': 'MISSING',
+        }
+
+    size = os.path.getsize(path)
+    digest = sha256_file(path)
+
+    return {
+        'pass': (
+            size == expected_size and
+            digest == expected_sha256
+        ),
+        'present': True,
+        'size': size,
+        'sha256': digest,
+    }
+
+
+def repository_counts(model):
+    return (
+        len(model.parts),
+        len(model.materials),
+        len(model.sections),
+        len(model.rootAssembly.instances),
+        len(model.rootAssembly.sets),
+        len(model.rootAssembly.surfaces),
+        len(model.rootAssembly.referencePoints),
+        len(model.constraints),
+        len(model.interactions),
+        len(model.interactionProperties),
+        len(model.boundaryConditions),
+        len(model.loads),
+        len(model.steps),
+        len(model.fieldOutputRequests),
+        len(model.historyOutputRequests),
+        len(model.amplitudes),
+    )
+
+
+def protected_snapshot():
+    model_names = native_sorted_keys(
+        mdb.models
+    )
+    job_names = native_sorted_keys(
+        mdb.jobs
+    )
+    records = []
+
+    for model_name in model_names:
+        if model_name == TARGET_MODEL_NAME:
+            continue
+
+        records.append(
+            (
+                model_name,
+                repository_counts(
+                    mdb.models[model_name]
+                ),
+            )
+        )
+
+    return {
+        'path': text_value(mdb.pathName),
+        'cwd': os.getcwd(),
+        'models': model_names,
+        'jobs': job_names,
+        'records': tuple(records),
+    }
+
+
+def protected_snapshot_equal(
+        before,
+        after,
+        allow_target):
+
+    before_models = []
+
+    for name in before['models']:
+        if name != TARGET_MODEL_NAME:
+            before_models.append(name)
+
+    after_models = []
+
+    for name in after['models']:
+        if name != TARGET_MODEL_NAME:
+            after_models.append(name)
+
+    target_contract = True
+
+    if allow_target:
+        target_contract = (
+            TARGET_MODEL_NAME in
+            after['models']
+        )
+    else:
+        target_contract = (
+            TARGET_MODEL_NAME not in
+            after['models']
+        )
+
+    return (
+        before['path'] == after['path'] and
+        normalized_path(
+            before['cwd']
+        ) == normalized_path(
+            after['cwd']
+        ) and
+        tuple(before_models) ==
+        tuple(after_models) and
+        before['jobs'] == after['jobs'] and
+        before['records'] ==
+        after['records'] and
+        target_contract
+    )
+
+
+def append_record(kind, name, detail):
+    BUILD_RECORDS.append(
+        (
+            kind,
+            name,
+            detail,
+        )
+    )
+
+    print(
+        'BUILD_RECORD='
+        'KIND:%s|NAME:%s|DETAIL:%s' % (
+            kind,
+            name,
+            detail,
+        )
+    )
+
+
+def require(condition, message):
+    if not condition:
+        raise MinimumBuildError(message)
+
+
+def robust_centroid3(face):
+    value = face.getCentroid()
+
+    if len(value) == 3:
+        return (
+            float(value[0]),
+            float(value[1]),
+            float(value[2]),
+        )
+
+    if len(value) == 1:
+        first = value[0]
+
+        if len(first) == 3:
+            return (
+                float(first[0]),
+                float(first[1]),
+                float(first[2]),
+            )
+
+    raise MinimumBuildError(
+        'FACE_CENTROID_STRUCTURE_UNSUPPORTED'
+    )
+
+
+def vertex_bbox(vertices):
+    bbox = vertices.getBoundingBox()
+
+    return (
+        tuple(bbox['low']),
+        tuple(bbox['high']),
+    )
+
+
+def bbox_close(
+        actual,
+        expected_low,
+        expected_high,
+        tolerance):
+
+    low = actual[0]
+    high = actual[1]
+    index = 0
+
+    while index < 3:
+        if abs(
+                float(low[index]) -
+                float(expected_low[index])
+        ) > tolerance:
+            return False
+
+        if abs(
+                float(high[index]) -
+                float(expected_high[index])
+        ) > tolerance:
+            return False
+
+        index += 1
+
+    return True
+
+
+def sequence_from_objects(objects):
+    output = []
+
+    for item in objects:
+        output.append(item)
+
+    return tuple(output)
+
+
+def unique_objects(objects):
+    output = []
+    seen = {}
+
+    for item in objects:
+        key = int(item.index)
+
+        if key not in seen:
+            seen[key] = True
+            output.append(item)
+
+    return tuple(output)
+
+
+def find_face_at_points(
+        part,
+        points,
+        expected_count,
+        name):
+
+    found = []
+
+    for point in points:
+        face_array = part.faces.findAt(
+            (tuple(point),)
+        )
+
+        require(
+            len(face_array) == 1,
+            (
+                'FACE_FINDAT_NOT_UNIQUE:'
+                '%s:POINT=%s:COUNT=%d' % (
+                    name,
+                    text_value(point),
+                    len(face_array),
+                )
+            ),
+        )
+        found.append(face_array[0])
+
+    found = unique_objects(found)
+
+    require(
+        len(found) == expected_count,
+        (
+            'FACE_SELECTION_COUNT_MISMATCH:'
+            '%s:EXPECTED=%d:ACTUAL=%d' % (
+                name,
+                expected_count,
+                len(found),
+            )
+        ),
+    )
+
+    return found
+
+
+def classify_faces_by_coordinate(
+        part,
+        axis_index,
+        coordinate_value,
+        name,
+        predicate):
+
+    faces = []
+
+    for face in part.faces:
+        centroid = robust_centroid3(face)
+
+        if abs(
+                centroid[axis_index] -
+                coordinate_value
+        ) <= GEOMETRY_CLASSIFICATION_TOL:
+            if predicate is None or predicate(
+                    centroid):
+                faces.append(face)
+
+    require(
+        len(faces) > 0,
+        'FACE_CLASSIFICATION_EMPTY:%s' %
+        name,
+    )
+
+    return tuple(faces)
+
+
+def create_surface(
+        part,
+        name,
+        faces,
+        side):
+
+    require(
+        name not in
+        native_sorted_keys(
+            part.surfaces
+        ),
+        'PART_SURFACE_NAME_COLLISION:%s' %
+        name,
+    )
+
+    if side == 'SIDE1':
+        part.Surface(
+            name=name,
+            side1Faces=faces,
+        )
+    elif side == 'SIDE2':
+        part.Surface(
+            name=name,
+            side2Faces=faces,
+        )
+    else:
+        raise MinimumBuildError(
+            'UNKNOWN_SURFACE_SIDE:%s' %
+            side
+        )
+
+    append_record(
+        'PART_SURFACE',
+        name,
+        'FACE_COUNT:%d|SIDE:%s' % (
+            len(faces),
+            side,
+        ),
+    )
+
+
+def copy_required_materials_and_sections(
+        target,
+        source_native,
+        source_analysis):
+
+    set_context(
+        'COPY_MATERIAL_SECTION',
+        TARGET_MODEL_NAME,
+        'Q355_UC141_Q355_4MM_GS_SECTION',
+    )
+
+    target.Material(
+        name='Q355',
+        objectToCopy=(
+            source_native.materials[
+                'Q355'
+            ]
+        ),
+    )
+    target.Material(
+        name='UC141',
+        objectToCopy=(
+            source_native.materials[
+                'UC141'
+            ]
+        ),
+    )
+
+    target.Section(
+        name='Q355',
+        objectToCopy=(
+            source_native.sections[
+                'Q355'
+            ]
+        ),
+    )
+    target.Section(
+        name='UC141',
+        objectToCopy=(
+            source_native.sections[
+                'UC141'
+            ]
+        ),
+    )
+    target.Section(
+        name='Q355-4mm',
+        objectToCopy=(
+            source_native.sections[
+                'Q355-4mm'
+            ]
+        ),
+    )
+    target.Section(
+        name='GS_GENERAL_STIFFNESS',
+        objectToCopy=(
+            source_analysis.sections[
+                'Section-1-_PICKEDSET4'
+            ]
+        ),
+    )
+
+    require(
+        native_sorted_keys(
+            target.materials
+        ) == (
+            'Q355',
+            'UC141',
+        ),
+        'TARGET_MATERIAL_NAMES_NOT_EXACT',
+    )
+
+    expected_sections = (
+        'GS_GENERAL_STIFFNESS',
+        'Q355',
+        'Q355-4mm',
+        'UC141',
+    )
+
+    require(
+        native_sorted_keys(
+            target.sections
+        ) == expected_sections,
+        'TARGET_SECTION_NAMES_NOT_EXACT',
+    )
+
+    expected_section_types = (
+        (
+            'GS_GENERAL_STIFFNESS',
+            'GeneralStiffnessSection',
+        ),
+        (
+            'Q355',
+            'HomogeneousSolidSection',
+        ),
+        (
+            'Q355-4mm',
+            'HomogeneousShellSection',
+        ),
+        (
+            'UC141',
+            'HomogeneousSolidSection',
+        ),
+    )
+
+    for section_name, expected_type in (
+            expected_section_types):
+        actual_type = type(
+            target.sections[
+                section_name
+            ]
+        ).__name__
+
+        require(
+            actual_type == expected_type,
+            (
+                'TARGET_SECTION_RUNTIME_TYPE_MISMATCH:'
+                '%s:EXPECTED=%s:ACTUAL=%s' % (
+                    section_name,
+                    expected_type,
+                    actual_type,
+                )
+            ),
+        )
+
+    print(
+        'SECTION_COPY_CONSTRUCTOR_CONTRACT='
+        'METHOD:Model.Section|'
+        'Q355:HomogeneousSolidSection|'
+        'UC141:HomogeneousSolidSection|'
+        'Q355-4mm:HomogeneousShellSection|'
+        'GS_GENERAL_STIFFNESS:GeneralStiffnessSection|'
+        'PASS:YES'
+    )
+
+    append_record(
+        'MATERIAL_SECTION',
+        'CORE',
+        (
+            'MATERIALS:Q355;UC141|'
+            'SECTIONS:Q355;UC141;'
+            'Q355-4mm;GS_GENERAL_STIFFNESS'
+        ),
+    )
+
+
+def import_exact_recipe():
+    set_context(
+        'IMPORT_EXACT_RECIPE',
+        EXACT_RECIPE_PATH,
+        'FILE_CONTRACT_AND_MODULE_IMPORT',
+    )
+
+    contract = file_contract(
+        EXACT_RECIPE_PATH,
+        EXACT_RECIPE_SIZE,
+        EXACT_RECIPE_SHA256,
+    )
+
+    print(
+        'EXACT_RECIPE_FILE_CONTRACT='
+        'PATH:%s|PRESENT:%s|SIZE:%d|'
+        'EXPECTED_SIZE:%d|SHA256:%s|'
+        'EXPECTED_SHA256:%s|PASS:%s' % (
+            EXACT_RECIPE_PATH,
+            yes_no(contract['present']),
+            contract['size'],
+            EXACT_RECIPE_SIZE,
+            contract['sha256'],
+            EXACT_RECIPE_SHA256,
+            yes_no(contract['pass']),
+        )
+    )
+
+    require(
+        contract['pass'],
+        'EXACT_RECIPE_FILE_CONTRACT_FAILED',
+    )
+
+    module = imp.load_source(
+        '__ucft_exact_geometry_recipe_r3__',
+        EXACT_RECIPE_PATH,
+    )
+
+    require(
+        module.REQUIRED_EXECUTION_TOKEN ==
+        EXACT_RECIPE_EXECUTION_TOKEN,
+        'EXACT_RECIPE_EXECUTION_TOKEN_DRIFT',
+    )
+
+    return module
+
+
+def build_four_core_parts(
+        target,
+        recipe_module):
+
+    set_context(
+        'BUILD_CORE_PARTS',
+        TARGET_MODEL_NAME,
+        'c-c;c-s-shell;Part-25;Part-27',
+    )
+
+    recipe_module.build_c_c(
+        target,
+        BRANCH_NAME,
+        True,
+        EXACT_RECIPE_EXECUTION_TOKEN,
+    )
+    recipe_module.build_c_s_shell(
+        target,
+        BRANCH_NAME,
+        True,
+        EXACT_RECIPE_EXECUTION_TOKEN,
+    )
+    recipe_module.build_part_25(
+        target,
+        BRANCH_NAME,
+        True,
+        EXACT_RECIPE_EXECUTION_TOKEN,
+    )
+    recipe_module.build_part_27(
+        target,
+        BRANCH_NAME,
+        True,
+        EXACT_RECIPE_EXECUTION_TOKEN,
+    )
+
+    expected = (
+        'Part-25',
+        'Part-27',
+        'c-c',
+        'c-s-shell',
+    )
+
+    require(
+        native_sorted_keys(
+            target.parts
+        ) == expected,
+        'FOUR_CORE_PART_NAMES_NOT_EXACT',
+    )
+
+    bbox_contracts = (
+        (
+            'c-c',
+            (-796.0, -21.0, 0.0),
+            (796.0, 21.0, 3000.0),
+        ),
+        (
+            'c-s-shell',
+            (0.0, 0.0, 0.0),
+            (1600.0, 50.0, 3000.0),
+        ),
+        (
+            'Part-25',
+            (-175.0, -80.0, 0.0),
+            (155.0, 80.0, 20.0),
+        ),
+        (
+            'Part-27',
+            (-25.0, -130.0, -25.0),
+            (25.0, 130.0, 25.0),
+        ),
+    )
+
+    for part_name, expected_low, expected_high in bbox_contracts:
+        part = target.parts[part_name]
+        bbox = vertex_bbox(part.vertices)
+
+        require(
+            bbox_close(
+                bbox,
+                expected_low,
+                expected_high,
+                COORD_TOL,
+            ),
+            'PART_BBOX_CONTRACT_FAILED:%s' %
+            part_name,
+        )
+
+        append_record(
+            'CORE_PART',
+            part_name,
+            (
+                'CELLS:%d|FACES:%d|EDGES:%d|'
+                'VERTICES:%d|BBOX_LOW:%s|'
+                'BBOX_HIGH:%s' % (
+                    len(part.cells),
+                    len(part.faces),
+                    len(part.edges),
+                    len(part.vertices),
+                    text_value(bbox[0]),
+                    text_value(bbox[1]),
+                )
+            ),
+        )
+
+
+def build_gs_part(target):
+    set_context(
+        'BUILD_GS_PART',
+        'GS_SHELL_PART_V23',
+        'RECTANGULAR_SHELL_1600x50_STRUCTURED',
+    )
+
+    sketch_name = (
+        '__UCFT_GS_PARAMETRIC_PROFILE__'
+    )
+    sketch = target.ConstrainedSketch(
+        name=sketch_name,
+        sheetSize=2000.0,
+    )
+
+    sketch.rectangle(
+        point1=(
+            -GS_HALF_WIDTH,
+            -GS_HALF_DEPTH,
+        ),
+        point2=(
+            GS_HALF_WIDTH,
+            GS_HALF_DEPTH,
+        ),
+    )
+
+    sketch.Line(
+        point1=(
+            -GS_HALF_WIDTH,
+            -GS_INNER_HALF_BAND,
+        ),
+        point2=(
+            GS_HALF_WIDTH,
+            -GS_INNER_HALF_BAND,
+        ),
+    )
+    sketch.Line(
+        point1=(
+            -GS_HALF_WIDTH,
+            0.0,
+        ),
+        point2=(
+            GS_HALF_WIDTH,
+            0.0,
+        ),
+    )
+    sketch.Line(
+        point1=(
+            -GS_HALF_WIDTH,
+            GS_INNER_HALF_BAND,
+        ),
+        point2=(
+            GS_HALF_WIDTH,
+            GS_INNER_HALF_BAND,
+        ),
+    )
+
+    part = target.Part(
+        name='GS_SHELL_PART_V23',
+        dimensionality=THREE_D,
+        type=DEFORMABLE_BODY,
+    )
+    part.BaseShell(
+        sketch=sketch
+    )
+
+    del target.sketches[
+        sketch_name
+    ]
+
+    require(
+        len(part.faces) == 4,
+        (
+            'GS_FACE_COUNT_MISMATCH:'
+            'EXPECTED=4:ACTUAL=%d' %
+            len(part.faces)
+        ),
+    )
+
+    part.Set(
+        name='GS_ALL_FACES',
+        faces=part.faces[:],
+    )
+    part.SectionAssignment(
+        region=part.sets[
+            'GS_ALL_FACES'
+        ],
+        sectionName=(
+            'GS_GENERAL_STIFFNESS'
+        ),
+        offset=0.0,
+        offsetType=MIDDLE_SURFACE,
+        thicknessAssignment=FROM_SECTION,
+    )
+
+    neg_faces = []
+    pos_faces = []
+    mid_edges = []
+
+    for face in part.faces:
+        centroid = robust_centroid3(face)
+
+        if centroid[1] < (
+                -GS_INNER_HALF_BAND +
+                COORD_TOL):
+            neg_faces.append(face)
+
+        if centroid[1] > (
+                GS_INNER_HALF_BAND -
+                COORD_TOL):
+            pos_faces.append(face)
+
+    for edge in part.edges:
+        point = edge.pointOn[0]
+
+        if abs(
+                float(point[1])
+        ) <= COORD_TOL:
+            mid_edges.append(edge)
+
+    require(
+        len(neg_faces) == 1,
+        'GS_NEGY_FACE_COUNT_NOT_ONE',
+    )
+    require(
+        len(pos_faces) == 1,
+        'GS_POSY_FACE_COUNT_NOT_ONE',
+    )
+    require(
+        len(mid_edges) == 1,
+        'GS_MIDLINE_EDGE_COUNT_NOT_ONE',
+    )
+
+    part.Surface(
+        name='GS_TIE_NEGY',
+        side1Faces=tuple(
+            neg_faces
+        ),
+    )
+    part.Surface(
+        name='GS_TIE_POSY',
+        side1Faces=tuple(
+            pos_faces
+        ),
+    )
+    part.Surface(
+        name='GS_MIDLINE',
+        side1Edges=tuple(
+            mid_edges
+        ),
+    )
+
+    part.setMeshControls(
+        regions=part.faces[:],
+        technique=STRUCTURED,
+        elemShape=QUAD,
+    )
+
+    horizontal_edges = []
+    vertical_outer_edges = []
+    vertical_inner_edges = []
+
+    for edge in part.edges:
+        size = float(edge.getSize())
+
+        if abs(
+                size - GS_WIDTH
+        ) <= COORD_TOL:
+            horizontal_edges.append(edge)
+        elif abs(
+                size - (
+                    GS_HALF_DEPTH -
+                    GS_INNER_HALF_BAND
+                )
+        ) <= COORD_TOL:
+            vertical_outer_edges.append(
+                edge
+            )
+        elif abs(
+                size - GS_INNER_HALF_BAND
+        ) <= COORD_TOL:
+            vertical_inner_edges.append(
+                edge
+            )
+
+    require(
+        len(horizontal_edges) == 5,
+        (
+            'GS_HORIZONTAL_EDGE_COUNT_MISMATCH:'
+            'EXPECTED=5:ACTUAL=%d' %
+            len(horizontal_edges)
+        ),
+    )
+    require(
+        len(vertical_outer_edges) == 4,
+        (
+            'GS_OUTER_VERTICAL_EDGE_COUNT_MISMATCH:'
+            'EXPECTED=4:ACTUAL=%d' %
+            len(vertical_outer_edges)
+        ),
+    )
+    require(
+        len(vertical_inner_edges) == 4,
+        (
+            'GS_INNER_VERTICAL_EDGE_COUNT_MISMATCH:'
+            'EXPECTED=4:ACTUAL=%d' %
+            len(vertical_inner_edges)
+        ),
+    )
+
+    part.seedEdgeByNumber(
+        edges=tuple(horizontal_edges),
+        number=GS_X_DIVISIONS,
+        constraint=FIXED,
+    )
+    part.seedEdgeByNumber(
+        edges=tuple(
+            vertical_outer_edges
+        ),
+        number=GS_OUTER_Y_DIVISIONS,
+        constraint=FIXED,
+    )
+    part.seedEdgeByNumber(
+        edges=tuple(
+            vertical_inner_edges
+        ),
+        number=GS_INNER_Y_DIVISIONS,
+        constraint=FIXED,
+    )
+
+    element_type = mesh.ElemType(
+        elemCode=S4R,
+        elemLibrary=EXPLICIT,
+        secondOrderAccuracy=OFF,
+        hourglassControl=DEFAULT,
+    )
+    part.setElementType(
+        regions=(part.faces,),
+        elemTypes=(element_type,),
+    )
+    part.generateMesh()
+
+    require(
+        len(part.nodes) == 2313,
+        (
+            'GS_NODE_COUNT_MISMATCH:'
+            'EXPECTED=2313:ACTUAL=%d' %
+            len(part.nodes)
+        ),
+    )
+    require(
+        len(part.elements) == 2048,
+        (
+            'GS_ELEMENT_COUNT_MISMATCH:'
+            'EXPECTED=2048:ACTUAL=%d' %
+            len(part.elements)
+        ),
+    )
+
+    append_record(
+        'GS_PART',
+        'GS_SHELL_PART_V23',
+        (
+            'FACES:%d|EDGES:%d|NODES:%d|'
+            'ELEMENTS:%d|ELEMENT_TYPE:%s' % (
+                len(part.faces),
+                len(part.edges),
+                len(part.nodes),
+                len(part.elements),
+                part.elements[0].type,
+            )
+        ),
+    )
+
+    return part
+
+
+def create_uhpc_semantic_surfaces(part):
+    set_context(
+        'CREATE_SEMANTIC_REGIONS',
+        'c-c',
+        'END_AND_SHELL_INTERFACES',
+    )
+
+    load_neg = classify_faces_by_coordinate(
+        part,
+        2,
+        0.0,
+        'UHPC_LOAD_NEGY',
+        lambda c: c[1] < 0.0,
+    )
+    load_pos = classify_faces_by_coordinate(
+        part,
+        2,
+        0.0,
+        'UHPC_LOAD_POSY',
+        lambda c: c[1] > 0.0,
+    )
+    fix_neg = classify_faces_by_coordinate(
+        part,
+        2,
+        3000.0,
+        'UHPC_FIX_NEGY',
+        lambda c: c[1] < 0.0,
+    )
+    fix_pos = classify_faces_by_coordinate(
+        part,
+        2,
+        3000.0,
+        'UHPC_FIX_POSY',
+        lambda c: c[1] > 0.0,
+    )
+
+    x_neg = classify_faces_by_coordinate(
+        part,
+        0,
+        -796.0,
+        'UHPC_X_NEG',
+        None,
+    )
+    x_pos = classify_faces_by_coordinate(
+        part,
+        0,
+        796.0,
+        'UHPC_X_POS',
+        None,
+    )
+    y_neg = classify_faces_by_coordinate(
+        part,
+        1,
+        -21.0,
+        'UHPC_Y_NEG',
+        None,
+    )
+    y_pos = classify_faces_by_coordinate(
+        part,
+        1,
+        21.0,
+        'UHPC_Y_POS',
+        None,
+    )
+
+    create_surface(
+        part,
+        'UHPC_END_LOAD_NEGY',
+        load_neg,
+        'SIDE1',
+    )
+    create_surface(
+        part,
+        'UHPC_END_LOAD_POSY',
+        load_pos,
+        'SIDE1',
+    )
+    create_surface(
+        part,
+        'UHPC_END_FIX_NEGY',
+        fix_neg,
+        'SIDE1',
+    )
+    create_surface(
+        part,
+        'UHPC_END_FIX_POSY',
+        fix_pos,
+        'SIDE1',
+    )
+    create_surface(
+        part,
+        'UHPC_INTERFACE_X_NEG',
+        x_neg,
+        'SIDE1',
+    )
+    create_surface(
+        part,
+        'UHPC_INTERFACE_X_POS',
+        x_pos,
+        'SIDE1',
+    )
+    create_surface(
+        part,
+        'UHPC_INTERFACE_Y_NEG',
+        y_neg,
+        'SIDE1',
+    )
+    create_surface(
+        part,
+        'UHPC_INTERFACE_Y_POS',
+        y_pos,
+        'SIDE1',
+    )
+
+
+def create_shell_semantic_surfaces(part):
+    set_context(
+        'CREATE_SEMANTIC_REGIONS',
+        'c-s-shell',
+        'OUTER_INTERFACES_PBL',
+    )
+
+    x_neg = classify_faces_by_coordinate(
+        part,
+        0,
+        0.0,
+        'SHELL_X_NEG',
+        None,
+    )
+    x_pos = classify_faces_by_coordinate(
+        part,
+        0,
+        1600.0,
+        'SHELL_X_POS',
+        None,
+    )
+    y_neg = classify_faces_by_coordinate(
+        part,
+        1,
+        0.0,
+        'SHELL_Y_NEG',
+        None,
+    )
+    y_pos = classify_faces_by_coordinate(
+        part,
+        1,
+        50.0,
+        'SHELL_Y_POS',
+        None,
+    )
+
+    create_surface(
+        part,
+        'SHELL_INTERFACE_X_NEG',
+        x_neg,
+        'SIDE1',
+    )
+    create_surface(
+        part,
+        'SHELL_INTERFACE_X_POS',
+        x_pos,
+        'SIDE1',
+    )
+    create_surface(
+        part,
+        'SHELL_INTERFACE_Y_NEG',
+        y_neg,
+        'SIDE1',
+    )
+    create_surface(
+        part,
+        'SHELL_INTERFACE_Y_POS',
+        y_pos,
+        'SIDE1',
+    )
+
+    part.Surface(
+        name='SHELL_ALL_FACES',
+        side1Faces=part.faces[:],
+    )
+
+    require(
+        'UCFT_PBL_WEB_FACES' in
+        native_sorted_keys(
+            part.sets
+        ),
+        'PBL_FACE_SET_MISSING_FROM_EXACT_RECIPE',
+    )
+
+    append_record(
+        'PBL_REGION',
+        'UCFT_PBL_WEB_FACES',
+        (
+            'FACE_COUNT:%d|HOLE_COUNT:0|'
+            'INTEGRAL_WITH_SHELL:YES' % (
+                len(
+                    part.sets[
+                        'UCFT_PBL_WEB_FACES'
+                    ].faces
+                )
+            )
+        ),
+    )
+
+
+def create_connector_semantic_surfaces(part):
+    set_context(
+        'CREATE_SEMANTIC_REGIONS',
+        'Part-25',
+        'HOLE_AND_THREE_SHELL_TIE_GROUPS',
+    )
+
+    hole_points = []
+    angles = (
+        45.0,
+        135.0,
+        225.0,
+        315.0,
+    )
+
+    for angle in angles:
+        radians = math.radians(angle)
+        hole_points.append(
+            (
+                -120.0 +
+                CONNECTOR_HOLE_RADIUS *
+                math.cos(radians),
+                CONNECTOR_HOLE_RADIUS *
+                math.sin(radians),
+                10.0,
+            )
+        )
+
+    hole_faces = find_face_at_points(
+        part,
+        hole_points,
+        4,
+        'CONNECTOR_HOLE_WALL',
+    )
+
+    back_faces = find_face_at_points(
+        part,
+        (
+            (-20.0, -12.5, 10.0),
+            (-20.0, 12.5, 10.0),
+        ),
+        2,
+        'CONNECTOR_TIE_BACK',
+    )
+    lower_faces = find_face_at_points(
+        part,
+        (
+            (67.5, -25.0, 10.0),
+        ),
+        1,
+        'CONNECTOR_TIE_LOWER',
+    )
+    upper_faces = find_face_at_points(
+        part,
+        (
+            (67.5, 25.0, 10.0),
+        ),
+        1,
+        'CONNECTOR_TIE_UPPER',
+    )
+
+    create_surface(
+        part,
+        'CONNECTOR_HOLE_WALL',
+        hole_faces,
+        'SIDE1',
+    )
+    create_surface(
+        part,
+        'CONNECTOR_TIE_BACK',
+        back_faces,
+        'SIDE1',
+    )
+    create_surface(
+        part,
+        'CONNECTOR_TIE_LOWER',
+        lower_faces,
+        'SIDE1',
+    )
+    create_surface(
+        part,
+        'CONNECTOR_TIE_UPPER',
+        upper_faces,
+        'SIDE1',
+    )
+
+
+def create_pin_semantic_surfaces(part):
+    set_context(
+        'CREATE_SEMANTIC_REGIONS',
+        'Part-27',
+        'CYLINDRICAL_CONTACT',
+    )
+
+    points = []
+    y_values = (
+        -65.0,
+        65.0,
+    )
+    angles = (
+        45.0,
+        135.0,
+        225.0,
+        315.0,
+    )
+
+    for y_value in y_values:
+        for angle in angles:
+            radians = math.radians(angle)
+            points.append(
+                (
+                    PIN_RADIUS *
+                    math.cos(radians),
+                    y_value,
+                    PIN_RADIUS *
+                    math.sin(radians),
+                )
+            )
+
+    cylinder_faces = find_face_at_points(
+        part,
+        points,
+        8,
+        'PIN_CYLINDRICAL_CONTACT',
+    )
+
+    create_surface(
+        part,
+        'PIN_CYLINDRICAL_CONTACT',
+        cylinder_faces,
+        'SIDE1',
+    )
+
+
+def mesh_solid_part(
+        part,
+        seed_size,
+        part_name):
+
+    set_context(
+        'MESH_PART',
+        part_name,
+        'C3D8R_STRUCTURED',
+    )
+
+    part.setMeshControls(
+        regions=part.cells[:],
+        technique=STRUCTURED,
+        elemShape=HEX,
+    )
+    part.seedPart(
+        size=seed_size,
+        deviationFactor=0.1,
+        minSizeFactor=0.1,
+    )
+    element_type = mesh.ElemType(
+        elemCode=C3D8R,
+        elemLibrary=EXPLICIT,
+        kinematicSplit=AVERAGE_STRAIN,
+        secondOrderAccuracy=OFF,
+        hourglassControl=DEFAULT,
+        distortionControl=DEFAULT,
+    )
+    part.setElementType(
+        regions=(part.cells,),
+        elemTypes=(element_type,),
+    )
+    part.generateMesh()
+
+    require(
+        len(part.nodes) > 0,
+        'PART_NODE_COUNT_ZERO:%s' %
+        part_name,
+    )
+    require(
+        len(part.elements) > 0,
+        'PART_ELEMENT_COUNT_ZERO:%s' %
+        part_name,
+    )
+
+    for element in part.elements:
+        require(
+            element.type == 'C3D8R',
+            (
+                'UNEXPECTED_ELEMENT_TYPE:'
+                '%s:%s' % (
+                    part_name,
+                    element.type,
+                )
+            ),
+        )
+
+    append_record(
+        'MESH',
+        part_name,
+        (
+            'NODES:%d|ELEMENTS:%d|TYPE:C3D8R|'
+            'SEED_SIZE:%g' % (
+                len(part.nodes),
+                len(part.elements),
+                seed_size,
+            )
+        ),
+    )
+
+
+def mesh_shell_part(part):
+    set_context(
+        'MESH_PART',
+        'c-s-shell',
+        'S4R_QUAD',
+    )
+
+    part.setMeshControls(
+        regions=part.faces[:],
+        elemShape=QUAD,
+    )
+    part.seedPart(
+        size=SHELL_SEED_SIZE,
+        deviationFactor=0.1,
+        minSizeFactor=0.1,
+    )
+    element_type = mesh.ElemType(
+        elemCode=S4R,
+        elemLibrary=EXPLICIT,
+        secondOrderAccuracy=OFF,
+        hourglassControl=DEFAULT,
+    )
+    part.setElementType(
+        regions=(part.faces,),
+        elemTypes=(element_type,),
+    )
+    part.generateMesh()
+
+    require(
+        len(part.nodes) > 0,
+        'SHELL_NODE_COUNT_ZERO',
+    )
+    require(
+        len(part.elements) > 0,
+        'SHELL_ELEMENT_COUNT_ZERO',
+    )
+
+    for element in part.elements:
+        require(
+            element.type == 'S4R',
+            (
+                'UNEXPECTED_SHELL_ELEMENT_TYPE:%s' %
+                element.type
+            ),
+        )
+
+    append_record(
+        'MESH',
+        'c-s-shell',
+        (
+            'NODES:%d|ELEMENTS:%d|TYPE:S4R|'
+            'SEED_SIZE:%g' % (
+                len(part.nodes),
+                len(part.elements),
+                SHELL_SEED_SIZE,
+            )
+        ),
+    )
+
+
+def create_core_meshes(target):
+    create_uhpc_semantic_surfaces(
+        target.parts['c-c']
+    )
+    create_shell_semantic_surfaces(
+        target.parts['c-s-shell']
+    )
+    create_connector_semantic_surfaces(
+        target.parts['Part-25']
+    )
+    create_pin_semantic_surfaces(
+        target.parts['Part-27']
+    )
+
+    mesh_solid_part(
+        target.parts['c-c'],
+        UHPC_SEED_SIZE,
+        'c-c',
+    )
+    mesh_shell_part(
+        target.parts['c-s-shell']
+    )
+    mesh_solid_part(
+        target.parts['Part-25'],
+        CONNECTOR_SEED_SIZE,
+        'Part-25',
+    )
+    mesh_solid_part(
+        target.parts['Part-27'],
+        PIN_SEED_SIZE,
+        'Part-27',
+    )
+
+
+CONNECTOR_RECORDS = (
+    (
+        'PART-25-L-01',
+        -780.0,
+        0.0,
+        240.0,
+        False,
+    ),
+    (
+        'PART-25-R-01',
+        780.0,
+        0.0,
+        260.0,
+        True,
+    ),
+    (
+        'PART-25-L-02',
+        -780.0,
+        0.0,
+        740.0,
+        False,
+    ),
+    (
+        'PART-25-R-02',
+        780.0,
+        0.0,
+        760.0,
+        True,
+    ),
+    (
+        'PART-25-L-03',
+        -780.0,
+        0.0,
+        1240.0,
+        False,
+    ),
+    (
+        'PART-25-R-03',
+        780.0,
+        0.0,
+        1260.0,
+        True,
+    ),
+    (
+        'PART-25-L-04',
+        -780.0,
+        0.0,
+        1740.0,
+        False,
+    ),
+    (
+        'PART-25-R-04',
+        780.0,
+        0.0,
+        1760.0,
+        True,
+    ),
+    (
+        'PART-25-L-05',
+        -780.0,
+        0.0,
+        2240.0,
+        False,
+    ),
+    (
+        'PART-25-R-05',
+        780.0,
+        0.0,
+        2260.0,
+        True,
+    ),
+    (
+        'PART-25-L-06',
+        -780.0,
+        0.0,
+        2740.0,
+        False,
+    ),
+    (
+        'PART-25-R-06',
+        780.0,
+        0.0,
+        2760.0,
+        True,
+    ),
+)
+
+PIN_RECORDS = (
+    (
+        'PART-27-L-01',
+        -900.0,
+        0.0,
+        240.0,
+    ),
+    (
+        'PART-27-R-01',
+        900.0,
+        0.0,
+        250.0,
+    ),
+    (
+        'PART-27-L-02',
+        -900.0,
+        0.0,
+        740.0,
+    ),
+    (
+        'PART-27-R-02',
+        900.0,
+        0.0,
+        750.0,
+    ),
+    (
+        'PART-27-L-03',
+        -900.0,
+        0.0,
+        1240.0,
+    ),
+    (
+        'PART-27-R-03',
+        900.0,
+        0.0,
+        1250.0,
+    ),
+    (
+        'PART-27-L-04',
+        -900.0,
+        0.0,
+        1740.0,
+    ),
+    (
+        'PART-27-R-04',
+        900.0,
+        0.0,
+        1750.0,
+    ),
+    (
+        'PART-27-L-05',
+        -900.0,
+        0.0,
+        2240.0,
+    ),
+    (
+        'PART-27-R-05',
+        900.0,
+        0.0,
+        2250.0,
+    ),
+    (
+        'PART-27-L-06',
+        -900.0,
+        0.0,
+        2740.0,
+    ),
+    (
+        'PART-27-R-06',
+        900.0,
+        0.0,
+        2750.0,
+    ),
+)
+
+
+def create_instances(target):
+    set_context(
+        'CREATE_ASSEMBLY',
+        TARGET_MODEL_NAME,
+        '28_CORE_INSTANCES',
+    )
+
+    assembly = target.rootAssembly
+    assembly.DatumCsysByDefault(
+        CARTESIAN
+    )
+
+    uhpc = assembly.Instance(
+        name='C-C-3',
+        part=target.parts['c-c'],
+        dependent=ON,
+    )
+    shell = assembly.Instance(
+        name='C-S-SHELL-1',
+        part=target.parts[
+            'c-s-shell'
+        ],
+        dependent=ON,
+    )
+    assembly.translate(
+        instanceList=(
+            'C-S-SHELL-1',
+        ),
+        vector=(
+            -800.0,
+            -25.0,
+            0.0,
+        ),
+    )
+
+    connector_names = []
+    pin_names = []
+
+    for record in CONNECTOR_RECORDS:
+        name = record[0]
+        x_value = record[1]
+        y_value = record[2]
+        z_value = record[3]
+        rotate_right = record[4]
+
+        assembly.Instance(
+            name=name,
+            part=target.parts[
+                'Part-25'
+            ],
+            dependent=ON,
+        )
+        assembly.translate(
+            instanceList=(name,),
+            vector=(
+                x_value,
+                y_value,
+                z_value,
+            ),
+        )
+
+        if rotate_right:
+            assembly.rotate(
+                instanceList=(name,),
+                axisPoint=(
+                    x_value,
+                    y_value,
+                    z_value,
+                ),
+                axisDirection=(
+                    0.0,
+                    1.0,
+                    0.0,
+                ),
+                angle=180.0,
+            )
+
+        connector_names.append(name)
+
+    for record in PIN_RECORDS:
+        name = record[0]
+        x_value = record[1]
+        y_value = record[2]
+        z_value = record[3]
+
+        assembly.Instance(
+            name=name,
+            part=target.parts[
+                'Part-27'
+            ],
+            dependent=ON,
+        )
+        assembly.translate(
+            instanceList=(name,),
+            vector=(
+                x_value,
+                y_value,
+                z_value,
+            ),
+        )
+        assembly.rotate(
+            instanceList=(name,),
+            axisPoint=(
+                x_value,
+                y_value,
+                z_value,
+            ),
+            axisDirection=(
+                -1.0,
+                0.0,
+                0.0,
+            ),
+            angle=90.0,
+        )
+
+        pin_names.append(name)
+
+    gs_load = assembly.Instance(
+        name='GS_LOAD-1',
+        part=target.parts[
+            'GS_SHELL_PART_V23'
+        ],
+        dependent=ON,
+    )
+    gs_fix = assembly.Instance(
+        name='GS_FIX-1',
+        part=target.parts[
+            'GS_SHELL_PART_V23'
+        ],
+        dependent=ON,
+    )
+    assembly.translate(
+        instanceList=(
+            'GS_FIX-1',
+        ),
+        vector=(
+            0.0,
+            0.0,
+            3000.0,
+        ),
+    )
+    assembly.regenerate()
+
+    require(
+        len(assembly.instances) ==
+        EXPECTED_INSTANCE_COUNT,
+        (
+            'INSTANCE_COUNT_MISMATCH:'
+            'EXPECTED=%d:ACTUAL=%d' % (
+                EXPECTED_INSTANCE_COUNT,
+                len(assembly.instances),
+            )
+        ),
+    )
+
+    append_record(
+        'ASSEMBLY',
+        'CORE',
+        (
+            'INSTANCES:%d|UHPC:1|SHELL:1|'
+            'CONNECTORS:%d|PINS:%d|GS:2' % (
+                len(assembly.instances),
+                len(connector_names),
+                len(pin_names),
+            )
+        ),
+    )
+
+    return {
+        'assembly': assembly,
+        'uhpc': uhpc,
+        'shell': shell,
+        'connectors': tuple(
+            connector_names
+        ),
+        'pins': tuple(pin_names),
+        'gs_load': gs_load,
+        'gs_fix': gs_fix,
+    }
+
+
+def create_end_node_sets(
+        assembly,
+        shell_instance):
+
+    load_nodes = []
+    fix_nodes = []
+
+    for node in shell_instance.nodes:
+        z_value = float(
+            node.coordinates[2]
+        )
+
+        if abs(z_value) <= COORD_TOL:
+            load_nodes.append(node)
+
+        if abs(
+                z_value - 3000.0
+        ) <= COORD_TOL:
+            fix_nodes.append(node)
+
+    require(
+        len(load_nodes) > 0,
+        'STEEL_LOAD_END_NODE_SET_EMPTY',
+    )
+    require(
+        len(fix_nodes) > 0,
+        'STEEL_FIX_END_NODE_SET_EMPTY',
+    )
+
+    assembly.Set(
+        name='STEEL_LOAD_END',
+        nodes=tuple(load_nodes),
+    )
+    assembly.Set(
+        name='STEEL_FIX_END',
+        nodes=tuple(fix_nodes),
+    )
+
+    append_record(
+        'ASSEMBLY_SET',
+        'STEEL_ENDS',
+        (
+            'LOAD_NODES:%d|FIX_NODES:%d' % (
+                len(load_nodes),
+                len(fix_nodes),
+            )
+        ),
+    )
+
+
+def create_reference_points(
+        assembly):
+
+    load_feature = assembly.ReferencePoint(
+        point=(
+            0.0,
+            0.0,
+            -2.5,
+        )
+    )
+    fix_feature = assembly.ReferencePoint(
+        point=(
+            0.0,
+            0.0,
+            3002.5,
+        )
+    )
+
+    load_rp = assembly.referencePoints[
+        load_feature.id
+    ]
+    fix_rp = assembly.referencePoints[
+        fix_feature.id
+    ]
+
+    assembly.Set(
+        name='RP_LOAD_GS',
+        referencePoints=(
+            load_rp,
+        ),
+    )
+    assembly.Set(
+        name='RP_FIX_GS',
+        referencePoints=(
+            fix_rp,
+        ),
+    )
+
+    require(
+        len(
+            assembly.referencePoints
+        ) == EXPECTED_REFERENCE_POINT_COUNT,
+        'REFERENCE_POINT_COUNT_MISMATCH',
+    )
+
+    append_record(
+        'REFERENCE_POINT',
+        'GS',
+        (
+            'LOAD:(0,0,-2.5)|'
+            'FIX:(0,0,3002.5)'
+        ),
+    )
+
+
+def create_contact_property(target):
+    property_object = target.ContactProperty(
+        'UCFT_CONTACT_PROPERTY'
+    )
+    property_object.NormalBehavior(
+        pressureOverclosure=HARD,
+        allowSeparation=ON,
+        constraintEnforcementMethod=DEFAULT,
+    )
+    property_object.TangentialBehavior(
+        formulation=PENALTY,
+        directionality=ISOTROPIC,
+        slipRateDependency=OFF,
+        pressureDependency=OFF,
+        temperatureDependency=OFF,
+        dependencies=0,
+        table=((
+            FRICTION_COEFFICIENT,
+        ),),
+        shearStressLimit=None,
+        maximumElasticSlip=FRACTION,
+        fraction=0.005,
+        elasticSlipStiffness=None,
+    )
+
+    append_record(
+        'INTERACTION_PROPERTY',
+        'UCFT_CONTACT_PROPERTY',
+        (
+            'NORMAL:HARD|FRICTION:%g' %
+            FRICTION_COEFFICIENT
+        ),
+    )
+
+
+def create_shell_uhpc_contacts(
+        target,
+        context):
+
+    mapping = (
+        (
+            'CONTACT_SHELL_UHPC_X_NEG',
+            'SHELL_INTERFACE_X_NEG',
+            'UHPC_INTERFACE_X_NEG',
+        ),
+        (
+            'CONTACT_SHELL_UHPC_X_POS',
+            'SHELL_INTERFACE_X_POS',
+            'UHPC_INTERFACE_X_POS',
+        ),
+        (
+            'CONTACT_SHELL_UHPC_Y_NEG',
+            'SHELL_INTERFACE_Y_NEG',
+            'UHPC_INTERFACE_Y_NEG',
+        ),
+        (
+            'CONTACT_SHELL_UHPC_Y_POS',
+            'SHELL_INTERFACE_Y_POS',
+            'UHPC_INTERFACE_Y_POS',
+        ),
+    )
+
+    shell = context['shell']
+    uhpc = context['uhpc']
+
+    for name, shell_surface_name, uhpc_surface_name in mapping:
+        target.SurfaceToSurfaceContactExp(
+            name=name,
+            createStepName='Step-1',
+            master=shell.surfaces[
+                shell_surface_name
+            ],
+            slave=uhpc.surfaces[
+                uhpc_surface_name
+            ],
+            sliding=FINITE,
+            interactionProperty=(
+                'UCFT_CONTACT_PROPERTY'
+            ),
+            mechanicalConstraint=KINEMATIC,
+        )
+
+    append_record(
+        'INTERACTION',
+        'SHELL_UHPC',
+        'COUNT:4',
+    )
+
+
+def create_pin_hole_contacts(
+        target,
+        context):
+
+    index = 0
+
+    while index < 12:
+        pin_name = context[
+            'pins'
+        ][index]
+        connector_name = context[
+            'connectors'
+        ][index]
+        pin_instance = (
+            context['assembly'].instances[
+                pin_name
+            ]
+        )
+        connector_instance = (
+            context['assembly'].instances[
+                connector_name
+            ]
+        )
+
+        target.SurfaceToSurfaceContactExp(
+            name=(
+                'CONTACT_PIN_HOLE_%02d' %
+                (index + 1)
+            ),
+            createStepName='Step-1',
+            master=pin_instance.surfaces[
+                'PIN_CYLINDRICAL_CONTACT'
+            ],
+            slave=connector_instance.surfaces[
+                'CONNECTOR_HOLE_WALL'
+            ],
+            sliding=FINITE,
+            interactionProperty=(
+                'UCFT_CONTACT_PROPERTY'
+            ),
+            mechanicalConstraint=KINEMATIC,
+        )
+
+        index += 1
+
+    append_record(
+        'INTERACTION',
+        'PIN_HOLE',
+        'COUNT:12',
+    )
+
+
+def create_connector_shell_ties(
+        target,
+        context):
+
+    shell_master = context[
+        'shell'
+    ].surfaces[
+        'SHELL_ALL_FACES'
+    ]
+    surface_names = (
+        'CONNECTOR_TIE_BACK',
+        'CONNECTOR_TIE_LOWER',
+        'CONNECTOR_TIE_UPPER',
+    )
+    tie_count = 0
+
+    connector_index = 0
+
+    while connector_index < 12:
+        connector_name = context[
+            'connectors'
+        ][connector_index]
+        connector = context[
+            'assembly'
+        ].instances[
+            connector_name
+        ]
+
+        group_index = 0
+
+        while group_index < 3:
+            surface_name = surface_names[
+                group_index
+            ]
+
+            target.Tie(
+                name=(
+                    'TIE_CONNECTOR_SHELL_%02d_%d' % (
+                        connector_index + 1,
+                        group_index + 1,
+                    )
+                ),
+                master=shell_master,
+                slave=connector.surfaces[
+                    surface_name
+                ],
+                positionToleranceMethod=COMPUTED,
+                adjust=ON,
+                tieRotations=ON,
+                thickness=ON,
+            )
+
+            tie_count += 1
+            group_index += 1
+
+        connector_index += 1
+
+    require(
+        tie_count == 36,
+        'CONNECTOR_SHELL_TIE_COUNT_NOT_36',
+    )
+
+    append_record(
+        'CONSTRAINT',
+        'CONNECTOR_SHELL_TIES',
+        'COUNT:36',
+    )
+
+
+def create_embedded_region(
+        target,
+        context):
+
+    pbl_region = context[
+        'shell'
+    ].sets[
+        'UCFT_PBL_WEB_FACES'
+    ]
+    host_region = context[
+        'uhpc'
+    ].sets['C']
+
+    require(
+        len(pbl_region.elements) > 0,
+        'PBL_EMBEDDED_ELEMENT_SET_EMPTY',
+    )
+    require(
+        len(host_region.elements) > 0,
+        'UHPC_HOST_ELEMENT_SET_EMPTY',
+    )
+
+    target.EmbeddedRegion(
+        name='EMBED_PBL_IN_UHPC',
+        embeddedRegion=pbl_region,
+        hostRegion=host_region,
+        weightFactorTolerance=1.0e-6,
+        absoluteTolerance=0.0,
+        fractionalTolerance=0.05,
+        toleranceMethod=BOTH,
+    )
+
+    append_record(
+        'CONSTRAINT',
+        'EMBED_PBL_IN_UHPC',
+        (
+            'PBL_ELEMENTS:%d|'
+            'HOST_ELEMENTS:%d' % (
+                len(pbl_region.elements),
+                len(host_region.elements),
+            )
+        ),
+    )
+
+
+def create_gs_ties(
+        target,
+        context):
+
+    ties = (
+        (
+            'TIE_LOAD_GS_NEGY_TO_UHPC_END',
+            context[
+                'gs_load'
+            ].surfaces['GS_TIE_NEGY'],
+            context[
+                'uhpc'
+            ].surfaces[
+                'UHPC_END_LOAD_NEGY'
+            ],
+        ),
+        (
+            'TIE_LOAD_GS_POSY_TO_UHPC_END',
+            context[
+                'gs_load'
+            ].surfaces['GS_TIE_POSY'],
+            context[
+                'uhpc'
+            ].surfaces[
+                'UHPC_END_LOAD_POSY'
+            ],
+        ),
+        (
+            'TIE_FIX_GS_NEGY_TO_UHPC_END',
+            context[
+                'gs_fix'
+            ].surfaces['GS_TIE_NEGY'],
+            context[
+                'uhpc'
+            ].surfaces[
+                'UHPC_END_FIX_NEGY'
+            ],
+        ),
+        (
+            'TIE_FIX_GS_POSY_TO_UHPC_END',
+            context[
+                'gs_fix'
+            ].surfaces['GS_TIE_POSY'],
+            context[
+                'uhpc'
+            ].surfaces[
+                'UHPC_END_FIX_POSY'
+            ],
+        ),
+    )
+
+    for name, master, slave in ties:
+        target.Tie(
+            name=name,
+            master=master,
+            slave=slave,
+            positionToleranceMethod=COMPUTED,
+            adjust=OFF,
+            tieRotations=ON,
+            thickness=ON,
+        )
+
+    append_record(
+        'CONSTRAINT',
+        'GS_UHPC_TIES',
+        'COUNT:4',
+    )
+
+
+def create_gs_couplings(
+        target,
+        context):
+
+    assembly = context['assembly']
+
+    target.Coupling(
+        name='COUP_RP_LOAD_TO_GS_MIDLINE',
+        controlPoint=assembly.sets[
+            'RP_LOAD_GS'
+        ],
+        surface=context[
+            'gs_load'
+        ].surfaces['GS_MIDLINE'],
+        influenceRadius=WHOLE_SURFACE,
+        couplingType=KINEMATIC,
+        weightingMethod=UNIFORM,
+        localCsys=None,
+        u1=ON,
+        u2=ON,
+        u3=ON,
+        ur1=OFF,
+        ur2=ON,
+        ur3=ON,
+    )
+    target.Coupling(
+        name='COUP_RP_FIX_TO_GS_MIDLINE',
+        controlPoint=assembly.sets[
+            'RP_FIX_GS'
+        ],
+        surface=context[
+            'gs_fix'
+        ].surfaces['GS_MIDLINE'],
+        influenceRadius=WHOLE_SURFACE,
+        couplingType=KINEMATIC,
+        weightingMethod=UNIFORM,
+        localCsys=None,
+        u1=ON,
+        u2=ON,
+        u3=ON,
+        ur1=OFF,
+        ur2=ON,
+        ur3=ON,
+    )
+
+    append_record(
+        'CONSTRAINT',
+        'GS_COUPLINGS',
+        'COUNT:2',
+    )
+
+
+def create_step_bcs_and_outputs(
+        target,
+        context):
+
+    set_context(
+        'CREATE_ANALYSIS',
+        TARGET_MODEL_NAME,
+        'STEP_BC_AMPLITUDE_OUTPUT',
+    )
+
+    target.ExplicitDynamicsStep(
+        name='Step-1',
+        previous='Initial',
+        timePeriod=STEP_TIME_PERIOD,
+        improvedDtMethod=ON,
+    )
+
+    target.SmoothStepAmplitude(
+        name='AMP_LOAD_U3',
+        timeSpan=STEP,
+        data=(
+            (0.0, 0.0),
+            (
+                STEP_TIME_PERIOD,
+                1.0,
+            ),
+        ),
+    )
+
+    assembly = context['assembly']
+
+    target.DisplacementBC(
+        name='BC_RP_FIX_ALL',
+        createStepName='Initial',
+        region=assembly.sets[
+            'RP_FIX_GS'
+        ],
+        u1=SET,
+        u2=SET,
+        u3=SET,
+        ur1=SET,
+        ur2=SET,
+        ur3=SET,
+    )
+    target.DisplacementBC(
+        name='BC_RP_LOAD_GUIDE',
+        createStepName='Initial',
+        region=assembly.sets[
+            'RP_LOAD_GS'
+        ],
+        u1=SET,
+        u2=SET,
+        u3=UNSET,
+        ur1=SET,
+        ur2=SET,
+        ur3=SET,
+    )
+    target.DisplacementBC(
+        name='BC_RP_LOAD_U3',
+        createStepName='Step-1',
+        region=assembly.sets[
+            'RP_LOAD_GS'
+        ],
+        u1=UNSET,
+        u2=UNSET,
+        u3=LOAD_DISPLACEMENT_U3,
+        ur1=UNSET,
+        ur2=UNSET,
+        ur3=UNSET,
+        amplitude='AMP_LOAD_U3',
+    )
+
+    target.DisplacementBC(
+        name='BC_STEEL_FIX_END',
+        createStepName='Initial',
+        region=assembly.sets[
+            'STEEL_FIX_END'
+        ],
+        u1=SET,
+        u2=SET,
+        u3=SET,
+        ur1=SET,
+        ur2=SET,
+        ur3=SET,
+    )
+    target.DisplacementBC(
+        name='BC_STEEL_LOAD_GUIDE',
+        createStepName='Initial',
+        region=assembly.sets[
+            'STEEL_LOAD_END'
+        ],
+        u1=SET,
+        u2=SET,
+        u3=UNSET,
+        ur1=SET,
+        ur2=SET,
+        ur3=SET,
+    )
+    target.DisplacementBC(
+        name='BC_STEEL_LOAD_U3',
+        createStepName='Step-1',
+        region=assembly.sets[
+            'STEEL_LOAD_END'
+        ],
+        u1=UNSET,
+        u2=UNSET,
+        u3=LOAD_DISPLACEMENT_U3,
+        ur1=UNSET,
+        ur2=UNSET,
+        ur3=UNSET,
+        amplitude='AMP_LOAD_U3',
+    )
+
+    if 'F-Output-1' in native_sorted_keys(
+            target.fieldOutputRequests):
+        del target.fieldOutputRequests[
+            'F-Output-1'
+        ]
+
+    if 'H-Output-1' in native_sorted_keys(
+            target.historyOutputRequests):
+        del target.historyOutputRequests[
+            'H-Output-1'
+        ]
+
+    target.FieldOutputRequest(
+        name='F-OUTPUT-CORE',
+        createStepName='Step-1',
+        variables=(
+            'S',
+            'LE',
+            'U',
+            'V',
+            'A',
+            'RF',
+            'CF',
+            'CSTRESS',
+            'CDISP',
+            'STATUS',
+            'ENER',
+        ),
+        numIntervals=100,
+    )
+    target.HistoryOutputRequest(
+        name='H-OUTPUT-RP-LOAD',
+        createStepName='Step-1',
+        variables=(
+            'U3',
+            'RF3',
+        ),
+        region=assembly.sets[
+            'RP_LOAD_GS'
+        ],
+        numIntervals=200,
+    )
+    target.HistoryOutputRequest(
+        name='H-OUTPUT-RP-FIX',
+        createStepName='Step-1',
+        variables=(
+            'U3',
+            'RF3',
+        ),
+        region=assembly.sets[
+            'RP_FIX_GS'
+        ],
+        numIntervals=200,
+    )
+    target.HistoryOutputRequest(
+        name='H-OUTPUT-ENERGY',
+        createStepName='Step-1',
+        variables=(
+            'ALLAE',
+            'ALLCD',
+            'ALLFD',
+            'ALLIE',
+            'ALLKE',
+            'ALLSE',
+            'ALLWK',
+            'ETOTAL',
+        ),
+        numIntervals=200,
+    )
+
+    append_record(
+        'ANALYSIS',
+        'STEP_BC_OUTPUT',
+        (
+            'STEP:EXPLICIT_5S|'
+            'LOAD_U3:15|BC_COUNT:%d|'
+            'FIELD_OUTPUT:%d|HISTORY_OUTPUT:%d' % (
+                len(
+                    target.boundaryConditions
+                ),
+                len(
+                    target.fieldOutputRequests
+                ),
+                len(
+                    target.historyOutputRequests
+                ),
+            )
+        ),
+    )
+
+
+def create_complete_mechanism(
+        target,
+        context):
+
+    create_end_node_sets(
+        context['assembly'],
+        context['shell'],
+    )
+    create_reference_points(
+        context['assembly']
+    )
+    create_step_bcs_and_outputs(
+        target,
+        context,
+    )
+    create_contact_property(target)
+    create_shell_uhpc_contacts(
+        target,
+        context,
+    )
+    create_pin_hole_contacts(
+        target,
+        context,
+    )
+    create_connector_shell_ties(
+        target,
+        context,
+    )
+    create_embedded_region(
+        target,
+        context,
+    )
+    create_gs_ties(
+        target,
+        context,
+    )
+    create_gs_couplings(
+        target,
+        context,
+    )
+
+
+def audit_instance_distribution(
+        assembly):
+
+    counts = {
+        'UHPC': 0,
+        'SHELL': 0,
+        'CONNECTOR': 0,
+        'PIN': 0,
+        'GS': 0,
+        'OTHER': 0,
+    }
+
+    for name in native_sorted_keys(
+            assembly.instances):
+        instance = assembly.instances[name]
+        part_name = instance.partName
+
+        if part_name == 'c-c':
+            counts['UHPC'] += 1
+        elif part_name == 'c-s-shell':
+            counts['SHELL'] += 1
+        elif part_name == 'Part-25':
+            counts['CONNECTOR'] += 1
+        elif part_name == 'Part-27':
+            counts['PIN'] += 1
+        elif part_name == (
+                'GS_SHELL_PART_V23'):
+            counts['GS'] += 1
+        else:
+            counts['OTHER'] += 1
+
+    pass_value = (
+        counts['UHPC'] == 1 and
+        counts['SHELL'] == 1 and
+        counts['CONNECTOR'] == 12 and
+        counts['PIN'] == 12 and
+        counts['GS'] == 2 and
+        counts['OTHER'] == 0
+    )
+
+    print(
+        'INSTANCE_DISTRIBUTION_AUDIT='
+        'UHPC:%d|SHELL:%d|CONNECTOR:%d|'
+        'PIN:%d|GS:%d|OTHER:%d|PASS:%s' % (
+            counts['UHPC'],
+            counts['SHELL'],
+            counts['CONNECTOR'],
+            counts['PIN'],
+            counts['GS'],
+            counts['OTHER'],
+            yes_no(pass_value),
+        )
+    )
+
+    require(
+        pass_value,
+        'INSTANCE_DISTRIBUTION_AUDIT_FAILED',
+    )
+
+
+def audit_target_model(target):
+    set_context(
+        'POSTBUILD_AUDIT',
+        TARGET_MODEL_NAME,
+        'FULL_MINIMUM_COMPLETE_CONTRACT',
+    )
+
+    part_names = native_sorted_keys(
+        target.parts
+    )
+    instance_names = native_sorted_keys(
+        target.rootAssembly.instances
+    )
+
+    require(
+        part_names == (
+            'GS_SHELL_PART_V23',
+            'Part-25',
+            'Part-27',
+            'c-c',
+            'c-s-shell',
+        ),
+        'TARGET_PART_NAMES_NOT_EXACT',
+    )
+
+    for deprecated_name in (
+            DEPRECATED_PART_NAMES):
+        require(
+            deprecated_name not in
+            part_names,
+            (
+                'DEPRECATED_PART_PRESENT:%s' %
+                deprecated_name
+            ),
+        )
+
+    require(
+        len(instance_names) ==
+        EXPECTED_INSTANCE_COUNT,
+        'TARGET_INSTANCE_COUNT_NOT_28',
+    )
+    audit_instance_distribution(
+        target.rootAssembly
+    )
+
+    require(
+        len(target.constraints) ==
+        EXPECTED_CONSTRAINT_COUNT,
+        (
+            'TARGET_CONSTRAINT_COUNT_MISMATCH:'
+            'EXPECTED=%d:ACTUAL=%d' % (
+                EXPECTED_CONSTRAINT_COUNT,
+                len(target.constraints),
+            )
+        ),
+    )
+    require(
+        len(target.interactions) ==
+        EXPECTED_INTERACTION_COUNT,
+        (
+            'TARGET_INTERACTION_COUNT_MISMATCH:'
+            'EXPECTED=%d:ACTUAL=%d' % (
+                EXPECTED_INTERACTION_COUNT,
+                len(target.interactions),
+            )
+        ),
+    )
+    require(
+        len(
+            target.rootAssembly.referencePoints
+        ) == EXPECTED_REFERENCE_POINT_COUNT,
+        'TARGET_REFERENCE_POINT_COUNT_NOT_2',
+    )
+    require(
+        len(target.steps) ==
+        EXPECTED_STEP_COUNT,
+        'TARGET_STEP_COUNT_NOT_2',
+    )
+    require(
+        len(target.loads) == 0,
+        'TARGET_LOAD_REPOSITORY_NOT_ZERO',
+    )
+
+    required_constraint_names = (
+        'COUP_RP_FIX_TO_GS_MIDLINE',
+        'COUP_RP_LOAD_TO_GS_MIDLINE',
+        'EMBED_PBL_IN_UHPC',
+        'TIE_FIX_GS_NEGY_TO_UHPC_END',
+        'TIE_FIX_GS_POSY_TO_UHPC_END',
+        'TIE_LOAD_GS_NEGY_TO_UHPC_END',
+        'TIE_LOAD_GS_POSY_TO_UHPC_END',
+    )
+    constraint_names = native_sorted_keys(
+        target.constraints
+    )
+
+    for name in required_constraint_names:
+        require(
+            name in constraint_names,
+            (
+                'REQUIRED_CONSTRAINT_MISSING:%s' %
+                name
+            ),
+        )
+
+    require(
+        len(
+            target.parts[
+                'GS_SHELL_PART_V23'
+            ].nodes
+        ) == 2313,
+        'GS_POSTBUILD_NODE_COUNT_NOT_2313',
+    )
+    require(
+        len(
+            target.parts[
+                'GS_SHELL_PART_V23'
+            ].elements
+        ) == 2048,
+        'GS_POSTBUILD_ELEMENT_COUNT_NOT_2048',
+    )
+
+    for part_name in (
+            'c-c',
+            'c-s-shell',
+            'Part-25',
+            'Part-27'):
+        require(
+            len(
+                target.parts[
+                    part_name
+                ].nodes
+            ) > 0,
+            (
+                'POSTBUILD_PART_NODE_COUNT_ZERO:%s' %
+                part_name
+            ),
+        )
+        require(
+            len(
+                target.parts[
+                    part_name
+                ].elements
+            ) > 0,
+            (
+                'POSTBUILD_PART_ELEMENT_COUNT_ZERO:%s' %
+                part_name
+            ),
+        )
+
+    print(
+        'TARGET_REPOSITORY_AUDIT='
+        'PARTS:%d|INSTANCES:%d|MATERIALS:%d|'
+        'SECTIONS:%d|SETS:%d|SURFACES:%d|'
+        'REFERENCE_POINTS:%d|CONSTRAINTS:%d|'
+        'INTERACTIONS:%d|INTERACTION_PROPERTIES:%d|'
+        'BOUNDARY_CONDITIONS:%d|LOADS:%d|'
+        'STEPS:%d|FIELD_OUTPUTS:%d|'
+        'HISTORY_OUTPUTS:%d' % (
+            len(target.parts),
+            len(
+                target.rootAssembly.instances
+            ),
+            len(target.materials),
+            len(target.sections),
+            len(
+                target.rootAssembly.sets
+            ),
+            len(
+                target.rootAssembly.surfaces
+            ),
+            len(
+                target.rootAssembly.referencePoints
+            ),
+            len(target.constraints),
+            len(target.interactions),
+            len(
+                target.interactionProperties
+            ),
+            len(
+                target.boundaryConditions
+            ),
+            len(target.loads),
+            len(target.steps),
+            len(
+                target.fieldOutputRequests
+            ),
+            len(
+                target.historyOutputRequests
+            ),
+        )
+    )
+    print(
+        'DB_AND_DB_JIAO_PRESENT=NO'
+    )
+    print(
+        'CORE_PHYSICAL_OBJECT_COUNT=5'
+    )
+    print(
+        'MINIMUM_COMPLETE_MECHANISM='
+        'SHELL_UHPC_CONTACT:4|PIN_HOLE_CONTACT:12|'
+        'CONNECTOR_SHELL_TIE:36|'
+        'PBL_EMBEDDED:1|GS_UHPC_TIE:4|'
+        'RP_GS_COUPLING:2'
+    )
+    print(
+        'TARGET_POSTBUILD_AUDIT=PASS'
+    )
+
+
+def preflight():
+    set_context(
+        'PREFLIGHT',
+        TARGET_MODEL_NAME,
+        'ENVIRONMENT_SOURCE_TARGET_AND_API_GATE',
+    )
+
+    exact_path = (
+        normalized_path(
+            text_value(mdb.pathName)
+        ) ==
+        normalized_path(
+            EXPECTED_CAE_PATH
+        )
+    )
+    exact_cwd = (
+        normalized_path(
+            os.getcwd()
+        ) ==
+        normalized_path(
+            EXPECTED_WORKING_DIRECTORY
+        )
+    )
+
+    model_names = native_sorted_keys(
+        mdb.models
+    )
+
+    source_native_present = (
+        SOURCE_NATIVE_MODEL_NAME in
+        model_names
+    )
+    source_analysis_present = (
+        SOURCE_ANALYSIS_MODEL_NAME in
+        model_names
+    )
+    target_absent = (
+        TARGET_MODEL_NAME not in
+        model_names
+    )
+
+    print(
+        'PREFLIGHT='
+        'EXACT_CAE_PATH:%s|EXACT_CWD:%s|'
+        'SOURCE_NATIVE_PRESENT:%s|'
+        'SOURCE_ANALYSIS_PRESENT:%s|'
+        'TARGET_ABSENT:%s|'
+        'API_MATRIX_PRIOR_RUNTIME_RESULT:PASS' % (
+            yes_no(exact_path),
+            yes_no(exact_cwd),
+            yes_no(source_native_present),
+            yes_no(source_analysis_present),
+            yes_no(target_absent),
+        )
+    )
+
+    require(
+        exact_path,
+        'EXACT_CAE_PATH_MISMATCH',
+    )
+    require(
+        exact_cwd,
+        'EXACT_WORKING_DIRECTORY_MISMATCH',
+    )
+    require(
+        source_native_present,
+        'SOURCE_NATIVE_MODEL_MISSING',
+    )
+    require(
+        source_analysis_present,
+        'SOURCE_ANALYSIS_MODEL_MISSING',
+    )
+    require(
+        target_absent,
+        'TARGET_MODEL_ALREADY_EXISTS',
+    )
+
+
+def main():
+    global BUILD_SUCCESS
+    global TARGET_CREATED
+
+    print(
+        'UCFT_T120_MINIMUM_COMPLETE_PARAMETRIC_'
+        'MODEL_CONTROLLED_BUILD_BEGIN'
+    )
+    print('SCRIPT_NAME=%s' % SCRIPT_NAME)
+    print(
+        'SCRIPT_REVISION=%d' %
+        SCRIPT_REVISION
+    )
+    print(
+        'SCRIPT_BUILD_MARKER=%s' %
+        SCRIPT_BUILD_MARKER
+    )
+    print(
+        'TARGET_MODEL_NAME=%s' %
+        TARGET_MODEL_NAME
+    )
+    print(
+        'BUILD_SCOPE='
+        'GS;c-c;c-s-shell;Part-25;Part-27'
+    )
+    print(
+        'DB_AND_DB_JIAO_BUILD_AUTHORIZED=NO'
+    )
+    print(
+        'SOURCE_MODELS_READ_ONLY=YES'
+    )
+    print(
+        'REV2_FAILURE_CLASS='
+        'CONCRETE_SECTION_CONSTRUCTOR_USED_AS_COPY_CONSTRUCTOR'
+    )
+    print(
+        'REV3_SECTION_COPY_POLICY='
+        'MODEL_SECTION_ABSTRACT_COPY_CONSTRUCTOR'
+    )
+    print(
+        'CONCRETE_SECTION_OBJECTTOCOPY_CALL_COUNT=0'
+    )
+    print(
+        'SECTION_RUNTIME_TYPE_VALIDATION=REQUIRED'
+    )
+    print(
+        'TARGET_MODEL_CREATE_AUTHORIZED=YES'
+    )
+    print(
+        'TARGET_MODEL_SAVE_AUTHORIZED=NO'
+    )
+    print(
+        'JOB_CREATE_OR_SUBMIT_AUTHORIZED=NO'
+    )
+    print(
+        'KEYWORDBLOCK_EDIT_AUTHORIZED=NO'
+    )
+    print(
+        'FAILURE_POLICY=DELETE_ENTIRE_NEW_TARGET_MODEL'
+    )
+    print(
+        'SUCCESS_POLICY=KEEP_NEW_TARGET_MODEL_UNSAVED'
+    )
+    print(
+        'MINIMUM_COMPLETE_NOT_FINAL_CALIBRATED_PRODUCTION_MODEL=YES'
+    )
+
+    before = protected_snapshot()
+
+    try:
+        preflight()
+        recipe_module = import_exact_recipe()
+
+        source_native = mdb.models[
+            SOURCE_NATIVE_MODEL_NAME
+        ]
+        source_analysis = mdb.models[
+            SOURCE_ANALYSIS_MODEL_NAME
+        ]
+
+        set_context(
+            'CREATE_TARGET_MODEL',
+            TARGET_MODEL_NAME,
+            'EMPTY_MODEL',
+        )
+        target = mdb.Model(
+            name=TARGET_MODEL_NAME
+        )
+        TARGET_CREATED = True
+
+        copy_required_materials_and_sections(
+            target,
+            source_native,
+            source_analysis,
+        )
+        build_four_core_parts(
+            target,
+            recipe_module,
+        )
+        build_gs_part(target)
+        create_core_meshes(target)
+
+        context = create_instances(
+            target
+        )
+        create_complete_mechanism(
+            target,
+            context,
+        )
+        audit_target_model(target)
+
+        after_success = (
+            protected_snapshot()
+        )
+        protected_unchanged = (
+            protected_snapshot_equal(
+                before,
+                after_success,
+                True,
+            )
+        )
+
+        require(
+            protected_unchanged,
+            'PROTECTED_MODELS_CHANGED_ON_SUCCESS',
+        )
+
+        BUILD_SUCCESS = True
+
+        print(
+            'PROTECTED_EXISTING_MODELS_UNCHANGED=YES'
+        )
+        print(
+            'TARGET_MODEL_LEFT_IN_CURRENT_SESSION=YES'
+        )
+        print(
+            'TARGET_MODEL_SAVED_TO_MDB=NO'
+        )
+        print(
+            'MINIMUM_COMPLETE_T120_PARAMETRIC_MODEL_BUILD=PASS'
+        )
+        print(
+            'FORMAL_BATCH_MODELING_AUTHORIZED=NO'
+        )
+        print(
+            'NEXT_STEP='
+            'RUN_CONTROLLED_WRITEINPUT_AND_DATA_CHECK_'
+            'PREFLIGHT_FOR_MINIMUM_T120_MODEL'
+        )
+
+    except Exception as exc:
+        print(
+            'UCFT_T120_MINIMUM_COMPLETE_PARAMETRIC_'
+            'MODEL_CONTROLLED_BUILD_FAILED'
+        )
+        print(
+            'FAILED_STAGE=%s' %
+            BUILD_STAGE
+        )
+        print(
+            'FAILED_OBJECT=%s' %
+            BUILD_OBJECT
+        )
+        print(
+            'FAILED_DETAIL=%s' %
+            BUILD_DETAIL
+        )
+        print(
+            'EXCEPTION_TYPE=%s' %
+            type(exc).__name__
+        )
+        print(
+            'EXCEPTION_MESSAGE=%s' %
+            text_value(exc)
+        )
+        print(
+            'ORIGINAL_TRACEBACK_BEGIN'
+        )
+        traceback.print_exc()
+        print(
+            'ORIGINAL_TRACEBACK_END'
+        )
+
+    finally:
+        if not BUILD_SUCCESS:
+            if (
+                    TARGET_CREATED and
+                    TARGET_MODEL_NAME in
+                    native_sorted_keys(
+                        mdb.models
+                    )):
+                del mdb.models[
+                    TARGET_MODEL_NAME
+                ]
+
+            after_failure = (
+                protected_snapshot()
+            )
+            rollback_pass = (
+                protected_snapshot_equal(
+                    before,
+                    after_failure,
+                    False,
+                )
+            )
+
+            print(
+                'TARGET_MODEL_ROLLBACK_PASS=%s' %
+                yes_no(rollback_pass)
+            )
+            print(
+                'PROTECTED_EXISTING_MODELS_UNCHANGED_AFTER_FAILURE=%s' %
+                yes_no(rollback_pass)
+            )
+            print(
+                'MINIMUM_COMPLETE_T120_PARAMETRIC_MODEL_BUILD=FAILED_SAFE'
+            )
+            print(
+                'FORMAL_BATCH_MODELING_AUTHORIZED=NO'
+            )
+            print(
+                'NEXT_STEP='
+                'REVIEW_SINGLE_FAILED_STAGE_ONLY_'
+                'WITHOUT_REAUDITING_CORE_SOURCE_MODELS'
+            )
+
+        print(
+            'BUILD_RECORD_COUNT=%d' %
+            len(BUILD_RECORDS)
+        )
+        print('SCRIPT_END=NORMAL')
+
+
+main()
