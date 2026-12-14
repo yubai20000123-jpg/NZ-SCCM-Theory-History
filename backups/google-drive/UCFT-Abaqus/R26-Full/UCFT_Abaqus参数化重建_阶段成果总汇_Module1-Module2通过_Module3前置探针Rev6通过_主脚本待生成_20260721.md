@@ -1,0 +1,1549 @@
+# UCFT 板 Abaqus R2019x 参数化重建流程：阶段成果总汇
+
+**汇总日期：2026-07-21**  
+**当前阶段：Module-1、Module-2 已通过；Module-3 前置探针 revision 6 已在 Abaqus/CAE R2019x 中完整通过；Module-3 主脚本已获“生成授权”，但尚未生成、尚未静态审计、尚未获运行授权。**  
+**用途：新对话迁移、项目来源存档、后续脚本审计与防止聊天长度不足导致工程事实丢失。**
+
+---
+
+# 0. 文件使用规则
+
+本文件是当前连续工程任务的最新阶段基线。后续对话应优先采用本文件，而不是较早的阶段总结或早期失败日志。
+
+后续新对话必须遵守：
+
+```text
+读取本文件
+→ 核对锁定结论
+→ 不重新打开已通过的 Module-1、Module-2
+→ 不把 Module-3 revision 1—5 的失败重新当作当前结论
+→ 以 Module-3 revision 6 的完整正常运行结果为当前前置合同
+→ 生成并静态审计 Module-3 主脚本
+→ 主脚本通过静态审计后才允许在 R2019x 中运行
+```
+
+若历史文件与本文件冲突，采用以下优先级：
+
+```text
+R2019x 最新完整运行日志
+> 最新已审计脚本源码
+> 本阶段总汇
+> 早期阶段总汇
+> 早期失败日志
+> 名称或经验推断
+```
+
+---
+
+# 1. 当前总状态
+
+```text
+MODULE_1_FINAL_DECISION=PASS
+MODULE_2_FINAL_DECISION=PASS
+
+MODULE_3_PREFLIGHT_REVISION_1=SUPERSEDED
+MODULE_3_PREFLIGHT_REVISION_2=SUPERSEDED
+MODULE_3_PREFLIGHT_REVISION_3=SUPERSEDED
+MODULE_3_PREFLIGHT_REVISION_4=PASS_WITH_COPY2_GATE_OPEN
+MODULE_3_PREFLIGHT_REVISION_5=SUPERSEDED
+MODULE_3_PREFLIGHT_REVISION_6=PASS
+
+DATUM_REPOSITORY_RUNTIME_CONTRACT=PASS
+DATUM_GEOMETRY_RUNTIME_CONTRACT=PASS
+FACE_RUNTIME_CONTRACT=PASS
+FACE_PLANARITY_CONTRACT=PASS
+EDGE_RUNTIME_CONTRACT=PASS
+STRAIGHT_EDGE_CONTRACT=PASS
+FACE_MATCHING_CONTRACT=PASS
+
+MODULE_3_MAIN_SCRIPT_GENERATION_AUTHORIZED=YES
+MODULE_3_MAIN_SCRIPT_GENERATED=NO
+MODULE_3_MAIN_SCRIPT_STATIC_AUDIT=NOT_APPLICABLE
+MODULE_3_MAIN_SCRIPT_RUN_AUTHORIZED=NO
+MODULE_3_MAIN_SCRIPT_RUNTIME_RESULT=NOT_APPLICABLE
+
+PICKLE_SELF_TEST_PASS=True
+SOURCE_FREEZE_PASS=False
+STAGE1_READY_AFTER_MANUAL_CLEANUP=False
+STAGE1_BUILD_AUTHORIZED_NOW=False
+```
+
+必须继续保持：
+
+```text
+SOURCE_FREEZE_PASS=False
+STAGE1_READY_AFTER_MANUAL_CLEANUP=False
+STAGE1_BUILD_AUTHORIZED_NOW=False
+```
+
+Module-3 前置探针通过不等于 Stage-1 可以开始。
+
+---
+
+# 2. 固定 CAE、目录与精确模型
+
+## 2.1 唯一允许读取的 CAE
+
+```text
+C:\03SCI\abaqus-UCFT test\GS_boundary.cae
+```
+
+## 2.2 固定工作目录
+
+```text
+C:\03SCI\abaqus-UCFT test
+```
+
+## 2.3 四个精确目标模型
+
+| 标签 | 精确模型名 |
+|---|---|
+| T120_NATIVE | `Buckle-Test-T120-0707` |
+| T360_NATIVE | `Buckle-Test-T120-360-0707` |
+| T120_ANALYSIS | `UCFT_T120_GS_EXPLICIT` |
+| T360_ANALYSIS | `UCFT_T360_GS_EXPLICIT` |
+
+不得自动选择相似名称模型，不得用下列类型替代：
+
+```text
+*-EXP
+*_RIKS
+*_BUCKLE
+*_STATIC
+*_T120BASE
+其他历史副本
+```
+
+---
+
+# 3. 全流程只读安全合同
+
+所有当前及后续审计脚本均必须保持：
+
+```text
+CREATE_MODEL=NO
+CREATE_PART=NO
+CREATE_INSTANCE=NO
+CREATE_SKETCH=NO
+CREATE_FEATURE=NO
+CREATE_DATUM=NO
+CREATE_SET=NO
+CREATE_SURFACE=NO
+DELETE_OBJECT=NO
+FEATURE_SUPPRESS=NO
+FEATURE_RESUME=NO
+FEATURE_EDIT=NO
+FEATURE_SETVALUE=NO
+ASSEMBLY_REGENERATE=NO
+PART_REGENERATE=NO
+MESH_GENERATION=NO
+SAVE_MDB=NO
+SAVE_AS=NO
+WRITE_INPUT=NO
+CREATE_JOB=NO
+SUBMIT_JOB=NO
+CHANGE_WORK_DIRECTORY=NO
+FILE_WRITE=NO
+```
+
+持续禁止：
+
+```text
+getattr
+hasattr
+dir
+vars
+inspect
+__dict__
+异常轮流尝试多个 API
+Face.index 跨模型永久身份匹配
+Edge.index 跨模型永久身份匹配
+根据 Copy/Copy2/lin/rad 名称猜测历史用途
+根据 Feature 名称猜测完整参数
+根据 Feature ID 推断严格创建时间顺序
+通过 suppress/resume/regenerate 观察差异
+```
+
+脚本技术约束：
+
+```text
+Abaqus/CAE R2019x
+Python 2.7 compatible
+ASCII-only source
+No f-string
+No pathlib
+No dataclasses
+No type annotations
+No file output
+```
+
+---
+
+# 4. 当前脚本文件清单与校验值
+
+## 4.1 已通过阶段脚本
+
+| 文件 | 用途 | 行数 | 字节 | SHA-256 |
+|---|---|---:|---:|---|
+| `UCFT_CONTACT_GEOMETRY_AUDIT.py` | Module-1 主清单脚本 | 940 | 35,582 | `5d3570d478ab597852b2b34932c7bf8a2a8351e838deb33b3bb5f22c7e3941a8` |
+| `UCFT_SECTION_ASSIGNMENT_REGION_CONTRACT_PROBE.py` | SectionAssignment.region 独立探针 | 1,068 | 34,648 | `049d06fe9902563f16de3bbcbbe96cdd98bd9fda6d1df25095588be59ab15399` |
+| `UCFT_MODULE_2_RUNTIME_CONTRACT_PREFLIGHT_PROBE_REV2.py` | Module-2 有效前置探针 | 1,362 | 45,415 | `a5b66de20232cd4bde09cdc5e9711c7599a30354e3132bc32926882c47f65f17` |
+| `UCFT_GEOMETRY_PARTITION_INSTANCE_STATE_AUDIT.py` | Module-2 主审计脚本 | 2,085 | 77,724 | `3a9c874c72b13554645daea26e663a7c8c9ef825a47a51c33d5860104f818398` |
+
+## 4.2 Module-3 前置探针版本链
+
+| Revision | 文件 | 行数 | 字节 | SHA-256 | 运行结论 |
+|---:|---|---:|---:|---|---|
+| 1 | `UCFT_MODULE_3_RUNTIME_CONTRACT_PREFLIGHT_PROBE.py` | 2,315 | 80,224 | `a3f20d9dd2f23f1902f11d65e7743eaf9455b39b05e5b7347d91f88e7afb6576` | 安全失败：质心包装结构未解包 |
+| 2 | `UCFT_MODULE_3_RUNTIME_CONTRACT_PREFLIGHT_PROBE_REV2.py` | 2,337 | 80,987 | `268e983a570ccc962542bb3572762626ca1b4851124a688701c0fee5b68cc012` | 安全失败：平面 Face 调用 `getCurvature()` 抛异常 |
+| 3 | `UCFT_MODULE_3_RUNTIME_CONTRACT_PREFLIGHT_PROBE_REV3.py` | 2,405 | 83,582 | `f5448558ceee38f50502408c69278e0d7a5f65351be5b53980bd4b4d13b6579d` | 安全失败：样本输出字段 `normal` 不存在 |
+| 4 | `UCFT_MODULE_3_RUNTIME_CONTRACT_PREFLIGHT_PROBE_REV4.py` | 2,463 | 85,109 | `6b7cdf82fef6aa3de3a347b5236d652ceec12fa8ce8cae44a3aa0b81ea0a6582` | 完整通过；Copy2 的 BBOX-normalized 匹配门未通过 |
+| 5 | `UCFT_MODULE_3_RUNTIME_CONTRACT_PREFLIGHT_PROBE_REV5.py` | 2,785 | 95,956 | `f06035fb8530c85fb6a23627823b688d63ec9251e38a45562d2ce531652791cc` | 安全失败：容差字典键名 `coordinate` 错误 |
+| 6 | `UCFT_MODULE_3_RUNTIME_CONTRACT_PREFLIGHT_PROBE_REV6.py` | 2,787 | 96,097 | `132f013e292e4bff9c1a683d6426baa4963a4a9765aeee3dcd97adf1282e2720` | **完整通过，当前有效版本** |
+
+当前有效 Module-3 前置脚本固定为：
+
+```text
+C:\03SCI\abaqus-UCFT test\
+UCFT_MODULE_3_RUNTIME_CONTRACT_PREFLIGHT_PROBE_REV6.py
+```
+
+不得再以 revision 1—5 的失败替代 revision 6 结论。
+
+---
+
+# 5. Module-1：基础清单与 SectionAssignment.region 合同
+
+## 5.1 最初失败性质
+
+Module-1 最初在：
+
+```text
+FAILED_STAGE=AUDIT_SECTION_ASSIGNMENT_INDEX_0
+FAILED_MODEL_NAME=Buckle-Test-T120-0707
+FAILED_PART_NAME=DB
+AttributeError: 'tuple' object has no attribute 'cells'
+```
+
+失败原因：脚本误把 `SectionAssignment.region` 当成有 `.cells` 成员的 Region 对象。
+
+正确性质：
+
+```text
+SCRIPT_API_CONTRACT_ERROR
+```
+
+不属于：
+
+```text
+MODEL_CORRUPTION
+SECTION_ASSIGNMENT_FAILURE
+CAE_DAMAGE
+```
+
+## 5.2 R2019x 实际运行时合同
+
+四模型共 52 个 SectionAssignment 全部为：
+
+```text
+SECTION_ASSIGNMENT_REGION_SIGNATURE_ID=RS001
+SECTION_ASSIGNMENT_REGION_SIGNATURE=
+__builtin__.tuple[5](str,str,int,int,int)
+```
+
+数量：
+
+| 模型 | SectionAssignment 数量 |
+|---|---:|
+| T120_NATIVE | 20 |
+| T360_NATIVE | 18 |
+| T120_ANALYSIS | 7 |
+| T360_ANALYSIS | 7 |
+| 合计 | 52 |
+
+已确认：
+
+```text
+SECTION_ASSIGNMENT_REGION_RUNTIME_CONTRACT=PASS
+```
+
+未确认：
+
+```text
+SECTION_ASSIGNMENT_REGION_VALUE_AUDITED=NO
+SECTION_ASSIGNMENT_REGION_MEMBERSHIP_AUDITED=NO
+SECTION_ASSIGNMENT_REGION_ENTITY_COUNTS_AUDITED=NO
+SECTION_ASSIGNMENT_CORRECTNESS_CONFIRMED=NO
+```
+
+## 5.3 Module-1 最终结论
+
+```text
+MODULE_1_COMPLETED_SUCCESSFULLY
+MODULE_SCOPE=BASE_INVENTORY_ONLY
+SECTION_ASSIGNMENT_REGION_RUNTIME_CONTRACT=PASS
+SECTION_ASSIGNMENT_REGION_SIGNATURE_ID=RS001
+READ_ONLY_INVARIANTS=PASS
+MODULE_1_END
+SCRIPT_END=NORMAL
+```
+
+## 5.4 四模型基础清单
+
+| 模型 | Parts | PartInstances | Assembly Sets | Assembly Surfaces | Section Assignments |
+|---|---:|---:|---:|---:|---:|
+| T120_NATIVE | 22 | 88 | 6 | 114 | 20 |
+| T360_NATIVE | 21 | 88 | 6 | 114 | 18 |
+| T120_ANALYSIS | 5 | 28 | 20 | 114 | 7 |
+| T360_ANALYSIS | 5 | 28 | 54 | 114 | 7 |
+
+---
+
+# 6. Module-2：Feature、Partition 名称和实例状态
+
+## 6.1 Module-2 最终状态
+
+```text
+MODULE_2_COMPLETED_SUCCESSFULLY
+MODULE_SCOPE=GEOMETRY_FEATURE_PARTITION_INSTANCE_STATE_ONLY
+
+P1_C_S_SHELL_TOPOLOGY_DIFFERENCE_AUDITED=YES
+P2_C_S_SHELL_COPY2_CURRENT_ROLE_AUDITED=YES
+P3_ZERO_ENTITY_INSTANCE_STATE_AUDITED=YES
+
+P1_CAUSAL_EXPLANATION=PARTIAL
+P2_HISTORICAL_ROLE=NOT_CONFIRMED
+P3_UNRESOLVED_INSTANCE_COUNT=0
+
+ALL_PRIMARY_QUESTIONS_FULLY_RESOLVED=NO
+READ_ONLY_INVARIANTS=PASS
+MODULE_2_END
+SCRIPT_END=NORMAL
+```
+
+---
+
+## 6.2 P1：T120/T360 `c-s-shell` 的几何差异
+
+| 项目 | T120 Native | T360 Native | 差值 |
+|---|---:|---:|---:|
+| Faces | 702 | 494 | 208 |
+| Edges | 1458 | 1026 | 432 |
+| Vertices | 756 | 532 | 224 |
+| Nodes | 10168 | 6200 | 3968 |
+| Elements | 10004 | 6100 | 3904 |
+| Element type | S4R | S4R | — |
+
+共同几何包围盒：
+
+```text
+LOW=(2176.62985905,1250.31164551,0)
+HIGH=(3776.62988281,1300.31164552,3000)
+```
+
+Feature repository：
+
+```text
+T120 c-s-shell:
+34 active Features
+
+T360 c-s-shell:
+35 active Features
+```
+
+T360 唯一新增：
+
+```text
+FEATURE_NAME=Remove faces-1
+FEATURE_ID=143
+FEATURE_SUPPRESSED=NO
+```
+
+其余 34 个共同 Feature：
+
+```text
+Shell extrude-1
+Datum plane-1 ... Datum plane-21
+Partition face-1 ... Partition face-12
+```
+
+名称、ID、suppression 状态一致。
+
+Module-2 时锁定：
+
+```text
+P1_PRIMARY_DIFFERENTIAL_FEATURE=Remove faces-1
+P1_PRIMARY_DIFFERENTIAL_FEATURE_ASSOCIATION=
+OBSERVED_NOT_CAUSALLY_QUANTIFIED
+
+P1_FACE_COUNT_DIFFERENCE_ACCOUNTED_FOR=NO
+ACCOUNTED_DIFFERENCE=NOT_AUTHORIZED
+RESIDUAL_DIFFERENCE=208
+P1_CAUSAL_EXPLANATION=PARTIAL
+```
+
+Module-3 revision 6 已把“最终几何 Face 数量差异”完整守恒，见第 10 节；但仍未确认 `Remove faces-1` 的原始 target-face 列表。
+
+---
+
+## 6.3 P2：T120 独有 `c-s-shell-Copy2`
+
+当前状态：
+
+```text
+PART_EXISTS=YES
+ASSEMBLY_REFERENCE_COUNT=0
+CURRENT_ASSEMBLY_REFERENCE=NONE
+P2_CURRENT_ROLE=PART_REPOSITORY_ONLY
+COPY_SOURCE_CONFIRMED_BY_PUBLIC_API=NO
+HISTORICAL_ROLE_NOT_CONFIRMED=YES
+P2_DELETION_AUTHORIZED=NO
+```
+
+普通 `c-s-shell`：
+
+```text
+LOW=(2176.62985905,1250.31164551,0)
+HIGH=(3776.62988281,1300.31164552,3000)
+```
+
+Copy2：
+
+```text
+LOW=(2180.62985905,1254.31164551,0)
+HIGH=(3772.62988281,1296.31164552,3000)
+```
+
+Module-2 观察：
+
+```text
+X-min +4 mm
+X-max -4 mm
+Y-min +4 mm
+Y-max -4 mm
+Z-min unchanged
+Z-max unchanged
+```
+
+当时已确认：
+
+```text
+FEATURE_REPOSITORY_EQUIVALENT=YES
+GEOMETRY_EQUIVALENT_UNDER_AUDITED_FINGERPRINT=NO
+GEOMETRY_DIFFERENT_UNDER_AUDITED_FINGERPRINT=YES
+```
+
+Module-3 revision 6 已进一步确认完整 Face rank-topology 双射和坐标层级关系，见第 11—13 节。
+
+---
+
+## 6.4 P3：两个 Native 模型各 58 个零实体实例
+
+两个模型均为：
+
+```text
+TOTAL_PART_INSTANCE_COUNT=88
+ZERO_ENTITY_INSTANCE_COUNT=58
+NONZERO_ENTITY_INSTANCE_COUNT=30
+```
+
+全部 116 个零实体实例满足：
+
+```text
+SOURCE_PART_GEOMETRY_PRESENT=YES
+EXACT_ASSEMBLY_FEATURE_MAPPING=YES
+ASSEMBLY_FEATURE_SUPPRESSED=YES
+GEOMETRY_VALIDITY=FALSE
+EXCLUDED_FROM_SIMULATION=FALSE
+INSTANCE_EFFECTIVE_STATE_CLASSIFICATION=
+SUPPRESSED_INSTANCE_FEATURE
+```
+
+最终锁定：
+
+```text
+P3_GLOBAL_RESOLVED_COUNT=116
+P3_GLOBAL_PARTIAL_COUNT=0
+P3_GLOBAL_UNRESOLVED_COUNT=0
+P3_ZERO_ENTITY_CAUSE_FULLY_RESOLVED_IN_CURRENT_SCOPE=YES
+```
+
+仍未审计：
+
+```text
+FEATURE_PARENT_CHILD_RELATION_AUDITED=NO
+PATTERN_DERIVATION_AUDITED=NO
+```
+
+不得再把这些实例称为损坏实例或空 source Part。
+
+---
+
+# 7. Native 与 Analysis 钢壳关系
+
+两个 Analysis 模型中的 `C-S-SHELL`：
+
+```text
+FEATURE_NAMES=Orphan mesh-1;ORI-1
+GEOMETRY_ENTITY_COUNTS=cells=0;faces=0;edges=0;vertices=0
+```
+
+T120 Analysis：
+
+```text
+nodes=10168
+elements=10004
+S4R=10004
+```
+
+T360 Analysis：
+
+```text
+nodes=6200
+elements=6100
+S4R=6100
+```
+
+与对应 Native 的网格数量、类型、bbox 匹配。
+
+已确认：
+
+```text
+ANALYSIS_C_S_SHELL_ORPHAN_MESH_FEATURE_STRUCTURE_CONFIRMED=YES
+NATIVE_TO_ANALYSIS_MESH_FINGERPRINT_MATCH=YES
+```
+
+未确认：
+
+```text
+NATIVE_TO_ANALYSIS_FEATURE_HISTORY_PROPAGATION_AUDITABLE=NO
+DIRECT_COPY_CONFIRMED=NO
+```
+
+Analysis 仅能作为网格坐标旁证，不能用于恢复 Native Feature 历史。
+
+---
+
+# 8. Module-3 revision 1—6 探针演进
+
+## 8.1 Revision 1
+
+失败点：
+
+```text
+Face.getCurvature(point=raw_centroid)
+TypeError: point[0]; tuple found, float expected
+```
+
+原因：
+
+```text
+Face.getCentroid() 实际返回 tuple[1](tuple[3](float,float,float))
+Vertex.pointOn 实际返回 tuple[1](tuple[3](float,float,float))
+```
+
+有效成果：
+
+```text
+DATUM_FEATURE_TO_DATUM_KEY_MATCH_ALL_PASS=YES
+DATUM_PARAMETER_READABILITY_ALL_PASS=YES
+DATUM_NORMAL_UNIT_LENGTH_ALL_PASS=YES
+```
+
+## 8.2 Revision 2
+
+修复嵌套坐标解析后，平面 Face 调用：
+
+```text
+Face.getCurvature(...)
+```
+
+在 R2019x 抛出：
+
+```text
+AbaqusException: 所给的面为平面
+```
+
+因此锁定：
+
+```text
+R2019X_FACE_GETCURVATURE_PLANAR_BEHAVIOR=
+RAISES_ABAQUS_EXCEPTION
+
+FACE_CURVATURE_API_SUITABLE_FOR_UNIFORM_CLASSIFICATION=NO
+FACE_CURVATURE_API_USE_IN_MODULE_3=REJECTED
+```
+
+## 8.3 Revision 3
+
+改用：
+
+```text
+VERTEX_COPLANARITY_PLUS_DUAL_NORMAL
+```
+
+完成 T120 全部 702 Face 的几何读取与平面性统计，但在样本输出时：
+
+```text
+KeyError: 'normal'
+```
+
+原因是 Face record 字段实际为：
+
+```text
+normal_default
+normal_centroid
+canonical_normal
+```
+
+## 8.4 Revision 4
+
+修复字段和上下文后完整运行。
+
+确认：
+
+```text
+四个目标 Part 全部 Face 几何平面
+四个目标 Part 全部 Edge 按长度-弦长合同为直线
+T120/T360 绝对签名匹配通过
+```
+
+但 Copy2 的 `BBOX_NORMALIZED` 签名不能建立双射：
+
+```text
+COPY2 vs c-s-shell:
+unique=26
+left-only=676
+right-only=676
+
+COPY2 vs c-s-shell-Copy:
+unique=0
+left-only=702
+right-only=702
+```
+
+正确解释：
+
+```text
+BBOX_NORMALIZED_SIGNATURE_METHOD=REJECTED
+≠ Copy2 拓扑不同
+≠ Copy2 损坏
+```
+
+## 8.5 Revision 5
+
+采用：
+
+```text
+COORDINATE_LEVEL_RANK_PLUS_FACE_VERTEX_TOPOLOGY
+```
+
+但新增函数引用错误键：
+
+```text
+profile['coordinate']
+```
+
+而固定字典键为：
+
+```text
+profile['coordinate_mm']
+```
+
+导致：
+
+```text
+KeyError: 'coordinate'
+```
+
+匹配算法尚未执行。
+
+## 8.6 Revision 6
+
+只修复：
+
+```text
+coordinate -> coordinate_mm
+```
+
+未修改匹配算法和容差。
+
+最终完整通过：
+
+```text
+MODULE_3_PREFLIGHT_PROBE_COMPLETED_SUCCESSFULLY
+PROBE_SCOPE=
+RUNTIME_CONTRACTS_AND_RANK_TOPOLOGY_SIGNATURE_STABILITY
+
+CONTRACTS_ALLOW_MODULE_3_MAIN_SCRIPT=YES
+MODULE_3_PREFLIGHT_END
+SCRIPT_END=NORMAL
+```
+
+---
+
+# 9. Module-3 revision 6 的运行时几何合同
+
+## 9.1 DatumPlane
+
+三个目标 Part：
+
+```text
+T120_NATIVE/c-s-shell
+T360_NATIVE/c-s-shell
+T120_NATIVE/c-s-shell-Copy2
+```
+
+各有：
+
+```text
+DATUM_FEATURE_COUNT=21
+DATUM_OBJECT_COUNT=21
+```
+
+实际类型：
+
+```text
+DATUM_RUNTIME_TYPE=__builtin__.DatumPlane
+DATUM_POINT_STRUCTURE=tuple[3](float,float,float)
+DATUM_NORMAL_STRUCTURE=tuple[3](float,float,float)
+```
+
+全部：
+
+```text
+FEATURE_ID_IN_PART_DATUM_KEYS=YES
+DATUM_PARAMETER_READABILITY=YES
+DATUM_NORMAL_UNIT_LENGTH_ALL_PASS=YES
+```
+
+正式锁定：
+
+```text
+DATUM_REPOSITORY_RUNTIME_CONTRACT=PASS
+DATUM_GEOMETRY_RUNTIME_CONTRACT=PASS
+FEATURE_ID_TO_DATUM_KEY_RUNTIME_MAPPING=PASS
+```
+
+## 9.2 Face
+
+四个目标 Part 全部 Face：
+
+```text
+Face.pointOn:
+tuple[2](tuple[3],tuple[3])
+
+Face.getCentroid():
+tuple[1](tuple[3])
+
+Face.getSize():
+float
+
+Face.getNormal():
+tuple[3]
+
+Face.getNormal(point=centroid):
+tuple[3]
+
+Face.getEdges():
+tuple[4](int,int,int,int)
+
+Face.getVertices():
+tuple[4](int,int,int,int)
+
+Face.getAdjacentFaces():
+FaceArray
+```
+
+全部运行时有效：
+
+```text
+FACE_RUNTIME_INVALID_COUNT=0
+```
+
+平面性方法：
+
+```text
+VERTEX_COPLANARITY_PLUS_DUAL_NORMAL
+```
+
+四个 Part 在 STRICT、BASE、RELAXED 三档下全部 Face 均通过。
+
+正式锁定：
+
+```text
+FACE_RUNTIME_CONTRACT=PASS
+FACE_PLANARITY_CONTRACT=PASS
+FACE_GEOMETRY_CLASSIFICATION_TOLERANCE_STABLE=YES
+```
+
+## 9.3 Edge 与 Vertex
+
+Vertex：
+
+```text
+Vertex.pointOn=
+tuple[1](tuple[3](float,float,float))
+```
+
+Edge：
+
+```text
+Edge.pointOn=
+tuple[1](tuple[3](float,float,float))
+
+Edge.getSize()=float
+Edge.getVertices()=tuple[2](int,int)
+```
+
+全部目标 Edge 均有两个端点，且：
+
+```text
+EDGE_LENGTH = ENDPOINT_CHORD_LENGTH
+```
+
+在三档固定容差下全部通过。
+
+正式锁定：
+
+```text
+EDGE_RUNTIME_CONTRACT=PASS
+STRAIGHT_EDGE_CONTRACT=PASS
+STRAIGHT_EDGE_CLASSIFICATION_TOLERANCE_STABLE=YES
+```
+
+---
+
+# 10. P1：T120/T360 最终 Face 差异完整守恒
+
+比较方法：
+
+```text
+ABSOLUTE_FACE_SIGNATURE
+```
+
+签名采用：
+
+```text
+canonical normal
+plane offset
+area
+centroid
+vertex bbox
+edge count
+vertex count
+```
+
+STRICT、BASE、RELAXED 三档结果一致：
+
+```text
+UNIQUE_ONE_TO_ONE_MATCH_COUNT=494
+T120_UNMATCHED_FACE_COUNT=208
+T360_UNMATCHED_FACE_COUNT=0
+
+AMBIGUOUS_T120_FACE_COUNT=0
+AMBIGUOUS_T360_FACE_COUNT=0
+UNSUPPORTED_T120_FACE_COUNT=0
+UNSUPPORTED_T360_FACE_COUNT=0
+
+LEFT_SUPPORTED_CONSERVATION=YES
+RIGHT_SUPPORTED_CONSERVATION=YES
+T120_T360_ABSOLUTE_SIGNATURE_TOLERANCE_STABLE=YES
+```
+
+因此现在正式锁定：
+
+```text
+P1_FINAL_FACE_SIGNATURE_RECONSTRUCTION=COMPLETE
+P1_FACE_COUNT_DIFFERENCE_ACCOUNTED_FOR=YES
+EXPECTED_DIFFERENCE=208
+ACCOUNTED_DIFFERENCE=208
+RESIDUAL_DIFFERENCE=0
+```
+
+证据边界：
+
+```text
+FINAL_FACE_SIGNATURE_CONSERVATION=COMPLETE
+UNMATCHED_FACE_SPATIAL_REGION_DETAIL=NOT_YET_FULLY_AUDITED
+REMOVE_FACES_ORIGINAL_SELECTION_CONFIRMED=NO
+```
+
+不得过度写成：
+
+```text
+Remove faces-1 original target-face list is confirmed.
+```
+
+当前允许：
+
+```text
+REMOVE_FACES_FEATURE_SPATIAL_ASSOCIATION=STRONG
+```
+
+但原始选面仍未确认。
+
+---
+
+# 11. Copy2 与普通 `c-s-shell` 的 rank-topology 双射
+
+比较方法：
+
+```text
+COORDINATE_LEVEL_RANK_PLUS_FACE_VERTEX_TOPOLOGY
+```
+
+Face 签名不使用绝对坐标、面积或 centroid，而使用：
+
+```text
+principal plane class
+sorted vertex coordinate-rank triplets
+edge count
+vertex count
+adjacent-face count
+```
+
+三档结果一致：
+
+```text
+UNIQUE_ONE_TO_ONE_MATCH_COUNT=702
+LEFT_ONLY_FACE_COUNT=0
+RIGHT_ONLY_FACE_COUNT=0
+
+AMBIGUOUS_LEFT_FACE_COUNT=0
+AMBIGUOUS_RIGHT_FACE_COUNT=0
+UNSUPPORTED_FACE_COUNT=0
+
+LEFT_SUPPORTED_CONSERVATION=YES
+RIGHT_SUPPORTED_CONSERVATION=YES
+
+RANK_TOPOLOGY_PROFILE_READY=YES
+RANK_TOPOLOGY_TOLERANCE_STABLE=YES
+COORDINATE_LEVEL_COUNT_STABLE=YES
+RANK_TOPOLOGY_COMPARISON_READY=YES
+```
+
+正式锁定：
+
+```text
+COPY2_VS_C_S_SHELL_FACE_BIJECTION=COMPLETE
+COPY2_VS_C_S_SHELL_TOPOLOGY_EQUIVALENT=YES
+COPY2_VS_C_S_SHELL_AMBIGUITY_COUNT=0
+```
+
+---
+
+# 12. Copy2 与 `c-s-shell-Copy` 的 rank-topology 双射
+
+三档结果同样为：
+
+```text
+UNIQUE_ONE_TO_ONE_MATCH_COUNT=702
+LEFT_ONLY_FACE_COUNT=0
+RIGHT_ONLY_FACE_COUNT=0
+AMBIGUOUS_FACE_COUNT=0
+UNSUPPORTED_FACE_COUNT=0
+BIDIRECTIONAL_CONSERVATION=PASS
+```
+
+正式锁定：
+
+```text
+COPY2_VS_C_S_SHELL_COPY_FACE_BIJECTION=COMPLETE
+COPY2_VS_C_S_SHELL_COPY_TOPOLOGY_EQUIVALENT=YES
+```
+
+三个 T120 Part：
+
+```text
+c-s-shell
+c-s-shell-Copy
+c-s-shell-Copy2
+```
+
+具有相同的最终 rank-topology 结构，但度量几何不同。
+
+---
+
+# 13. 三个 T120 Part 的坐标层级
+
+三者在三档容差下均为：
+
+```text
+X_LEVEL_COUNT=27
+Y_LEVEL_COUNT=4
+Z_LEVEL_COUNT=14
+```
+
+并且：
+
+```text
+COORDINATE_LEVEL_COUNTS_ALL_MATCH=YES
+INVALID_VERTEX_RANK_INDICES=NONE
+COORDINATE_LEVEL_COUNT_STABLE=YES
+```
+
+允许锁定：
+
+```text
+FINAL_PARTITION_COORDINATE_LEVEL_TOPOLOGY_EQUIVALENT=YES
+```
+
+这表示有序坐标层级数量和 Face 顶点层级组合一致，不表示绝对坐标相同。
+
+---
+
+# 14. Copy2 相对普通 `c-s-shell` 的精确几何差异
+
+## 14.1 X 方向
+
+27 个层级中：
+
+```text
+rank 0:
+2180.629859 - 2176.629859 = +4 mm
+
+rank 26:
+3772.629859 - 3776.629859 = -4 mm
+```
+
+其余 25 个内部 X 层级：
+
+```text
+delta=0
+```
+
+因此：
+
+```text
+COPY2_X_MIN_BOUNDARY_INSET_MM=4
+COPY2_X_MAX_BOUNDARY_INSET_MM=4
+COPY2_INTERNAL_X_LEVELS_UNCHANGED=YES
+```
+
+## 14.2 Y 方向
+
+| Rank | Copy2 | 普通钢壳 | Copy2−普通钢壳 |
+|---:|---:|---:|---:|
+| 0 | 1254.311646 | 1250.311646 | +4 |
+| 1 | 1255.311646 | 1259.311646 | −4 |
+| 2 | 1295.311646 | 1291.311646 | +4 |
+| 3 | 1296.311646 | 1300.311646 | −4 |
+
+外边界：
+
+```text
+Y-min inward=4 mm
+Y-max inward=4 mm
+```
+
+内部两个 Y 层级发生重新定位，不是保持不动。
+
+因此：
+
+```text
+COPY2_Y_MIN_BOUNDARY_INSET_MM=4
+COPY2_Y_MAX_BOUNDARY_INSET_MM=4
+COPY2_INTERNAL_Y_LEVEL_REPOSITIONING=YES
+COPY2_GLOBAL_UNIFORM_OFFSET_TRANSFORMATION=NO
+COPY2_GLOBAL_AFFINE_SCALING=NO
+```
+
+## 14.3 Z 方向
+
+14 个层级全部一致：
+
+```text
+0
+235
+265
+735
+765
+1235
+1265
+1735
+1765
+2235
+2265
+2735
+2765
+3000
+```
+
+因此：
+
+```text
+COPY2_Z_LEVELS_UNCHANGED=YES
+COPY2_Z_MIN_BOUNDARY_OFFSET_MM=0
+COPY2_Z_MAX_BOUNDARY_OFFSET_MM=0
+```
+
+## 14.4 当前最精确的纯几何分类
+
+推荐主脚本采用：
+
+```text
+COPY2_PURE_GEOMETRY_RELATION=
+UNIFORM_OUTER_BOUNDARY_INSET_WITH_INTERNAL_Y_LEVEL_REPOSITIONING
+
+COPY2_OUTER_BOUNDARY_INSET_DISTANCE_MM=4
+COPY2_X_BOUNDARY_INSET_UNIFORM=YES
+COPY2_Y_BOUNDARY_INSET_UNIFORM=YES
+COPY2_Z_BOUNDARY_OFFSET_MM=0
+COPY2_FACE_TOPOLOGY_BIJECTION=COMPLETE
+COPY2_GLOBAL_UNIFORM_OFFSET_TRANSFORMATION=NO
+```
+
+---
+
+# 15. Copy2 相对 `c-s-shell-Copy` 的 Z 向差异
+
+X 和 Y 的 rank 层级关系与上一比较一致。
+
+Z 层级：
+
+```text
+Copy2 vs c-s-shell-Copy
+
+0    vs 0    : 0
+
+235  vs 240  : -5
+265  vs 260  : +5
+
+735  vs 740  : -5
+765  vs 760  : +5
+
+1235 vs 1240 : -5
+1265 vs 1260 : +5
+
+1735 vs 1740 : -5
+1765 vs 1760 : +5
+
+2235 vs 2240 : -5
+2265 vs 2260 : +5
+
+2735 vs 2740 : -5
+2765 vs 2760 : +5
+
+3000 vs 3000 : 0
+```
+
+因此：
+
+```text
+C_S_SHELL_COPY_INTERNAL_Z_BANDS_DIFFER_FROM_COPY2=YES
+Z_BAND_BOUNDARY_DIFFERENCE_MM=5
+```
+
+度量几何上，Copy2 的 Z 层级与普通 `c-s-shell` 相同，而与 `c-s-shell-Copy` 存在周期性 ±5 mm 差异。
+
+仍不允许据此确认历史复制来源。
+
+---
+
+# 16. Datum 平面结果
+
+## 16.1 T120 与 T360
+
+21 个同名 Datum plane：
+
+```text
+T120_T360_DATUM_GEOMETRY_MATCH_COUNT=21
+T120_T360_DATUM_GEOMETRY_DIFFERENCE_COUNT=0
+```
+
+方向构成：
+
+```text
+X_DATUM_COUNT=2
+Y_DATUM_COUNT=0
+Z_DATUM_COUNT=19
+GENERAL_DATUM_COUNT=0
+```
+
+X 平面：
+
+```text
+x=2247.62985905
+x=3705.62985905
+```
+
+Z 平面：
+
+```text
+235, 250, 265,
+735, 750, 765,
+1235, 1250, 1265,
+1500,
+1735, 1750, 1765,
+2235, 2250, 2265,
+2735, 2750, 2765
+```
+
+因此 T120/T360 的 702/494 差异不能归因于 Datum plane 数量、方向、位置或 suppression 差异。
+
+## 16.2 Copy2
+
+Copy2 的 19 个 Z Datum 与普通钢壳一致。
+
+两个 X Datum：
+
+```text
+Datum plane-1:
+3705.62985905 -> 3701.62985905
+delta=-4 mm
+
+Datum plane-2:
+2247.62985905 -> 2251.62985905
+delta=+4 mm
+```
+
+锁定：
+
+```text
+COPY2_X_DATUM_PLANE_INSET_CONFIRMED=YES
+COPY2_X_DATUM_INSET_EACH_SIDE_MM=4
+COPY2_Z_DATUM_LEVELS_UNCHANGED=YES
+```
+
+---
+
+# 17. 物理语义仍未确认
+
+尽管 Copy2 的纯几何合同已经显著收敛，以下结论仍禁止：
+
+```text
+COPY2_RELATION_TO_SHELL_INNER_SURFACE=CONFIRMED
+COPY2_RELATION_TO_SHELL_OUTER_SURFACE=CONFIRMED
+COPY2_RELATION_TO_SHELL_MIDSURFACE=CONFIRMED
+COPY2_RELATION_TO_CORE_BOUNDARY=CONFIRMED
+RELATION_TO_STEEL_THICKNESS=CONFIRMED
+COPY_SOURCE_CONFIRMED_BY_PUBLIC_API=YES
+HISTORICAL_ROLE=CONFIRMED
+P2_DELETION_AUTHORIZED=YES
+```
+
+当前必须保持：
+
+```text
+COPY2_PHYSICAL_SURFACE_RELATION=NOT_CONFIRMED
+COPY2_HISTORICAL_ROLE=NOT_CONFIRMED
+RELATION_TO_STEEL_THICKNESS=NOT_CONFIRMED
+COPY_SOURCE_CONFIRMED_BY_PUBLIC_API=NO
+P2_DELETION_AUTHORIZED=NO
+```
+
+4 mm 与钢板厚度数值相同只能作为待验证线索，不是物理关系证明。
+
+---
+
+# 18. Revision 6 只读安全结论
+
+运行前后全部不变量通过：
+
+```text
+MODEL_NAMES_UNCHANGED=YES
+JOB_NAMES_UNCHANGED=YES
+MDB_PATH_NAME_UNCHANGED=YES
+WORKING_DIRECTORY_UNCHANGED=YES
+PART_NAMES_UNCHANGED=YES
+INSTANCE_NAMES_UNCHANGED=YES
+ASSEMBLY_FEATURE_NAMES_UNCHANGED=YES
+ASSEMBLY_FEATURE_IDS_UNCHANGED=YES
+PART_FEATURE_NAMES_UNCHANGED=YES
+PART_FEATURE_IDS_UNCHANGED=YES
+PART_DATUM_KEYS_UNCHANGED=YES
+PART_SET_NAMES_UNCHANGED=YES
+PART_SURFACE_NAMES_UNCHANGED=YES
+READ_ONLY_INVARIANTS=PASS
+```
+
+且：
+
+```text
+MODEL_MODIFICATION_ATTEMPTED=NO
+FEATURE_MODIFICATION_ATTEMPTED=NO
+INSTANCE_MODIFICATION_ATTEMPTED=NO
+FILE_WRITE_ATTEMPTED=NO
+MDB_SAVE_ATTEMPTED=NO
+JOB_ACTION_ATTEMPTED=NO
+```
+
+正式锁定：
+
+```text
+MODULE_3_PREFLIGHT_REVISION_6_CURRENT_SCRIPT=ACCEPTED
+MODULE_3_PREFLIGHT_REVISION_6_READ_ONLY_SAFETY=PASS
+```
+
+---
+
+# 19. CAE 保存信息的精确解释
+
+日志在 revision 5 和 revision 6 开始前均出现：
+
+```text
+模型数据库已保存到
+"C:\03SCI\abaqus-UCFT test\GS_boundary.cae"
+```
+
+该行出现在：
+
+```text
+MODULE_3_PREFLIGHT_BEGIN
+```
+
+之前。
+
+因此：
+
+```text
+EXTERNAL_OR_MANUAL_CAE_SAVE_BEFORE_PROBE=YES
+PROBE_CALLED_MDB_SAVE=NO
+```
+
+前置探针只证明自身运行期间只读，不证明开始前未发生人工保存。
+
+后续 Source Freeze/文件哈希必须以该次保存后的 `GS_boundary.cae` 为新磁盘基线。
+
+---
+
+# 20. Module-3 主脚本授权边界
+
+前置探针内部仍固定打印：
+
+```text
+MODULE_3_MAIN_SCRIPT_GENERATED=NO
+MODULE_3_MAIN_SCRIPT_GENERATION_AUTHORIZED=NO
+```
+
+其含义是：
+
+```text
+探针自身不生成主脚本
+探针自身不越权自我授权
+```
+
+外部判据为：
+
+```text
+CONTRACTS_ALLOW_MODULE_3_MAIN_SCRIPT=YES
+```
+
+经独立复核后，当前工作流状态更新为：
+
+```text
+MODULE_3_MAIN_SCRIPT_GENERATION_AUTHORIZED=YES
+MODULE_3_MAIN_SCRIPT_RUN_AUTHORIZED=NO
+```
+
+---
+
+# 21. Module-3 主脚本的固定文件名与下一步
+
+主脚本固定为：
+
+```text
+C:\03SCI\abaqus-UCFT test\
+UCFT_PARAMETER_GEOMETRY_TOPOLOGY_CONTRACT_AUDIT.py
+```
+
+当前必须执行：
+
+```text
+PRE-CODE VERIFICATION REPORT
+→ 主脚本完整生成
+→ 逐函数复核
+→ 禁止调用扫描
+→ ASCII-only 检查
+→ Python 2.7 人工兼容审查
+→ 静态逻辑 mock
+→ POST-CODE STATIC AUDIT
+→ 仅在全部通过后授权运行
+```
+
+主脚本必须完成：
+
+1. 21 个 Datum plane 的最终汇总和 T120/T360/Copy2 差异；
+2. 最终 Partition 坐标层级和空间 trace；
+3. T120 208 个 unmatched Face 的完整记录；
+4. 208 个 Face 的总面积、bbox、法向族、平面层级；
+5. 208 个 Face 的同 Part 邻接连通分量；
+6. unmatched 区域与 Datum/Partition 层级重合关系；
+7. `Remove faces-1` 的最终空间关联强度；
+8. Copy2 与普通钢壳 702 对 Face 的逐对度量偏移；
+9. X/Y/Z 外边界和内部层级偏移；
+10. Copy2 与 `c-s-shell-Copy` 的周期性 Z 差异；
+11. Analysis 孤立网格坐标旁证；
+12. 全部只读不变量。
+
+主脚本不得：
+
+```text
+读取或声称 Remove faces-1 原始选面（接口未确认）
+修改 Feature
+suppress/resume
+regenerate
+删除 Copy2
+保存 MDB
+开始 Stage-1
+```
+
+---
+
+# 22. Module-3 主脚本建议结论字段
+
+主脚本若运行成功，应至少输出：
+
+```text
+MODULE_3_COMPLETED_SUCCESSFULLY
+MODULE_SCOPE=PARAMETER_GEOMETRY_TOPOLOGY_CONTRACT_ONLY
+
+DATUM_PLANE_PARAMETER_AUDITED=YES
+DATUM_SPATIAL_LEVELS_AUDITED=YES
+FINAL_PARTITION_SPATIAL_TRACE_AUDITED=YES
+
+REMOVE_FACE_REGION_RECONSTRUCTION=COMPLETE
+P1_FACE_COUNT_DIFFERENCE_ACCOUNTED_FOR=YES
+ACCOUNTED_DIFFERENCE=208
+RESIDUAL_DIFFERENCE=0
+
+REMOVE_FACES_FEATURE_SPATIAL_ASSOCIATION=STRONG
+REMOVE_FACES_ORIGINAL_SELECTION_CONFIRMED=NO
+
+COPY2_FACE_TOPOLOGY_BIJECTION=COMPLETE
+COPY2_PURE_GEOMETRY_RELATION=
+UNIFORM_OUTER_BOUNDARY_INSET_WITH_INTERNAL_Y_LEVEL_REPOSITIONING
+
+COPY2_OUTER_BOUNDARY_INSET_DISTANCE_MM=4
+COPY2_PHYSICAL_SURFACE_RELATION=NOT_CONFIRMED
+COPY2_HISTORICAL_ROLE=NOT_CONFIRMED
+P2_DELETION_AUTHORIZED=NO
+
+MODEL_MODIFICATION_ATTEMPTED=NO
+FILE_WRITE_ATTEMPTED=NO
+MDB_SAVE_ATTEMPTED=NO
+JOB_ACTION_ATTEMPTED=NO
+
+SOURCE_FREEZE_PASS=False
+STAGE1_READY_AFTER_MANUAL_CLEANUP=False
+STAGE1_BUILD_AUTHORIZED_NOW=False
+
+MODULE_3_END
+SCRIPT_END=NORMAL
+```
+
+其中具体结论必须由主脚本的详细空间审计支撑，不能只复制前置探针结果。
+
+---
+
+# 23. 当前永久禁止的过度结论
+
+后续对话不得无证据声称：
+
+```text
+Remove faces-1 的原始 target faces 已被读取。
+Remove faces-1 一定是唯一历史原因。
+Copy2 一定是钢壳内表面。
+Copy2 一定是钢壳中面。
+Copy2 一定等于 UHPC 核心边界。
+4 mm 已证明等于钢板厚度偏置。
+Copy2 是冗余 Part，应删除。
+c-s-shell-Copy2 一定由 c-s-shell 复制。
+c-s-shell-Copy2 一定由 c-s-shell-Copy 复制。
+116 个零实体实例为损坏实例。
+Analysis C-S-SHELL 证明直接复制来源。
+Feature ID 证明完整创建时间顺序。
+Module-3 前置探针通过意味着 Stage-1 可以开始。
+```
+
+---
+
+# 24. 建议的新对话启动指示
+
+将本文件上传至新对话后，可直接输入：
+
+```text
+请完整读取《UCFT_Abaqus参数化重建_阶段成果总汇_Module1-Module2通过_Module3前置探针Rev6通过_主脚本待生成_20260721.md》。
+
+本轮先只做连续任务状态核对，不生成代码。请依次复述：
+1. Module-1、Module-2 的最终 PASS 状态；
+2. Module-3 revision 1—6 的演进和 revision 6 的最终 PASS；
+3. P1 的 494 唯一匹配、208 unmatched、0 residual；
+4. Copy2 与 c-s-shell、c-s-shell-Copy 的 702/702 rank-topology 双射；
+5. Copy2 的 X/Y 外边界各内缩 4 mm、内部 Y 层级重定位、Z 与普通钢壳一致；
+6. Copy2 与 c-s-shell-Copy 的周期性 ±5 mm Z 层级差异；
+7. 仍未确认的物理语义和 Remove faces 原始选面；
+8. 当前唯一下一步和 Stage-0B 的三个 False。
+
+核对无误后，进入 Module-3 主脚本的 PRE-CODE VERIFICATION REPORT、完整生成和静态审计。不得重新生成 Module-3 前置探针，不得重新打开 Module-1、Module-2，不得直接开始 Stage-1。
+```
+
+---
+
+# 25. 当前最终锁定块
+
+```text
+MODULE_1=PASS
+MODULE_2=PASS
+MODULE_3_PREFLIGHT_REVISION_6=PASS
+
+P1:
+T120_FACE_COUNT=702
+T360_FACE_COUNT=494
+UNIQUE_MATCH_COUNT=494
+T120_UNMATCHED_FACE_COUNT=208
+T360_UNMATCHED_FACE_COUNT=0
+AMBIGUITY_COUNT=0
+UNSUPPORTED_COUNT=0
+FACE_COUNT_DIFFERENCE_ACCOUNTED_FOR=YES
+ACCOUNTED_DIFFERENCE=208
+RESIDUAL_DIFFERENCE=0
+REMOVE_FACES_ORIGINAL_SELECTION_CONFIRMED=NO
+
+P2:
+COPY2_ASSEMBLY_REFERENCE_COUNT=0
+COPY2_CURRENT_ROLE=PART_REPOSITORY_ONLY
+COPY2_VS_C_S_SHELL_FACE_BIJECTION=702
+COPY2_VS_C_S_SHELL_COPY_FACE_BIJECTION=702
+X_LEVEL_COUNT=27
+Y_LEVEL_COUNT=4
+Z_LEVEL_COUNT=14
+X_MIN_INSET_MM=4
+X_MAX_INSET_MM=4
+Y_MIN_INSET_MM=4
+Y_MAX_INSET_MM=4
+INTERNAL_Y_LEVEL_REPOSITIONING=YES
+Z_LEVELS_VS_C_S_SHELL=IDENTICAL
+Z_LEVELS_VS_C_S_SHELL_COPY=PERIODIC_PLUS_MINUS_5_MM
+PHYSICAL_SURFACE_RELATION=NOT_CONFIRMED
+HISTORICAL_ROLE=NOT_CONFIRMED
+DELETION_AUTHORIZED=NO
+
+P3:
+ZERO_ENTITY_INSTANCES_PER_NATIVE_MODEL=58
+GLOBAL_ZERO_ENTITY_INSTANCES=116
+CLASSIFICATION=SUPPRESSED_INSTANCE_FEATURE
+GLOBAL_UNRESOLVED_COUNT=0
+
+RUNTIME_CONTRACTS:
+DATUM=PASS
+FACE=PASS
+FACE_PLANARITY=PASS
+EDGE=PASS
+STRAIGHT_EDGE=PASS
+FACE_MATCHING=PASS
+READ_ONLY_SAFETY=PASS
+
+NEXT_ACTION:
+GENERATE_AND_STATICALLY_AUDIT
+UCFT_PARAMETER_GEOMETRY_TOPOLOGY_CONTRACT_AUDIT.py
+
+MODULE_3_MAIN_SCRIPT_GENERATION_AUTHORIZED=YES
+MODULE_3_MAIN_SCRIPT_RUN_AUTHORIZED=NO
+
+PICKLE_SELF_TEST_PASS=True
+SOURCE_FREEZE_PASS=False
+STAGE1_READY_AFTER_MANUAL_CLEANUP=False
+STAGE1_BUILD_AUTHORIZED_NOW=False
+```
