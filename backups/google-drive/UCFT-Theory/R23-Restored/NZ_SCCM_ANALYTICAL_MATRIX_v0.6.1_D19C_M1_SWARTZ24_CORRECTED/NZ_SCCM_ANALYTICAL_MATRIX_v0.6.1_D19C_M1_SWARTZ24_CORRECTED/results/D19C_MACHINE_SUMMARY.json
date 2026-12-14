@@ -1,0 +1,100 @@
+{
+  "version": "NZ_SCCM_ANALYTICAL_MATRIX_v0.6.1_D19C_M1",
+  "production_finished": true,
+  "population_collection_seconds": 0.025928020477294922,
+  "number_of_panels": 24,
+  "number_of_candidate_models_expected": 24,
+  "number_of_candidate_models_collected": 24,
+  "number_of_coefficient_surfaces": 48,
+  "zero_runtime_spatial_quadrature": true,
+  "closure_identity": "OFFLINE_CONDENSED_PIECEWISE_CHEBYSHEV",
+  "strict_symbolic_identity": false,
+  "material_source_identity": "D19R_PATH_CLOSED_NSC; no test-load backfit",
+  "UHPC_reference_runtime_closure": {
+    "identity": "D19R_UHPC_PATH_CLOSED_OFFLINE_CONDENSED_REFERENCE",
+    "strict_symbolic_identity": false,
+    "zero_runtime_spatial_quadrature": true,
+    "geometry": "1220x1220x19.3 mm reference halfwave",
+    "material": {
+      "E_MPa": 43400.0,
+      "fc_MPa": 141.1,
+      "eps_c0": 0.0035,
+      "ft_MPa": 7.3,
+      "fiber_K": 1.3,
+      "lambda_sf": 1.3
+    },
+    "offline_audit_order": "6x6x4; Chebyshev degree samples 8x10",
+    "coefficient_files": [
+      "/mnt/data/work_d19c/NZ_SCCM_ANALYTICAL_MATRIX_v0.6_D19C_CLOSED_SWARTZ24/coefficients/uhpc_reference/UHPC_REFERENCE_m2_imperfect.npz",
+      "/mnt/data/work_d19c/NZ_SCCM_ANALYTICAL_MATRIX_v0.6_D19C_CLOSED_SWARTZ24/coefficients/uhpc_reference/UHPC_REFERENCE_m2_perfect.npz"
+    ],
+    "max_Q_rel_error": 0.006154663747716755,
+    "p95_Q_rel_error": 0.004649686985419394,
+    "max_RA_scaled_error": 0.1785039257742975,
+    "p95_RA_scaled_error": 0.12746503702867962,
+    "build_seconds_total": 63.47330689430237,
+    "note": "Reference closure demonstration only; no physical UHPC panel production claim."
+  },
+  "uniform_inputs": {
+    "ft": "0.10*fc_analysis PROJECT_LOCKED_INPUT",
+    "imperfection": "A0=b/400, same shape as each candidate halfwave",
+    "m_candidates": [
+      1
+    ],
+    "perfect_and_imperfect": true
+  },
+  "Pcr_NZ_vs_experimental_buckling": {
+    "n": 3,
+    "mean_C_over_E": 1.7154790239519144,
+    "MAPE_pct": 71.54790239519144,
+    "RMSE_kN": 235.19235596734308,
+    "within_10pct": 0,
+    "within_15pct": 0,
+    "minimum_C_over_E": 1.5765511720684535,
+    "maximum_C_over_E": 1.8429049131075563
+  },
+  "Pcr_NZ_vs_Nguyen_FE": {
+    "n": 3,
+    "mean_C_over_E": 1.8720628183628027,
+    "MAPE_pct": 87.20628183628027,
+    "RMSE_kN": 262.6205522946257,
+    "within_10pct": 0,
+    "within_15pct": 0,
+    "minimum_C_over_E": 1.681743725437215,
+    "maximum_C_over_E": 1.9855898368679459
+  },
+  "Puimp_NZ_vs_experimental_failure": {
+    "n": 24,
+    "mean_C_over_E": 1.2809266640006,
+    "MAPE_pct": 28.98802633455296,
+    "RMSE_kN": 158.71586352485122,
+    "within_10pct": 6,
+    "within_15pct": 9,
+    "minimum_C_over_E": 0.9197096177002411,
+    "maximum_C_over_E": 1.6259980870554867
+  },
+  "closed_vs_direct_Gauss_audit": {
+    "points": 29,
+    "max_P_relative_error": 0.009983961034144142,
+    "p95_P_relative_error": 0.008385330879440949,
+    "median_P_relative_error": 0.00025080352466639303,
+    "max_RA_scaled_error": 0.048966292277204955,
+    "p95_RA_scaled_error": 0.03970688524283677
+  },
+  "representative_halfwave_rule": {
+    "m": 1,
+    "decision": "FIXED_ONE_COMPLETE_REPRESENTATIVE_HALFWAVE_FOR_ALL_24_PANELS",
+    "no_modal_envelope": true,
+    "repeated_symmetric_halfwaves_not_independent_candidates": true
+  },
+  "root_availability": {
+    "Pcr_candidates": 3,
+    "Pu0_candidates": 2,
+    "Puimp_candidates": 24,
+    "panels_with_Pcr_envelope": 3,
+    "panels_with_Pu0_envelope": 2,
+    "panels_with_Puimp_envelope": 24
+  },
+  "worker_failures": [],
+  "missing_candidate_files": []
+}

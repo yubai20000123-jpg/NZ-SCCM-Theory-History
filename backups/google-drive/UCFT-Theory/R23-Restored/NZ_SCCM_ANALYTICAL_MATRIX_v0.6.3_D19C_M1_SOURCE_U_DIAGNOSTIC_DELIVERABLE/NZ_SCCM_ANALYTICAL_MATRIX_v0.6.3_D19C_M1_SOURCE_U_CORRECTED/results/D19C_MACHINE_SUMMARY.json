@@ -1,0 +1,120 @@
+{
+  "version": "NZ_SCCM_ANALYTICAL_MATRIX_v0.6.3_D19C_M1_SOURCE_U_ARCLENGTH",
+  "production_finished": true,
+  "population_collection_seconds": 0.0316770076751709,
+  "number_of_panels": 24,
+  "number_of_candidate_models_expected": 24,
+  "number_of_candidate_models_collected": 24,
+  "number_of_coefficient_surfaces": 48,
+  "zero_runtime_spatial_quadrature": true,
+  "closure_identity": "EXACT_FLAT_STABILITY_PLUS_OFFLINE_CONDENSED_PIECEWISE_CHEBYSHEV_NONLINEAR_PATH",
+  "strict_symbolic_identity": false,
+  "material_source_identity": "D19R_PATH_CLOSED_NSC_WITH_NGUYEN_SOURCE_EQUIVALENT_U; no test-load backfit",
+  "UHPC_reference_runtime_closure": null,
+  "uniform_inputs": {
+    "ft": "0.10*fc_analysis PROJECT_LOCKED_INPUT",
+    "imperfection": "A0=b/400, same shape as each candidate halfwave",
+    "m_candidates": [
+      1
+    ],
+    "perfect_and_imperfect": true
+  },
+  "Pcr_NZ_vs_experimental_buckling": {
+    "n": 24,
+    "mean_C_over_E": 1.192203804554966,
+    "MAPE_pct": 22.078416626262197,
+    "RMSE_kN": 134.1533668447101,
+    "within_10pct": 7,
+    "within_15pct": 10,
+    "minimum_C_over_E": 0.8424797976784136,
+    "maximum_C_over_E": 1.6238328986418709
+  },
+  "Pcr_NZ_vs_Nguyen_FE": {
+    "n": 24,
+    "mean_C_over_E": 1.2296972599542075,
+    "MAPE_pct": 23.475779303450697,
+    "RMSE_kN": 133.51294839375313,
+    "within_10pct": 3,
+    "within_15pct": 5,
+    "minimum_C_over_E": 0.962626078130525,
+    "maximum_C_over_E": 1.546869053346956
+  },
+  "Puimp_NZ_vs_experimental_failure": {
+    "n": 24,
+    "mean_C_over_E": 1.1840977011632345,
+    "MAPE_pct": 19.481861391396404,
+    "RMSE_kN": 122.85669135937952,
+    "within_10pct": 9,
+    "within_15pct": 13,
+    "minimum_C_over_E": 0.8713490469912458,
+    "maximum_C_over_E": 1.498814970794542
+  },
+  "closed_vs_direct_Gauss_audit": {
+    "points": 65,
+    "max_P_relative_error": 0.016981998366115726,
+    "p95_P_relative_error": 0.010744530197980048,
+    "median_P_relative_error": 0.0006225633878253492,
+    "max_RA_scaled_error": 0.5057409792282674,
+    "p95_RA_scaled_error": 0.3227724731633042
+  },
+  "representative_halfwave_rule": {
+    "m": 1,
+    "decision": "FIXED_ONE_COMPLETE_REPRESENTATIVE_HALFWAVE_FOR_ALL_24_PANELS",
+    "no_modal_envelope": true,
+    "repeated_symmetric_halfwaves_not_independent_candidates": true
+  },
+  "root_availability": {
+    "Pcr_candidates": 24,
+    "Pu0_candidates": 17,
+    "Puimp_candidates": 24,
+    "panels_with_Pcr_envelope": 24,
+    "panels_with_Pu0_envelope": 17,
+    "panels_with_Puimp_envelope": 24
+  },
+  "worker_failures": [],
+  "missing_candidate_files": [],
+  "nonlinear_closed_surface_direct_equilibrium_audit": {
+    "points": 24,
+    "local_equilibrium_pass_criteria": "abs(A_direct-A_closed)<=1.0 mm and abs(P_direct-P_closed)/abs(P_direct)<=2%",
+    "local_equilibrium_pass_count": 19,
+    "local_equilibrium_fail_count": 5,
+    "pass_cases": [
+      1,
+      2,
+      5,
+      6,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      23,
+      24
+    ],
+    "fail_cases": [
+      3,
+      4,
+      7,
+      8,
+      22
+    ],
+    "max_abs_amplitude_correction_mm": 26.86002025857286,
+    "p95_abs_amplitude_correction_mm": 22.705169303378007,
+    "max_force_relative_difference": 0.21673184815473687,
+    "p95_force_relative_difference": 0.1582361284346915
+  },
+  "formal_authorization": {
+    "Pcr": "DIAGNOSTIC_COMPLETE_24_OF_24_BUT_ACCURACY_FAIL",
+    "Puimp": "NOT_AUTHORIZED_CHEBYSHEV_TOPOLOGY_FAIL_5_OF_24",
+    "Pu0": "NOT_AUTHORIZED_INCOMPLETE_17_OF_24",
+    "final_production_release": false
+  }
+}
