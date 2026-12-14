@@ -1,0 +1,1605 @@
+Abaqus/Explicit 3DEXPERIENCE R2019x              DATE 10-7ÔÂ-2026  TIME 18:18:44
+-------------------------------------------------------------------------------
+ PREPROCESSOR WARNING MESSAGES
+-------------------------------------------------------------------------------
+
+
+***WARNING: There are 1953 warning messages in the data (.dat) file.  Please
+            check the data file for possible errors in the input file.
+
+
+
+***WARNING: The nodes in node set WarnNodeCnsIntersectKinC are part of a
+            kinematic contact surface definition as well as participate in a
+            kinematic constraint (or distributing coupling). Nodes that
+            participate in a kinematic constraint definition should not be
+            used in a kinematic contact surface definition. If a
+            degree-of-freedom participates in both types of constraints, the
+            kinematic contact constraint will most often override the
+            kinematic constraint. Abaqus/Explicit will not prevent the user
+            from defining these conditions, but the results cannot be
+            guaranteed. It is suggested that the penalty contact algorithm be
+            used.
+
+
+***WARNING: Each of the nodes listed below (and included in node set
+            "WarnNodeBcIntersectKinCon") participates in a boundary condition
+            definition (*BOUNDARY) as well as being part of a kinematic
+            contact definition (*CONTACT PAIR, MECHANICAL CONSTRAINT =
+            KINEMATIC). If a degree-of-freedom participates in both types of
+            constraints, the boundary condition will override the kinematic
+            contact constraint. In case of a conflict, it is suggested that
+            the penalty contact algorithm be used instead.
+
+
+Intersecting Nodes:
+node: 5     instance: PART-27-1
+node: 6     instance: PART-27-1
+node: 8     instance: PART-27-1
+node: 10     instance: PART-27-1
+node: 11     instance: PART-27-1
+node: 13     instance: PART-27-1
+node: 14     instance: PART-27-1
+node: 15     instance: PART-27-1
+node: 48     instance: PART-27-1
+node: 49     instance: PART-27-1
+node: 64     instance: PART-27-1
+node: 65     instance: PART-27-1
+node: 77     instance: PART-27-1
+node: 78     instance: PART-27-1
+node: 105     instance: PART-27-1
+node: 106     instance: PART-27-1
+node: 119     instance: PART-27-1
+node: 120     instance: PART-27-1
+node: 129     instance: PART-27-1
+node: 130     instance: PART-27-1
+node: 134     instance: PART-27-1
+node: 135     instance: PART-27-1
+node: 136     instance: PART-27-1
+node: 137     instance: PART-27-1
+node: 5     instance: PART-27-1-LIN-2-1
+node: 6     instance: PART-27-1-LIN-2-1
+node: 8     instance: PART-27-1-LIN-2-1
+node: 10     instance: PART-27-1-LIN-2-1
+node: 11     instance: PART-27-1-LIN-2-1
+node: 13     instance: PART-27-1-LIN-2-1
+node: 14     instance: PART-27-1-LIN-2-1
+node: 15     instance: PART-27-1-LIN-2-1
+node: 48     instance: PART-27-1-LIN-2-1
+node: 49     instance: PART-27-1-LIN-2-1
+node: 64     instance: PART-27-1-LIN-2-1
+node: 65     instance: PART-27-1-LIN-2-1
+node: 77     instance: PART-27-1-LIN-2-1
+node: 78     instance: PART-27-1-LIN-2-1
+node: 105     instance: PART-27-1-LIN-2-1
+node: 106     instance: PART-27-1-LIN-2-1
+node: 119     instance: PART-27-1-LIN-2-1
+node: 120     instance: PART-27-1-LIN-2-1
+node: 129     instance: PART-27-1-LIN-2-1
+node: 130     instance: PART-27-1-LIN-2-1
+node: 134     instance: PART-27-1-LIN-2-1
+node: 135     instance: PART-27-1-LIN-2-1
+node: 136     instance: PART-27-1-LIN-2-1
+node: 137     instance: PART-27-1-LIN-2-1
+node: 5     instance: PART-27-1-LIN-2-1-1
+node: 6     instance: PART-27-1-LIN-2-1-1
+node: 8     instance: PART-27-1-LIN-2-1-1
+node: 10     instance: PART-27-1-LIN-2-1-1
+node: 11     instance: PART-27-1-LIN-2-1-1
+node: 13     instance: PART-27-1-LIN-2-1-1
+node: 14     instance: PART-27-1-LIN-2-1-1
+node: 15     instance: PART-27-1-LIN-2-1-1
+node: 48     instance: PART-27-1-LIN-2-1-1
+node: 49     instance: PART-27-1-LIN-2-1-1
+node: 64     instance: PART-27-1-LIN-2-1-1
+node: 65     instance: PART-27-1-LIN-2-1-1
+node: 77     instance: PART-27-1-LIN-2-1-1
+node: 78     instance: PART-27-1-LIN-2-1-1
+node: 105     instance: PART-27-1-LIN-2-1-1
+node: 106     instance: PART-27-1-LIN-2-1-1
+node: 119     instance: PART-27-1-LIN-2-1-1
+node: 120     instance: PART-27-1-LIN-2-1-1
+node: 129     instance: PART-27-1-LIN-2-1-1
+node: 130     instance: PART-27-1-LIN-2-1-1
+node: 134     instance: PART-27-1-LIN-2-1-1
+node: 135     instance: PART-27-1-LIN-2-1-1
+node: 136     instance: PART-27-1-LIN-2-1-1
+node: 137     instance: PART-27-1-LIN-2-1-1
+node: 5     instance: PART-27-1-LIN-2-1-LIN-2-1
+node: 6     instance: PART-27-1-LIN-2-1-LIN-2-1
+node: 8     instance: PART-27-1-LIN-2-1-LIN-2-1
+node: 10     instance: PART-27-1-LIN-2-1-LIN-2-1
+node: 11     instance: PART-27-1-LIN-2-1-LIN-2-1
+node: 13     instance: PART-27-1-LIN-2-1-LIN-2-1
+node: 14     instance: PART-27-1-LIN-2-1-LIN-2-1
+node: 15     instance: PART-27-1-LIN-2-1-LIN-2-1
+node: 48     instance: PART-27-1-LIN-2-1-LIN-2-1
+node: 49     instance: PART-27-1-LIN-2-1-LIN-2-1
+node: 64     instance: PART-27-1-LIN-2-1-LIN-2-1
+node: 65     instance: PART-27-1-LIN-2-1-LIN-2-1
+node: 77     instance: PART-27-1-LIN-2-1-LIN-2-1
+node: 78     instance: PART-27-1-LIN-2-1-LIN-2-1
+node: 105     instance: PART-27-1-LIN-2-1-LIN-2-1
+node: 106     instance: PART-27-1-LIN-2-1-LIN-2-1
+node: 119     instance: PART-27-1-LIN-2-1-LIN-2-1
+node: 120     instance: PART-27-1-LIN-2-1-LIN-2-1
+node: 129     instance: PART-27-1-LIN-2-1-LIN-2-1
+node: 130     instance: PART-27-1-LIN-2-1-LIN-2-1
+node: 134     instance: PART-27-1-LIN-2-1-LIN-2-1
+node: 135     instance: PART-27-1-LIN-2-1-LIN-2-1
+node: 136     instance: PART-27-1-LIN-2-1-LIN-2-1
+node: 137     instance: PART-27-1-LIN-2-1-LIN-2-1
+node: 5     instance: PART-27-1-LIN-2-1-LIN-3-1
+node: 6     instance: PART-27-1-LIN-2-1-LIN-3-1
+node: 8     instance: PART-27-1-LIN-2-1-LIN-3-1
+node: 10     instance: PART-27-1-LIN-2-1-LIN-3-1
+node: 11     instance: PART-27-1-LIN-2-1-LIN-3-1
+node: 13     instance: PART-27-1-LIN-2-1-LIN-3-1
+node: 14     instance: PART-27-1-LIN-2-1-LIN-3-1
+node: 15     instance: PART-27-1-LIN-2-1-LIN-3-1
+node: 48     instance: PART-27-1-LIN-2-1-LIN-3-1
+node: 49     instance: PART-27-1-LIN-2-1-LIN-3-1
+node: 64     instance: PART-27-1-LIN-2-1-LIN-3-1
+node: 65     instance: PART-27-1-LIN-2-1-LIN-3-1
+node: 77     instance: PART-27-1-LIN-2-1-LIN-3-1
+node: 78     instance: PART-27-1-LIN-2-1-LIN-3-1
+node: 105     instance: PART-27-1-LIN-2-1-LIN-3-1
+node: 106     instance: PART-27-1-LIN-2-1-LIN-3-1
+node: 119     instance: PART-27-1-LIN-2-1-LIN-3-1
+node: 120     instance: PART-27-1-LIN-2-1-LIN-3-1
+node: 129     instance: PART-27-1-LIN-2-1-LIN-3-1
+node: 130     instance: PART-27-1-LIN-2-1-LIN-3-1
+node: 134     instance: PART-27-1-LIN-2-1-LIN-3-1
+node: 135     instance: PART-27-1-LIN-2-1-LIN-3-1
+node: 136     instance: PART-27-1-LIN-2-1-LIN-3-1
+node: 137     instance: PART-27-1-LIN-2-1-LIN-3-1
+node: 5     instance: PART-27-1-LIN-2-1-LIN-4-1
+node: 6     instance: PART-27-1-LIN-2-1-LIN-4-1
+node: 8     instance: PART-27-1-LIN-2-1-LIN-4-1
+node: 10     instance: PART-27-1-LIN-2-1-LIN-4-1
+node: 11     instance: PART-27-1-LIN-2-1-LIN-4-1
+node: 13     instance: PART-27-1-LIN-2-1-LIN-4-1
+node: 14     instance: PART-27-1-LIN-2-1-LIN-4-1
+node: 15     instance: PART-27-1-LIN-2-1-LIN-4-1
+node: 48     instance: PART-27-1-LIN-2-1-LIN-4-1
+node: 49     instance: PART-27-1-LIN-2-1-LIN-4-1
+node: 64     instance: PART-27-1-LIN-2-1-LIN-4-1
+node: 65     instance: PART-27-1-LIN-2-1-LIN-4-1
+node: 77     instance: PART-27-1-LIN-2-1-LIN-4-1
+node: 78     instance: PART-27-1-LIN-2-1-LIN-4-1
+node: 105     instance: PART-27-1-LIN-2-1-LIN-4-1
+node: 106     instance: PART-27-1-LIN-2-1-LIN-4-1
+node: 119     instance: PART-27-1-LIN-2-1-LIN-4-1
+node: 120     instance: PART-27-1-LIN-2-1-LIN-4-1
+node: 129     instance: PART-27-1-LIN-2-1-LIN-4-1
+node: 130     instance: PART-27-1-LIN-2-1-LIN-4-1
+node: 134     instance: PART-27-1-LIN-2-1-LIN-4-1
+node: 135     instance: PART-27-1-LIN-2-1-LIN-4-1
+node: 136     instance: PART-27-1-LIN-2-1-LIN-4-1
+node: 137     instance: PART-27-1-LIN-2-1-LIN-4-1
+node: 5     instance: PART-27-1-LIN-2-1-LIN-5-1
+node: 6     instance: PART-27-1-LIN-2-1-LIN-5-1
+node: 8     instance: PART-27-1-LIN-2-1-LIN-5-1
+node: 10     instance: PART-27-1-LIN-2-1-LIN-5-1
+node: 11     instance: PART-27-1-LIN-2-1-LIN-5-1
+node: 13     instance: PART-27-1-LIN-2-1-LIN-5-1
+node: 14     instance: PART-27-1-LIN-2-1-LIN-5-1
+node: 15     instance: PART-27-1-LIN-2-1-LIN-5-1
+node: 48     instance: PART-27-1-LIN-2-1-LIN-5-1
+node: 49     instance: PART-27-1-LIN-2-1-LIN-5-1
+node: 64     instance: PART-27-1-LIN-2-1-LIN-5-1
+node: 65     instance: PART-27-1-LIN-2-1-LIN-5-1
+node: 77     instance: PART-27-1-LIN-2-1-LIN-5-1
+node: 78     instance: PART-27-1-LIN-2-1-LIN-5-1
+node: 105     instance: PART-27-1-LIN-2-1-LIN-5-1
+node: 106     instance: PART-27-1-LIN-2-1-LIN-5-1
+node: 119     instance: PART-27-1-LIN-2-1-LIN-5-1
+node: 120     instance: PART-27-1-LIN-2-1-LIN-5-1
+node: 129     instance: PART-27-1-LIN-2-1-LIN-5-1
+node: 130     instance: PART-27-1-LIN-2-1-LIN-5-1
+node: 134     instance: PART-27-1-LIN-2-1-LIN-5-1
+node: 135     instance: PART-27-1-LIN-2-1-LIN-5-1
+node: 136     instance: PART-27-1-LIN-2-1-LIN-5-1
+node: 137     instance: PART-27-1-LIN-2-1-LIN-5-1
+node: 5     instance: PART-27-1-LIN-2-1-LIN-5-1-LIN-2-1
+node: 6     instance: PART-27-1-LIN-2-1-LIN-5-1-LIN-2-1
+node: 8     instance: PART-27-1-LIN-2-1-LIN-5-1-LIN-2-1
+node: 10     instance: PART-27-1-LIN-2-1-LIN-5-1-LIN-2-1
+node: 11     instance: PART-27-1-LIN-2-1-LIN-5-1-LIN-2-1
+node: 13     instance: PART-27-1-LIN-2-1-LIN-5-1-LIN-2-1
+node: 14     instance: PART-27-1-LIN-2-1-LIN-5-1-LIN-2-1
+node: 15     instance: PART-27-1-LIN-2-1-LIN-5-1-LIN-2-1
+node: 48     instance: PART-27-1-LIN-2-1-LIN-5-1-LIN-2-1
+node: 49     instance: PART-27-1-LIN-2-1-LIN-5-1-LIN-2-1
+node: 64     instance: PART-27-1-LIN-2-1-LIN-5-1-LIN-2-1
+node: 65     instance: PART-27-1-LIN-2-1-LIN-5-1-LIN-2-1
+node: 77     instance: PART-27-1-LIN-2-1-LIN-5-1-LIN-2-1
+node: 78     instance: PART-27-1-LIN-2-1-LIN-5-1-LIN-2-1
+node: 105     instance: PART-27-1-LIN-2-1-LIN-5-1-LIN-2-1
+node: 106     instance: PART-27-1-LIN-2-1-LIN-5-1-LIN-2-1
+node: 119     instance: PART-27-1-LIN-2-1-LIN-5-1-LIN-2-1
+node: 120     instance: PART-27-1-LIN-2-1-LIN-5-1-LIN-2-1
+node: 129     instance: PART-27-1-LIN-2-1-LIN-5-1-LIN-2-1
+node: 130     instance: PART-27-1-LIN-2-1-LIN-5-1-LIN-2-1
+node: 134     instance: PART-27-1-LIN-2-1-LIN-5-1-LIN-2-1
+node: 135     instance: PART-27-1-LIN-2-1-LIN-5-1-LIN-2-1
+node: 136     instance: PART-27-1-LIN-2-1-LIN-5-1-LIN-2-1
+node: 137     instance: PART-27-1-LIN-2-1-LIN-5-1-LIN-2-1
+node: 5     instance: PART-27-1-LIN-3-1
+node: 6     instance: PART-27-1-LIN-3-1
+node: 8     instance: PART-27-1-LIN-3-1
+node: 10     instance: PART-27-1-LIN-3-1
+node: 11     instance: PART-27-1-LIN-3-1
+node: 13     instance: PART-27-1-LIN-3-1
+node: 14     instance: PART-27-1-LIN-3-1
+node: 15     instance: PART-27-1-LIN-3-1
+node: 48     instance: PART-27-1-LIN-3-1
+node: 49     instance: PART-27-1-LIN-3-1
+node: 64     instance: PART-27-1-LIN-3-1
+node: 65     instance: PART-27-1-LIN-3-1
+node: 77     instance: PART-27-1-LIN-3-1
+node: 78     instance: PART-27-1-LIN-3-1
+node: 105     instance: PART-27-1-LIN-3-1
+node: 106     instance: PART-27-1-LIN-3-1
+node: 119     instance: PART-27-1-LIN-3-1
+node: 120     instance: PART-27-1-LIN-3-1
+node: 129     instance: PART-27-1-LIN-3-1
+node: 130     instance: PART-27-1-LIN-3-1
+node: 134     instance: PART-27-1-LIN-3-1
+node: 135     instance: PART-27-1-LIN-3-1
+node: 136     instance: PART-27-1-LIN-3-1
+node: 137     instance: PART-27-1-LIN-3-1
+node: 5     instance: PART-27-1-LIN-4-1
+node: 6     instance: PART-27-1-LIN-4-1
+node: 8     instance: PART-27-1-LIN-4-1
+node: 10     instance: PART-27-1-LIN-4-1
+node: 11     instance: PART-27-1-LIN-4-1
+node: 13     instance: PART-27-1-LIN-4-1
+node: 14     instance: PART-27-1-LIN-4-1
+node: 15     instance: PART-27-1-LIN-4-1
+node: 48     instance: PART-27-1-LIN-4-1
+node: 49     instance: PART-27-1-LIN-4-1
+node: 64     instance: PART-27-1-LIN-4-1
+node: 65     instance: PART-27-1-LIN-4-1
+node: 77     instance: PART-27-1-LIN-4-1
+node: 78     instance: PART-27-1-LIN-4-1
+node: 105     instance: PART-27-1-LIN-4-1
+node: 106     instance: PART-27-1-LIN-4-1
+node: 119     instance: PART-27-1-LIN-4-1
+node: 120     instance: PART-27-1-LIN-4-1
+node: 129     instance: PART-27-1-LIN-4-1
+node: 130     instance: PART-27-1-LIN-4-1
+node: 134     instance: PART-27-1-LIN-4-1
+node: 135     instance: PART-27-1-LIN-4-1
+node: 136     instance: PART-27-1-LIN-4-1
+node: 137     instance: PART-27-1-LIN-4-1
+node: 5     instance: PART-27-1-LIN-5-1
+node: 6     instance: PART-27-1-LIN-5-1
+node: 8     instance: PART-27-1-LIN-5-1
+node: 10     instance: PART-27-1-LIN-5-1
+node: 11     instance: PART-27-1-LIN-5-1
+node: 13     instance: PART-27-1-LIN-5-1
+node: 14     instance: PART-27-1-LIN-5-1
+node: 15     instance: PART-27-1-LIN-5-1
+node: 48     instance: PART-27-1-LIN-5-1
+node: 49     instance: PART-27-1-LIN-5-1
+node: 64     instance: PART-27-1-LIN-5-1
+node: 65     instance: PART-27-1-LIN-5-1
+node: 77     instance: PART-27-1-LIN-5-1
+node: 78     instance: PART-27-1-LIN-5-1
+node: 105     instance: PART-27-1-LIN-5-1
+node: 106     instance: PART-27-1-LIN-5-1
+node: 119     instance: PART-27-1-LIN-5-1
+node: 120     instance: PART-27-1-LIN-5-1
+node: 129     instance: PART-27-1-LIN-5-1
+node: 130     instance: PART-27-1-LIN-5-1
+node: 134     instance: PART-27-1-LIN-5-1
+node: 135     instance: PART-27-1-LIN-5-1
+node: 136     instance: PART-27-1-LIN-5-1
+node: 137     instance: PART-27-1-LIN-5-1
+node: 5     instance: PART-27-1-LIN-5-1-LIN-2-1
+node: 6     instance: PART-27-1-LIN-5-1-LIN-2-1
+node: 8     instance: PART-27-1-LIN-5-1-LIN-2-1
+node: 10     instance: PART-27-1-LIN-5-1-LIN-2-1
+node: 11     instance: PART-27-1-LIN-5-1-LIN-2-1
+node: 13     instance: PART-27-1-LIN-5-1-LIN-2-1
+node: 14     instance: PART-27-1-LIN-5-1-LIN-2-1
+node: 15     instance: PART-27-1-LIN-5-1-LIN-2-1
+node: 48     instance: PART-27-1-LIN-5-1-LIN-2-1
+node: 49     instance: PART-27-1-LIN-5-1-LIN-2-1
+node: 64     instance: PART-27-1-LIN-5-1-LIN-2-1
+node: 65     instance: PART-27-1-LIN-5-1-LIN-2-1
+node: 77     instance: PART-27-1-LIN-5-1-LIN-2-1
+node: 78     instance: PART-27-1-LIN-5-1-LIN-2-1
+node: 105     instance: PART-27-1-LIN-5-1-LIN-2-1
+node: 106     instance: PART-27-1-LIN-5-1-LIN-2-1
+node: 119     instance: PART-27-1-LIN-5-1-LIN-2-1
+node: 120     instance: PART-27-1-LIN-5-1-LIN-2-1
+node: 129     instance: PART-27-1-LIN-5-1-LIN-2-1
+node: 130     instance: PART-27-1-LIN-5-1-LIN-2-1
+node: 134     instance: PART-27-1-LIN-5-1-LIN-2-1
+node: 135     instance: PART-27-1-LIN-5-1-LIN-2-1
+node: 136     instance: PART-27-1-LIN-5-1-LIN-2-1
+node: 137     instance: PART-27-1-LIN-5-1-LIN-2-1
+
+-------------------------------------------------------------------------------
+           DOMAIN DECOMPOSITION INFORMATION
+-------------------------------------------------------------------------------
+
+
+     DOMAIN 1 HAS 452 ELEMENTS AND 977 NODES with WEIGHT 1.4694
+
+     DOMAIN 2 HAS 452 ELEMENTS AND 929 NODES with WEIGHT 1.4694
+
+     DOMAIN 3 HAS 451 ELEMENTS AND 1413 NODES with WEIGHT 1.4715
+
+     DOMAIN 4 HAS 453 ELEMENTS AND 1060 NODES with WEIGHT 1.4369
+
+     DOMAIN 5 HAS 442 ELEMENTS AND 835 NODES with WEIGHT 1.4381
+
+     DOMAIN 6 HAS 434 ELEMENTS AND 1306 NODES with WEIGHT 1.4366
+
+     DOMAIN 7 HAS 446 ELEMENTS AND 1471 NODES with WEIGHT 1.4549
+
+     DOMAIN 8 HAS 446 ELEMENTS AND 1169 NODES with WEIGHT 1.4521
+
+     DOMAIN 9 HAS 462 ELEMENTS AND 1165 NODES with WEIGHT 1.4546
+
+     DOMAIN 10 HAS 446 ELEMENTS AND 1119 NODES with WEIGHT 1.4539
+
+     DOMAIN 11 HAS 441 ELEMENTS AND 1361 NODES with WEIGHT 1.4529
+
+     DOMAIN 12 HAS 447 ELEMENTS AND 916 NODES with WEIGHT 1.4537
+
+     DOMAIN 13 HAS 432 ELEMENTS AND 1064 NODES with WEIGHT 1.4523
+
+     DOMAIN 14 HAS 459 ELEMENTS AND 1024 NODES with WEIGHT 1.4530
+
+     DOMAIN 15 HAS 437 ELEMENTS AND 1100 NODES with WEIGHT 1.4540
+
+     DOMAIN 16 HAS 451 ELEMENTS AND 1211 NODES with WEIGHT 1.4529
+
+     DOMAIN 17 HAS 447 ELEMENTS AND 758 NODES with WEIGHT 1.4537
+
+     DOMAIN 18 HAS 461 ELEMENTS AND 1235 NODES with WEIGHT 1.4550
+
+     DOMAIN 19 HAS 403 ELEMENTS AND 1791 NODES with WEIGHT 1.4522
+
+     DOMAIN 20 HAS 447 ELEMENTS AND 876 NODES with WEIGHT 1.4537
+
+     DOMAIN 21 HAS 464 ELEMENTS AND 1064 NODES with WEIGHT 1.4542
+
+     DOMAIN 22 HAS 440 ELEMENTS AND 1481 NODES with WEIGHT 1.4541
+
+     DOMAIN 23 HAS 455 ELEMENTS AND 1374 NODES with WEIGHT 1.4520
+
+     DOMAIN 24 HAS 447 ELEMENTS AND 861 NODES with WEIGHT 1.4537
+
+     DOMAIN 25 HAS 447 ELEMENTS AND 795 NODES with WEIGHT 1.4537
+
+     DOMAIN 26 HAS 16410 ELEMENTS AND 23053 NODES with WEIGHT 63.661
+
+
+-------------------------------------------------------------------------------
+ MODEL INFORMATION (IN GLOBAL X-Y COORDINATES)
+-------------------------------------------------------------------------------
+
+   Total mass (unscaled) in model = 0.97878
+   Center of mass of model (based on unscaled mass) = (-1.972420E-04,-1.770461E-02, 1.499766E+03)
+
+    Moments of Inertia :
+                 About Center of Mass              About Origin
+      I(XX)          7.556147E+05                  2.957192E+06
+      I(YY)          1.029513E+06                  3.231090E+06
+      I(ZZ)          2.884506E+05                  2.884506E+05
+      I(XY)         -2.663576E-03                 -2.666994E-03
+      I(YZ)         -1.241415E+03                 -1.215426E+03
+      I(ZX)         -2.059729E+02                 -2.056834E+02
+
+-------------------------------------------------------------------------------
+ STABLE TIME INCREMENT INFORMATION
+-------------------------------------------------------------------------------
+
+
+  The stable time increment estimate for each element is based on
+  linearization about the initial state. The stable time increment estimates
+  do not account for mass scaling.
+
+
+   Initial time increment = 8.45488E-07
+
+   Statistics for all elements:
+      Mean = 2.21817E-06
+      Standard deviation = 2.06340E-06
+
+   Most critical elements:
+    Element number   Rank    Time increment   Increment ratio
+    (Instance name)
+   ----------------------------------------------------------
+         317          1       8.454879E-07      1.000000E+00
+    PART-27-1-LIN-3-1
+         317          2       8.454927E-07      9.999943E-01
+    PART-27-1-LIN-2-1-1
+         295          3       8.454970E-07      9.999893E-01
+    PART-27-1-LIN-3-1
+         317          4       8.454974E-07      9.999888E-01
+    PART-27-1-LIN-2-1-LIN-5-1
+         317          5       8.454975E-07      9.999886E-01
+    PART-27-1-LIN-4-1
+         317          6       8.454991E-07      9.999867E-01
+    PART-27-1-LIN-2-1-LIN-4-1
+         317          7       8.454997E-07      9.999860E-01
+    PART-27-1-LIN-2-1-LIN-5-1-LIN-2-1
+         295          8       8.455015E-07      9.999839E-01
+    PART-27-1-LIN-4-1
+         295          9       8.455027E-07      9.999825E-01
+    PART-27-1-LIN-2-1-LIN-5-1
+         295         10       8.455042E-07      9.999806E-01
+    PART-27-1-LIN-2-1-1
+
+
+  Instance name for the most critical element will be printed if the critical
+  element changes or at the beginning of a new page.
+
+
+
+***WARNING: The output variable CDISP is not available for
+            contact pair.
+
+
+***WARNING: The output variable CDISP is not available for
+            contact pair.
+
+
+***WARNING: The output variable CDISP is not available for
+            contact pair.
+
+
+***WARNING: The output variable CDISP is not available for
+            contact pair.
+
+
+***WARNING: The output variable CDISP is not available for
+            contact pair.
+
+
+***WARNING: The output variable CDISP is not available for
+            contact pair.
+
+
+***WARNING: The output variable CDISP is not available for
+            contact pair.
+
+
+***WARNING: The output variable CDISP is not available for
+            contact pair.
+
+
+***WARNING: The output variable CDISP is not available for
+            contact pair.
+
+
+***WARNING: The output variable CDISP is not available for
+            contact pair.
+
+
+***WARNING: The output variable CDISP is not available for
+            contact pair.
+
+
+***WARNING: The output variable CDISP is not available for
+            contact pair.
+
+
+***WARNING: The output variable CDISP is not available for
+            contact pair.
+
+
+***WARNING: The output variable CDISP is not available for
+            contact pair.
+
+
+***WARNING: The output variable CDISP is not available for
+            contact pair.
+
+
+***WARNING: The output variable CDISP is not available for
+            contact pair.
+
+
+
+  -----------------------------------------------------------------------------
+  ---
+
+
+  INFORMATION REGARDING INITIAL CONTACT PAIR OVERCLOSURES THAT Abaqus/Explicit
+
+
+  WILL ATTEMPT TO RESOLVE WITH STRAIN-FREE ADJUSTMENTS TO POSITIONS OF
+  DEFORMABLE
+
+
+  SLAVE NODES Step   1
+
+
+  -----------------------------------------------------------------------------
+  ---
+
+
+
+  Maximum overclosure between surface ASSEMBLY_CP-48-PART-25-1-LIN-3-1 and
+  surface ASSEMBLY_CP-48-PART-27-1-LIN-5-1 is 7.74342E-02.
+
+
+Maximum adjustment for initial overclosure is: 7.74342E-02 at node 204 of instance PART-27-1-LIN-5-1.
+
+
+***NOTE: You can view the deformed configuration due to the resolution of
+         initial overclosures.  In increment 0, draw the deformed shape or
+         draw a symbol plot of vector displacements.
+
+
+More detailed overclosure adjustment information can be found in the message file.
+
+
+  -----------------------------------------------------------------------------
+  ---
+
+
+  INFORMATION REGARDING UNRESOLVED INITIAL CONTACT PAIR OVERCLOSURES FOR
+
+
+  SLAVE NODES Step   1
+
+
+  -----------------------------------------------------------------------------
+  ---
+
+
+
+***WARNING: For contact pairs that are not tied, unresolved initial
+            overclosures will result in initial accelerations on the order of
+            the penetration distance divided by the time increment squared,
+            which can lead to significant mesh distortion. These overclosures
+            can be avoided by user adjustment of the mesh.
+
+
+  Maximum overclosure between surface ASSEMBLY_CP-48-PART-25-1-LIN-3-1 and
+  surface ASSEMBLY_CP-48-PART-27-1-LIN-5-1 is 1.69985E-09.
+
+
+
+
+  -----------------------------------------------------------------------------
+  ---
+
+
+  INFORMATION REGARDING INITIAL CONTACT PAIR OVERCLOSURES THAT Abaqus/Explicit
+
+
+  WILL ATTEMPT TO RESOLVE WITH STRAIN-FREE ADJUSTMENTS TO POSITIONS OF
+  DEFORMABLE
+
+
+  SLAVE NODES Step   1
+
+
+  -----------------------------------------------------------------------------
+  ---
+
+
+
+  Maximum overclosure between surface ASSEMBLY_CP-56-PART-25-1-LIN-3-1-LIN-2-1
+  and surface ASSEMBLY_CP-56-PART-27-1-LIN-5-1-LIN-2-1 is 5.36492E-02.
+
+
+Maximum adjustment for initial overclosure is: 4.98644E-02 at node 16 of instance PART-27-1-LIN-5-1-LIN-2-1.
+
+
+***NOTE: You can view the deformed configuration due to the resolution of
+         initial overclosures.  In increment 0, draw the deformed shape or
+         draw a symbol plot of vector displacements.
+
+
+More detailed overclosure adjustment information can be found in the message file.
+
+
+  -----------------------------------------------------------------------------
+  ---
+
+
+  INFORMATION REGARDING INITIAL CONTACT PAIR OVERCLOSURES THAT Abaqus/Explicit
+
+
+  WILL ATTEMPT TO RESOLVE WITH STRAIN-FREE ADJUSTMENTS TO POSITIONS OF
+  DEFORMABLE
+
+
+  SLAVE NODES Step   1
+
+
+  -----------------------------------------------------------------------------
+  ---
+
+
+
+  Maximum overclosure between surface ASSEMBLY_CP-47-PART-25-1-LIN-2-1 and
+  surface ASSEMBLY_CP-47-PART-27-1-LIN-4-1 is 5.18025E-02.
+
+
+Maximum adjustment for initial overclosure is: 4.85521E-02 at node 66 of instance PART-27-1-LIN-4-1.
+
+
+***NOTE: You can view the deformed configuration due to the resolution of
+         initial overclosures.  In increment 0, draw the deformed shape or
+         draw a symbol plot of vector displacements.
+
+
+More detailed overclosure adjustment information can be found in the message file.
+
+
+  -----------------------------------------------------------------------------
+  ---
+
+
+  INFORMATION REGARDING UNRESOLVED INITIAL CONTACT PAIR OVERCLOSURES FOR
+
+
+  SLAVE NODES Step   1
+
+
+  -----------------------------------------------------------------------------
+  ---
+
+
+
+***WARNING: For contact pairs that are not tied, unresolved initial
+            overclosures will result in initial accelerations on the order of
+            the penetration distance divided by the time increment squared,
+            which can lead to significant mesh distortion. These overclosures
+            can be avoided by user adjustment of the mesh.
+
+
+  Maximum overclosure between surface ASSEMBLY_CP-47-PART-25-1-LIN-2-1 and
+  surface ASSEMBLY_CP-47-PART-27-1-LIN-4-1 is 6.51426E-10.
+
+
+
+
+  -----------------------------------------------------------------------------
+  ---
+
+
+  INFORMATION REGARDING INITIAL CONTACT PAIR OVERCLOSURES THAT Abaqus/Explicit
+
+
+  WILL ATTEMPT TO RESOLVE WITH STRAIN-FREE ADJUSTMENTS TO POSITIONS OF
+  DEFORMABLE
+
+
+  SLAVE NODES Step   1
+
+
+  -----------------------------------------------------------------------------
+  ---
+
+
+
+  Maximum overclosure between surface ASSEMBLY_CP-55-PART-25-2-LIN-3-1-LIN-2-1
+  and surface ASSEMBLY_CP-55-PART-27-1-LIN-2-1-LIN-5-1-LIN-2- is 5.23039E-02.
+
+
+Maximum adjustment for initial overclosure is: 4.76933E-02 at node 51 of instance PART-27-1-LIN-2-1-LIN-5-1-LIN-2-1.
+
+
+***NOTE: You can view the deformed configuration due to the resolution of
+         initial overclosures.  In increment 0, draw the deformed shape or
+         draw a symbol plot of vector displacements.
+
+
+More detailed overclosure adjustment information can be found in the message file.
+
+
+  -----------------------------------------------------------------------------
+  ---
+
+
+  INFORMATION REGARDING UNRESOLVED INITIAL CONTACT PAIR OVERCLOSURES FOR
+
+
+  SLAVE NODES Step   1
+
+
+  -----------------------------------------------------------------------------
+  ---
+
+
+
+***WARNING: For contact pairs that are not tied, unresolved initial
+            overclosures will result in initial accelerations on the order of
+            the penetration distance divided by the time increment squared,
+            which can lead to significant mesh distortion. These overclosures
+            can be avoided by user adjustment of the mesh.
+
+
+  Maximum overclosure between surface ASSEMBLY_CP-55-PART-25-2-LIN-3-1-LIN-2-1
+  and surface ASSEMBLY_CP-55-PART-27-1-LIN-2-1-LIN-5-1-LIN-2- is 1.12800E-09.
+
+
+
+
+  -----------------------------------------------------------------------------
+  ---
+
+
+  INFORMATION REGARDING INITIAL CONTACT PAIR OVERCLOSURES THAT Abaqus/Explicit
+
+
+  WILL ATTEMPT TO RESOLVE WITH STRAIN-FREE ADJUSTMENTS TO POSITIONS OF
+  DEFORMABLE
+
+
+  SLAVE NODES Step   1
+
+
+  -----------------------------------------------------------------------------
+  ---
+
+
+
+  Maximum overclosure between surface ASSEMBLY_CP-50-PART-25-2-LIN-3-1 and
+  surface ASSEMBLY_CP-50-PART-27-1-LIN-2-1-LIN-5-1 is 0.12509.
+
+
+Maximum adjustment for initial overclosure is: 0.10716 at node 51 of instance PART-27-1-LIN-2-1-LIN-5-1.
+
+
+***NOTE: You can view the deformed configuration due to the resolution of
+         initial overclosures.  In increment 0, draw the deformed shape or
+         draw a symbol plot of vector displacements.
+
+
+More detailed overclosure adjustment information can be found in the message file.
+
+
+  -----------------------------------------------------------------------------
+  ---
+
+
+  INFORMATION REGARDING INITIAL CONTACT PAIR OVERCLOSURES THAT Abaqus/Explicit
+
+
+  WILL ATTEMPT TO RESOLVE WITH STRAIN-FREE ADJUSTMENTS TO POSITIONS OF
+  DEFORMABLE
+
+
+  SLAVE NODES Step   1
+
+
+  -----------------------------------------------------------------------------
+  ---
+
+
+
+  Maximum overclosure between surface ASSEMBLY_CP-49-PART-25-2-LIN-2-1 and
+  surface ASSEMBLY_CP-49-PART-27-1-LIN-2-1-LIN-4-1 is 7.08337E-02.
+
+
+Maximum adjustment for initial overclosure is: 5.84805E-02 at node 51 of instance PART-27-1-LIN-2-1-LIN-4-1.
+
+
+***NOTE: You can view the deformed configuration due to the resolution of
+         initial overclosures.  In increment 0, draw the deformed shape or
+         draw a symbol plot of vector displacements.
+
+
+More detailed overclosure adjustment information can be found in the message file.
+
+
+  -----------------------------------------------------------------------------
+  ---
+
+
+  INFORMATION REGARDING INITIAL CONTACT PAIR OVERCLOSURES THAT Abaqus/Explicit
+
+
+  WILL ATTEMPT TO RESOLVE WITH STRAIN-FREE ADJUSTMENTS TO POSITIONS OF
+  DEFORMABLE
+
+
+  SLAVE NODES Step   1
+
+
+  -----------------------------------------------------------------------------
+  ---
+
+
+
+  Maximum overclosure between surface ASSEMBLY_CP-45-PART-25-1 and surface
+  ASSEMBLY_CP-45-PART-27-1-LIN-3-1 is 4.48736E-02.
+
+
+Maximum adjustment for initial overclosure is: 4.29425E-02 at node 7 of instance PART-27-1-LIN-3-1.
+
+
+***NOTE: You can view the deformed configuration due to the resolution of
+         initial overclosures.  In increment 0, draw the deformed shape or
+         draw a symbol plot of vector displacements.
+
+
+More detailed overclosure adjustment information can be found in the message file.
+
+
+  -----------------------------------------------------------------------------
+  ---
+
+
+  INFORMATION REGARDING INITIAL CONTACT PAIR OVERCLOSURES THAT Abaqus/Explicit
+
+
+  WILL ATTEMPT TO RESOLVE WITH STRAIN-FREE ADJUSTMENTS TO POSITIONS OF
+  DEFORMABLE
+
+
+  SLAVE NODES Step   1
+
+
+  -----------------------------------------------------------------------------
+  ---
+
+
+
+  Maximum overclosure between surface ASSEMBLY_CP-51-PART-25-1-LIN-2-1-1 and
+  surface ASSEMBLY_CP-51-PART-27-1-LIN-2-1-1 is 8.25599E-02.
+
+
+Maximum adjustment for initial overclosure is: 8.01242E-02 at node 224 of instance PART-27-1-LIN-2-1-1.
+
+
+***NOTE: You can view the deformed configuration due to the resolution of
+         initial overclosures.  In increment 0, draw the deformed shape or
+         draw a symbol plot of vector displacements.
+
+
+More detailed overclosure adjustment information can be found in the message file.
+
+
+  -----------------------------------------------------------------------------
+  ---
+
+
+  INFORMATION REGARDING UNRESOLVED INITIAL CONTACT PAIR OVERCLOSURES FOR
+
+
+  SLAVE NODES Step   1
+
+
+  -----------------------------------------------------------------------------
+  ---
+
+
+
+***WARNING: For contact pairs that are not tied, unresolved initial
+            overclosures will result in initial accelerations on the order of
+            the penetration distance divided by the time increment squared,
+            which can lead to significant mesh distortion. These overclosures
+            can be avoided by user adjustment of the mesh.
+
+
+  Maximum overclosure between surface ASSEMBLY_CP-51-PART-25-1-LIN-2-1-1 and
+  surface ASSEMBLY_CP-51-PART-27-1-LIN-2-1-1 is 1.61663E-10.
+
+
+
+
+  -----------------------------------------------------------------------------
+  ---
+
+
+  INFORMATION REGARDING INITIAL CONTACT PAIR OVERCLOSURES THAT Abaqus/Explicit
+
+
+  WILL ATTEMPT TO RESOLVE WITH STRAIN-FREE ADJUSTMENTS TO POSITIONS OF
+  DEFORMABLE
+
+
+  SLAVE NODES Step   1
+
+
+  -----------------------------------------------------------------------------
+  ---
+
+
+
+  Maximum overclosure between surface ASSEMBLY_CP-52-PART-25-1-LIN-3-1-1 and
+  surface ASSEMBLY_CP-52-PART-27-1 is 4.55381E-02.
+
+
+Maximum adjustment for initial overclosure is: 4.49692E-02 at node 132 of instance PART-27-1.
+
+
+***NOTE: You can view the deformed configuration due to the resolution of
+         initial overclosures.  In increment 0, draw the deformed shape or
+         draw a symbol plot of vector displacements.
+
+
+More detailed overclosure adjustment information can be found in the message file.
+
+
+  -----------------------------------------------------------------------------
+  ---
+
+
+  INFORMATION REGARDING UNRESOLVED INITIAL CONTACT PAIR OVERCLOSURES FOR
+
+
+  SLAVE NODES Step   1
+
+
+  -----------------------------------------------------------------------------
+  ---
+
+
+
+***WARNING: For contact pairs that are not tied, unresolved initial
+            overclosures will result in initial accelerations on the order of
+            the penetration distance divided by the time increment squared,
+            which can lead to significant mesh distortion. These overclosures
+            can be avoided by user adjustment of the mesh.
+
+
+  Maximum overclosure between surface ASSEMBLY_CP-52-PART-25-1-LIN-3-1-1 and
+  surface ASSEMBLY_CP-52-PART-27-1 is 9.80890E-10.
+
+
+
+
+  -----------------------------------------------------------------------------
+  ---
+
+
+  INFORMATION REGARDING INITIAL CONTACT PAIR OVERCLOSURES THAT Abaqus/Explicit
+
+
+  WILL ATTEMPT TO RESOLVE WITH STRAIN-FREE ADJUSTMENTS TO POSITIONS OF
+  DEFORMABLE
+
+
+  SLAVE NODES Step   1
+
+
+  -----------------------------------------------------------------------------
+  ---
+
+
+
+  Maximum overclosure between surface ASSEMBLY_CP-46-PART-25-2 and surface
+  ASSEMBLY_CP-46-PART-27-1-LIN-2-1-LIN-3-1 is 7.06260E-02.
+
+
+Maximum adjustment for initial overclosure is: 5.84184E-02 at node 16 of instance PART-27-1-LIN-2-1-LIN-3-1.
+
+
+***NOTE: You can view the deformed configuration due to the resolution of
+         initial overclosures.  In increment 0, draw the deformed shape or
+         draw a symbol plot of vector displacements.
+
+
+More detailed overclosure adjustment information can be found in the message file.
+
+
+  -----------------------------------------------------------------------------
+  ---
+
+
+  INFORMATION REGARDING UNRESOLVED INITIAL CONTACT PAIR OVERCLOSURES FOR
+
+
+  SLAVE NODES Step   1
+
+
+  -----------------------------------------------------------------------------
+  ---
+
+
+
+***WARNING: For contact pairs that are not tied, unresolved initial
+            overclosures will result in initial accelerations on the order of
+            the penetration distance divided by the time increment squared,
+            which can lead to significant mesh distortion. These overclosures
+            can be avoided by user adjustment of the mesh.
+
+
+  Maximum overclosure between surface ASSEMBLY_CP-46-PART-25-2 and surface
+  ASSEMBLY_CP-46-PART-27-1-LIN-2-1-LIN-3-1 is 1.29603E-10.
+
+
+
+
+  -----------------------------------------------------------------------------
+  ---
+
+
+  INFORMATION REGARDING INITIAL CONTACT PAIR OVERCLOSURES THAT Abaqus/Explicit
+
+
+  WILL ATTEMPT TO RESOLVE WITH STRAIN-FREE ADJUSTMENTS TO POSITIONS OF
+  DEFORMABLE
+
+
+  SLAVE NODES Step   1
+
+
+  -----------------------------------------------------------------------------
+  ---
+
+
+
+  Maximum overclosure between surface ASSEMBLY_CP-53-PART-25-2-LIN-2-1-1 and
+  surface ASSEMBLY_CP-53-PART-27-1-LIN-2-1-LIN-2-1 is 0.12484.
+
+
+Maximum adjustment for initial overclosure is: 0.10710 at node 16 of instance PART-27-1-LIN-2-1-LIN-2-1.
+
+
+***NOTE: You can view the deformed configuration due to the resolution of
+         initial overclosures.  In increment 0, draw the deformed shape or
+         draw a symbol plot of vector displacements.
+
+
+More detailed overclosure adjustment information can be found in the message file.
+
+
+  -----------------------------------------------------------------------------
+  ---
+
+
+  INFORMATION REGARDING UNRESOLVED INITIAL CONTACT PAIR OVERCLOSURES FOR
+
+
+  SLAVE NODES Step   1
+
+
+  -----------------------------------------------------------------------------
+  ---
+
+
+
+***WARNING: For contact pairs that are not tied, unresolved initial
+            overclosures will result in initial accelerations on the order of
+            the penetration distance divided by the time increment squared,
+            which can lead to significant mesh distortion. These overclosures
+            can be avoided by user adjustment of the mesh.
+
+
+  Maximum overclosure between surface ASSEMBLY_CP-53-PART-25-2-LIN-2-1-1 and
+  surface ASSEMBLY_CP-53-PART-27-1-LIN-2-1-LIN-2-1 is 1.61708E-09.
+
+
+
+
+  -----------------------------------------------------------------------------
+  ---
+
+
+  INFORMATION REGARDING INITIAL CONTACT PAIR OVERCLOSURES THAT Abaqus/Explicit
+
+
+  WILL ATTEMPT TO RESOLVE WITH STRAIN-FREE ADJUSTMENTS TO POSITIONS OF
+  DEFORMABLE
+
+
+  SLAVE NODES Step   1
+
+
+  -----------------------------------------------------------------------------
+  ---
+
+
+
+  Maximum overclosure between surface ASSEMBLY_CP-54-PART-25-2-LIN-3-1-1 and
+  surface ASSEMBLY_CP-54-PART-27-1-LIN-2-1 is 5.21936E-02.
+
+
+Maximum adjustment for initial overclosure is: 4.76722E-02 at node 16 of instance PART-27-1-LIN-2-1.
+
+
+***NOTE: You can view the deformed configuration due to the resolution of
+         initial overclosures.  In increment 0, draw the deformed shape or
+         draw a symbol plot of vector displacements.
+
+
+More detailed overclosure adjustment information can be found in the message file.
+
+
+  -----------------------------------------------------------------------------
+  ---
+
+
+  INFORMATION REGARDING INITIAL CONTACT PAIR OVERCLOSURES THAT Abaqus/Explicit
+
+
+  WILL ATTEMPT TO RESOLVE WITH STRAIN-FREE ADJUSTMENTS TO POSITIONS OF
+  DEFORMABLE
+
+
+  SLAVE NODES Step   1
+
+
+  -----------------------------------------------------------------------------
+  ---
+
+
+
+  Maximum overclosure between surface ASSEMBLY_CP-1-C-C-3 and surface
+  ASSEMBLY_CP-1-C-S-SHELL-1 is 4.23586E-03.
+
+
+
+  Maximum overclosure between surface ASSEMBLY_CP-2-C-C-3 and surface
+  ASSEMBLY_CP-2-C-S-SHELL-1 is 2.09868E-03.
+
+
+
+  Maximum overclosure between surface ASSEMBLY_CP-3-C-C-3 and surface
+  ASSEMBLY_CP-3-C-S-SHELL-1 is 1.22509E-02.
+
+
+
+  Maximum overclosure between surface ASSEMBLY_CP-4-C-C-3 and surface
+  ASSEMBLY_CP-4-C-S-SHELL-1 is 1.47696E-02.
+
+
+Maximum adjustment for initial overclosure is: 1.47696E-02 at node 3692 of instance C-S-SHELL-1.
+
+
+***NOTE: You can view the deformed configuration due to the resolution of
+         initial overclosures.  In increment 0, draw the deformed shape or
+         draw a symbol plot of vector displacements.
+
+
+More detailed overclosure adjustment information can be found in the message file.
+
+
+  -----------------------------------------------------------------------------
+  ---
+
+
+  INFORMATION REGARDING UNRESOLVED INITIAL CONTACT PAIR OVERCLOSURES FOR
+
+
+  SLAVE NODES Step   1
+
+
+  -----------------------------------------------------------------------------
+  ---
+
+
+
+***WARNING: For contact pairs that are not tied, unresolved initial
+            overclosures will result in initial accelerations on the order of
+            the penetration distance divided by the time increment squared,
+            which can lead to significant mesh distortion. These overclosures
+            can be avoided by user adjustment of the mesh.
+
+
+  Maximum overclosure between surface ASSEMBLY_CP-3-C-C-3 and surface
+  ASSEMBLY_CP-3-C-S-SHELL-1 is 2.21626E-08.
+
+
+
+  Maximum overclosure between surface ASSEMBLY_CP-4-C-C-3 and surface
+  ASSEMBLY_CP-4-C-S-SHELL-1 is 2.18272E-08.
+
+
+
+Abaqus/Explicit 3DEXPERIENCE R2019x              DATE 10-7ÔÂ-2026  TIME 18:18:49
+
+The single precision Abaqus/Explicit executable will be used in this analysis.
+
+The model has been decomposed into 26 domains.
+Domain level parallelization will be used with 26 processors.
+
+-------------------------------------------------------------------------------
+ SOLUTION PROGRESS
+-------------------------------------------------------------------------------
+
+ STEP 1  ORIGIN 0.0000
+
+  Total memory used for step 1 is approximately 153.3 megabytes.
+  Element by element stable time estimation algorithm will be used.
+  Scaling factor:  1.0000
+  Variable mass scaling factor at zero increment: 1.0000
+              STEP     TOTAL       CPU      STABLE    CRITICAL    KINETIC      TOTAL    PERCENT
+INCREMENT     TIME      TIME      TIME   INCREMENT     ELEMENT     ENERGY     ENERGY  CHNG MASS
+        0  0.000E+00 0.000E+00  00:00:00 5.979E-05         317  0.000E+00  0.000E+00  4.999E+05
+INSTANCE WITH CRITICAL ELEMENT: PART-27-1-LIN-3-1
+ODB Field Frame Number      0 of    100 requested intervals at increment zero.
+
+***WARNING: In contact pair 15, node 916 of instance C-S-SHELL-1 on the slave
+            surface ASSEMBLY_CP-3-C-S-SHELL-1 has 13.094 times more mass than
+            the mass of node 24 of instance C-C-3 on the master surface
+            ASSEMBLY_CP-3-C-C-3. Significant contact noise may result with the
+            kinematic contact algorithm when the slave nodes have
+            significantly greater mass than the master nodes. Suggested
+            workarounds include setting the WEIGHT parameter so that surface
+            ASSEMBLY_CP-3-C-C-3 is a pure slave surface in the contact pair,
+            using mass-scaling to adjust the ratio of nodal masses, or using
+            the penalty contact algorithm.
+
+
+***WARNING: In contact pair 16, node 2604 of instance C-S-SHELL-1 on the slave
+            surface ASSEMBLY_CP-4-C-S-SHELL-1 has 13.093 times more mass than
+            the mass of node 11 of instance C-C-3 on the master surface
+            ASSEMBLY_CP-4-C-C-3. Significant contact noise may result with the
+            kinematic contact algorithm when the slave nodes have
+            significantly greater mass than the master nodes. Suggested
+            workarounds include setting the WEIGHT parameter so that surface
+            ASSEMBLY_CP-4-C-C-3 is a pure slave surface in the contact pair,
+            using mass-scaling to adjust the ratio of nodal masses, or using
+            the penalty contact algorithm.
+
+      837  5.004E-02 5.004E-02  00:00:05 5.979E-05         317  3.242E-04 -1.511E-04  4.999E+05
+INSTANCE WITH CRITICAL ELEMENT: PART-27-1-LIN-3-1
+ODB Field Frame Number      1 of    100 requested intervals at  5.003968E-02
+     1673  1.000E-01 1.000E-01  00:00:10 5.979E-05         317  7.872E-04 -1.348E-03  4.999E+05
+INSTANCE WITH CRITICAL ELEMENT: PART-27-1-LIN-3-1
+ODB Field Frame Number      2 of    100 requested intervals at  1.000187E-01
+     2510  1.501E-01 1.501E-01  00:00:15 5.979E-05         317  3.453E-03 -6.106E-03  4.999E+05
+INSTANCE WITH CRITICAL ELEMENT: PART-27-1-LIN-3-1
+ODB Field Frame Number      3 of    100 requested intervals at  1.500574E-01
+     3346  2.000E-01 2.000E-01  00:00:20 5.979E-05         317  2.316E-02 -1.980E-02  4.999E+05
+INSTANCE WITH CRITICAL ELEMENT: PART-27-1-LIN-3-1
+ODB Field Frame Number      4 of    100 requested intervals at  2.000364E-01
+     4182  2.500E-01 2.500E-01  00:00:25 5.979E-05         317  4.802E-02 -4.518E-02  4.999E+05
+INSTANCE WITH CRITICAL ELEMENT: PART-27-1-LIN-3-1
+ODB Field Frame Number      5 of    100 requested intervals at  2.500153E-01
+     5019  3.001E-01 3.001E-01  00:00:30 5.979E-05         317  9.107E-02 -8.503E-02  4.999E+05
+INSTANCE WITH CRITICAL ELEMENT: PART-27-1-LIN-3-1
+ODB Field Frame Number      6 of    100 requested intervals at  3.000541E-01
+     5855  3.500E-01 3.500E-01  00:00:35 5.979E-05         317  3.440E-01 -1.610E-01  4.999E+05
+INSTANCE WITH CRITICAL ELEMENT: PART-27-1-LIN-3-1
+ODB Field Frame Number      7 of    100 requested intervals at  3.500331E-01
+     6691  4.000E-01 4.000E-01  00:00:40 5.979E-05         317  6.767E-01 -2.593E-01  4.999E+05
+INSTANCE WITH CRITICAL ELEMENT: PART-27-1-LIN-3-1
+ODB Field Frame Number      8 of    100 requested intervals at  4.000120E-01
+     7528  4.501E-01 4.501E-01  00:00:46 5.979E-05         317  1.005E+00 -4.074E-01  4.999E+05
+INSTANCE WITH CRITICAL ELEMENT: PART-27-1-LIN-3-1
+ODB Field Frame Number      9 of    100 requested intervals at  4.500508E-01
+     8364  5.000E-01 5.000E-01  00:00:51 5.979E-05         317  1.177E+00 -5.764E-01  4.999E+05
+INSTANCE WITH CRITICAL ELEMENT: PART-27-1-LIN-3-1
+ODB Field Frame Number     10 of    100 requested intervals at  5.000298E-01
+     9200  5.500E-01 5.500E-01  00:00:56 5.979E-05         317  1.359E+00 -7.828E-01  4.999E+05
+INSTANCE WITH CRITICAL ELEMENT: PART-27-1-LIN-3-1
+ODB Field Frame Number     11 of    100 requested intervals at  5.500088E-01
+    10037  6.000E-01 6.000E-01  00:01:01 5.979E-05         317  1.346E+00 -1.025E+00  4.999E+05
+INSTANCE WITH CRITICAL ELEMENT: PART-27-1-LIN-3-1
+ODB Field Frame Number     12 of    100 requested intervals at  6.000475E-01
+    10873  6.500E-01 6.500E-01  00:01:07 5.978E-05         317  6.350E+03  6.042E+03  4.999E+05
+INSTANCE WITH CRITICAL ELEMENT: PART-27-1-LIN-3-1
+ODB Field Frame Number     13 of    100 requested intervals at  6.500265E-01
+    11709  7.000E-01 7.000E-01  00:01:12 5.978E-05         317  2.310E+03  9.633E+03  4.999E+05
+INSTANCE WITH CRITICAL ELEMENT: PART-27-1-LIN-3-1
+ODB Field Frame Number     14 of    100 requested intervals at  7.000055E-01
+    12546  7.500E-01 7.500E-01  00:01:17 5.978E-05         317  3.351E+03  1.536E+04  4.999E+05
+INSTANCE WITH CRITICAL ELEMENT: PART-27-1-LIN-3-1
+ODB Field Frame Number     15 of    100 requested intervals at  7.500442E-01
+    13382  8.000E-01 8.000E-01  00:01:22 5.978E-05         317  5.541E+03  1.400E+04  4.999E+05
+INSTANCE WITH CRITICAL ELEMENT: PART-27-1-LIN-3-1
+ODB Field Frame Number     16 of    100 requested intervals at  8.000232E-01
+    14218  8.500E-01 8.500E-01  00:01:27 5.978E-05         317  1.369E+03  7.789E+03  4.999E+05
+INSTANCE WITH CRITICAL ELEMENT: PART-27-1-LIN-3-1
+ODB Field Frame Number     17 of    100 requested intervals at  8.500022E-01
+    15055  9.000E-01 9.000E-01  00:01:33 5.978E-05         317  6.969E+03 -1.148E+04  4.999E+05
+INSTANCE WITH CRITICAL ELEMENT: PART-27-1-LIN-3-1
+ODB Field Frame Number     18 of    100 requested intervals at  9.000409E-01
+    15891  9.500E-01 9.500E-01  00:01:38 5.978E-05         317  2.040E+03 -4.296E+04  4.999E+05
+INSTANCE WITH CRITICAL ELEMENT: PART-27-1-LIN-3-1
+ODB Field Frame Number     19 of    100 requested intervals at  9.500199E-01
+    16728  1.000E+00 1.000E+00  00:01:43 5.978E-05         317  5.251E+03 -9.119E+04  4.999E+05
+INSTANCE WITH CRITICAL ELEMENT: PART-27-1-LIN-3-1
+ODB Field Frame Number     20 of    100 requested intervals at  1.000059E+00
+    17563  1.050E+00 1.050E+00  00:01:48 5.978E-05         317  4.126E+03 -1.553E+05  4.999E+05
+INSTANCE WITH CRITICAL ELEMENT: PART-27-1-LIN-3-1
+ODB Field Frame Number     21 of    100 requested intervals at  1.050028E+00
+    18399  1.100E+00 1.100E+00  00:01:53 5.978E-05         317  3.361E+03 -2.340E+05  4.999E+05
+INSTANCE WITH CRITICAL ELEMENT: PART-27-1-LIN-3-1
+ODB Field Frame Number     22 of    100 requested intervals at  1.100056E+00
+    19234  1.150E+00 1.150E+00  00:01:58 5.978E-05         317  5.739E+03 -3.333E+05  4.999E+05
+INSTANCE WITH CRITICAL ELEMENT: PART-27-1-LIN-3-1
+ODB Field Frame Number     23 of    100 requested intervals at  1.150025E+00
+    20070  1.200E+00 1.200E+00  00:02:03 5.978E-05         317  1.665E+03 -4.476E+05  4.999E+05
+INSTANCE WITH CRITICAL ELEMENT: PART-27-1-LIN-3-1
+ODB Field Frame Number     24 of    100 requested intervals at  1.200054E+00
+    20905  1.250E+00 1.250E+00  00:02:08 5.978E-05         317  2.293E+04 -4.681E+05  4.999E+05
+INSTANCE WITH CRITICAL ELEMENT: PART-27-1-LIN-3-1
+ODB Field Frame Number     25 of    100 requested intervals at  1.250023E+00
+    21741  1.300E+00 1.300E+00  00:02:13 5.978E-05         317  9.899E+03 -4.348E+05  4.999E+05
+INSTANCE WITH CRITICAL ELEMENT: PART-27-1-LIN-2-1-1
+ODB Field Frame Number     26 of    100 requested intervals at  1.300052E+00
+    22576  1.350E+00 1.350E+00  00:02:18 5.978E-05         317  1.209E+04 -3.853E+05  4.999E+05
+INSTANCE WITH CRITICAL ELEMENT: PART-27-1-LIN-3-1
+ODB Field Frame Number     27 of    100 requested intervals at  1.350021E+00
+    23412  1.400E+00 1.400E+00  00:02:23 5.978E-05         317  1.836E+04 -3.956E+05  4.999E+05
+INSTANCE WITH CRITICAL ELEMENT: PART-27-1-LIN-2-1-1
+ODB Field Frame Number     28 of    100 requested intervals at  1.400050E+00
+    24247  1.450E+00 1.450E+00  00:02:28 5.978E-05         317  8.127E+03 -4.282E+05  4.999E+05
+INSTANCE WITH CRITICAL ELEMENT: PART-27-1-LIN-2-1-1
+ODB Field Frame Number     29 of    100 requested intervals at  1.450019E+00
+    25083  1.500E+00 1.500E+00  00:02:33 5.978E-05         317  2.403E+04 -4.984E+05  4.999E+05
+INSTANCE WITH CRITICAL ELEMENT: PART-27-1-LIN-2-1-1
+ODB Field Frame Number     30 of    100 requested intervals at  1.500037E+00
+
+***WARNING:  Step  1, Increment 25853:    1 material point(s) failed to
+            converge in the material constitutive routines.
+
+    25920  1.550E+00 1.550E+00  00:02:38 5.978E-05         317  7.540E+03 -6.056E+05  4.999E+05
+INSTANCE WITH CRITICAL ELEMENT: PART-27-1-LIN-2-1-1
+ODB Field Frame Number     31 of    100 requested intervals at  1.550026E+00
+    26757  1.600E+00 1.600E+00  00:02:43 5.978E-05         317  2.782E+04 -7.451E+05  4.999E+05
+INSTANCE WITH CRITICAL ELEMENT: PART-27-1-LIN-2-1-1
+ODB Field Frame Number     32 of    100 requested intervals at  1.600015E+00
+    27594  1.650E+00 1.650E+00  00:02:48 5.978E-05         317  1.047E+04 -9.369E+05  4.999E+05
+INSTANCE WITH CRITICAL ELEMENT: PART-27-1-LIN-2-1-1
+ODB Field Frame Number     33 of    100 requested intervals at  1.650003E+00
+    28432  1.700E+00 1.700E+00  00:02:53 5.978E-05         317  2.581E+04 -1.155E+06  4.999E+05
+INSTANCE WITH CRITICAL ELEMENT: PART-27-1-LIN-2-1-1
+ODB Field Frame Number     34 of    100 requested intervals at  1.700052E+00
+    29269  1.750E+00 1.750E+00  00:02:58 5.978E-05         317  1.883E+04 -1.430E+06  4.999E+05
+INSTANCE WITH CRITICAL ELEMENT: PART-27-1-LIN-2-1-1
+ODB Field Frame Number     35 of    100 requested intervals at  1.750041E+00
+    30106  1.800E+00 1.800E+00  00:03:03 5.978E-05         317  2.016E+04 -1.730E+06  4.999E+05
+INSTANCE WITH CRITICAL ELEMENT: PART-27-1-LIN-2-1-1
+ODB Field Frame Number     36 of    100 requested intervals at  1.800030E+00
+    30943  1.850E+00 1.850E+00  00:03:08 5.978E-05         317  3.089E+04 -2.105E+06  4.999E+05
+INSTANCE WITH CRITICAL ELEMENT: PART-27-1-LIN-2-1-1
+ODB Field Frame Number     37 of    100 requested intervals at  1.850019E+00
+    31780  1.900E+00 1.900E+00  00:03:12 5.978E-05         317  1.695E+04 -2.488E+06  4.999E+05
+INSTANCE WITH CRITICAL ELEMENT: PART-27-1-LIN-2-1-1
+ODB Field Frame Number     38 of    100 requested intervals at  1.900007E+00
+    32618  1.950E+00 1.950E+00  00:03:17 5.978E-05         317  3.815E+04 -2.961E+06  4.999E+05
+INSTANCE WITH CRITICAL ELEMENT: PART-27-1-LIN-2-1-1
+ODB Field Frame Number     39 of    100 requested intervals at  1.950056E+00
+
+ STEP 1  ORIGIN 0.0000
+
+              STEP     TOTAL       CPU      STABLE    CRITICAL    KINETIC      TOTAL    PERCENT
+INCREMENT     TIME      TIME      TIME   INCREMENT     ELEMENT     ENERGY     ENERGY  CHNG MASS
+    33455  2.000E+00 2.000E+00  00:03:22 5.978E-05         317  3.720E+04 -2.863E+06  4.999E+05
+INSTANCE WITH CRITICAL ELEMENT: PART-27-1-LIN-2-1-1
+ODB Field Frame Number     40 of    100 requested intervals at  2.000045E+00
+    34290  2.050E+00 2.050E+00  00:03:27 5.978E-05         317  4.672E+04 -2.731E+06  4.999E+05
+INSTANCE WITH CRITICAL ELEMENT: PART-27-1-LIN-2-1-1
+ODB Field Frame Number     41 of    100 requested intervals at  2.050014E+00
+    35126  2.100E+00 2.100E+00  00:03:32 5.978E-05         317  5.170E+04 -2.653E+06  4.999E+05
+INSTANCE WITH CRITICAL ELEMENT: PART-27-1-LIN-2-1-1
+ODB Field Frame Number     42 of    100 requested intervals at  2.100043E+00
+    35961  2.150E+00 2.150E+00  00:03:36 5.978E-05         317  5.157E+04 -2.595E+06  4.999E+05
+INSTANCE WITH CRITICAL ELEMENT: PART-27-1-LIN-2-1-1
+ODB Field Frame Number     43 of    100 requested intervals at  2.150012E+00
+    36797  2.200E+00 2.200E+00  00:03:41 5.978E-05         317  6.364E+04 -2.570E+06  4.999E+05
+INSTANCE WITH CRITICAL ELEMENT: PART-27-1-LIN-2-1-1
+ODB Field Frame Number     44 of    100 requested intervals at  2.200041E+00
+    37632  2.250E+00 2.250E+00  00:03:46 5.978E-05         317  7.143E+04 -2.538E+06  4.999E+05
+INSTANCE WITH CRITICAL ELEMENT: PART-27-1-LIN-2-1-1
+ODB Field Frame Number     45 of    100 requested intervals at  2.250010E+00
+    38468  2.300E+00 2.300E+00  00:03:51 5.978E-05         317  9.183E+04 -2.522E+06  4.999E+05
+INSTANCE WITH CRITICAL ELEMENT: PART-27-1-LIN-2-1-1
+ODB Field Frame Number     46 of    100 requested intervals at  2.300038E+00
+    39303  2.350E+00 2.350E+00  00:03:56 5.978E-05         317  1.072E+05 -2.540E+06  4.999E+05
+INSTANCE WITH CRITICAL ELEMENT: PART-27-1-LIN-2-1-1
+ODB Field Frame Number     47 of    100 requested intervals at  2.350007E+00
+    40139  2.400E+00 2.400E+00  00:04:01 5.978E-05         317  1.249E+05 -2.574E+06  4.999E+05
+INSTANCE WITH CRITICAL ELEMENT: PART-27-1-LIN-2-1-1
+ODB Field Frame Number     48 of    100 requested intervals at  2.400036E+00
+    40974  2.450E+00 2.450E+00  00:04:06 5.978E-05         317  1.542E+05 -2.600E+06  4.999E+05
+INSTANCE WITH CRITICAL ELEMENT: PART-27-1-LIN-2-1-1
+ODB Field Frame Number     49 of    100 requested intervals at  2.450005E+00
+    41810  2.500E+00 2.500E+00  00:04:11 5.978E-05         317  1.842E+05 -2.569E+06  4.999E+05
+INSTANCE WITH CRITICAL ELEMENT: PART-27-1-LIN-2-1-1
+ODB Field Frame Number     50 of    100 requested intervals at  2.500034E+00
+    42645  2.550E+00 2.550E+00  00:04:16 5.978E-05         317  2.296E+05 -2.561E+06  4.999E+05
+INSTANCE WITH CRITICAL ELEMENT: PART-27-1-LIN-2-1-1
+ODB Field Frame Number     51 of    100 requested intervals at  2.550003E+00
+    43481  2.600E+00 2.600E+00  00:04:21 5.978E-05         317  2.767E+05 -2.479E+06  4.999E+05
+INSTANCE WITH CRITICAL ELEMENT: PART-27-1-LIN-2-1-1
+ODB Field Frame Number     52 of    100 requested intervals at  2.600032E+00
+    44316  2.650E+00 2.650E+00  00:04:26 5.978E-05         317  3.291E+05 -2.228E+06  4.999E+05
+INSTANCE WITH CRITICAL ELEMENT: PART-27-1-LIN-2-1-1
+ODB Field Frame Number     53 of    100 requested intervals at  2.650001E+00
+    45152  2.700E+00 2.700E+00  00:04:31 5.978E-05         317  3.976E+05 -1.830E+06  4.999E+05
+INSTANCE WITH CRITICAL ELEMENT: PART-27-1-LIN-2-1-1
+ODB Field Frame Number     54 of    100 requested intervals at  2.700029E+00
+    45988  2.750E+00 2.750E+00  00:04:36 5.978E-05         317  5.719E+05 -1.114E+06  4.999E+05
+INSTANCE WITH CRITICAL ELEMENT: PART-27-1-LIN-2-1-1
+ODB Field Frame Number     55 of    100 requested intervals at  2.750058E+00
+    46823  2.800E+00 2.800E+00  00:04:41 5.978E-05         317  2.835E+06 -5.068E+05  4.999E+05
+INSTANCE WITH CRITICAL ELEMENT: PART-27-1-LIN-2-1-1
+ODB Field Frame Number     56 of    100 requested intervals at  2.800027E+00
+    47659  2.850E+00 2.850E+00  00:04:46 5.978E-05         144  9.270E+05 -6.517E+04  4.999E+05
+INSTANCE WITH CRITICAL ELEMENT: PART-27-1-LIN-2-1-LIN-5-1
+ODB Field Frame Number     57 of    100 requested intervals at  2.850056E+00
+    48494  2.900E+00 2.900E+00  00:04:51 5.978E-05          10  1.183E+06  3.100E+05  4.999E+05
+INSTANCE WITH CRITICAL ELEMENT: PART-27-1-LIN-5-1-LIN-2-1
+ODB Field Frame Number     58 of    100 requested intervals at  2.900025E+00
+    49330  2.950E+00 2.950E+00  00:04:56 5.977E-05          10  9.708E+05  6.459E+05  4.999E+05
+INSTANCE WITH CRITICAL ELEMENT: PART-27-1-LIN-5-1-LIN-2-1
+ODB Field Frame Number     59 of    100 requested intervals at  2.950054E+00
+    50165  3.000E+00 3.000E+00  00:05:01 5.978E-05          10  8.820E+05  1.053E+06  4.999E+05
+INSTANCE WITH CRITICAL ELEMENT: PART-27-1-LIN-5-1-LIN-2-1
+ODB Field Frame Number     60 of    100 requested intervals at  3.000023E+00
+    51001  3.050E+00 3.050E+00  00:05:06 5.978E-05          10  9.243E+05  1.436E+06  4.999E+05
+INSTANCE WITH CRITICAL ELEMENT: PART-27-1-LIN-5-1-LIN-2-1
+ODB Field Frame Number     61 of    100 requested intervals at  3.050051E+00
+    51836  3.100E+00 3.100E+00  00:05:11 5.978E-05          10  9.346E+05  1.597E+06  4.999E+05
+INSTANCE WITH CRITICAL ELEMENT: PART-27-1-LIN-5-1-LIN-2-1
+ODB Field Frame Number     62 of    100 requested intervals at  3.100020E+00
+
+
+***WARNING: Master surface ASSEMBLY_CP-2-C-C-3 of contact pair # 14 contains
+            facets with out-of-plane warping of at least 20.000 degrees in
+            increment 52440. Large warping that develops during an analysis
+            often corresponds to severe distortion of the underlying elements.
+            It may be appropriate to rerun the analysis with a refined mesh.
+
+
+
+***WARNING: Master surface ASSEMBLY_CP-1-C-C-3 of contact pair # 13 contains
+            facets with out-of-plane warping of at least 20.000 degrees in
+            increment 52460. Large warping that develops during an analysis
+            often corresponds to severe distortion of the underlying elements.
+            It may be appropriate to rerun the analysis with a refined mesh.
+
+    52672  3.150E+00 3.150E+00  00:05:16 5.978E-05          10  8.029E+05  1.791E+06  4.999E+05
+INSTANCE WITH CRITICAL ELEMENT: PART-27-1-LIN-5-1-LIN-2-1
+ODB Field Frame Number     63 of    100 requested intervals at  3.150049E+00
+    53507  3.200E+00 3.200E+00  00:05:21 5.978E-05          10  6.929E+05  2.000E+06  4.999E+05
+INSTANCE WITH CRITICAL ELEMENT: PART-27-1-LIN-5-1-LIN-2-1
+ODB Field Frame Number     64 of    100 requested intervals at  3.200018E+00
+    54343  3.250E+00 3.250E+00  00:05:26 5.978E-05          10  4.878E+05  2.351E+06  4.999E+05
+INSTANCE WITH CRITICAL ELEMENT: PART-27-1-LIN-5-1-LIN-2-1
+ODB Field Frame Number     65 of    100 requested intervals at  3.250047E+00
+    55178  3.300E+00 3.300E+00  00:05:31 5.977E-05          10  3.550E+05  2.808E+06  4.999E+05
+INSTANCE WITH CRITICAL ELEMENT: PART-27-1-LIN-5-1-LIN-2-1
+ODB Field Frame Number     66 of    100 requested intervals at  3.300016E+00
+    56014  3.350E+00 3.350E+00  00:05:36 5.977E-05          10  2.956E+05  3.337E+06  4.999E+05
+INSTANCE WITH CRITICAL ELEMENT: PART-27-1-LIN-5-1-LIN-2-1
+ODB Field Frame Number     67 of    100 requested intervals at  3.350045E+00
+    56849  3.400E+00 3.400E+00  00:05:41 5.977E-05          10  3.053E+05  3.975E+06  4.999E+05
+INSTANCE WITH CRITICAL ELEMENT: PART-27-1-LIN-5-1-LIN-2-1
+ODB Field Frame Number     68 of    100 requested intervals at  3.400014E+00
+    57685  3.450E+00 3.450E+00  00:05:46 5.977E-05          10  3.589E+05  4.746E+06  4.999E+05
+INSTANCE WITH CRITICAL ELEMENT: PART-27-1-LIN-5-1-LIN-2-1
+ODB Field Frame Number     69 of    100 requested intervals at  3.450042E+00
+    58520  3.500E+00 3.500E+00  00:05:51 5.977E-05          10  4.461E+05  5.558E+06  4.999E+05
+INSTANCE WITH CRITICAL ELEMENT: PART-27-1-LIN-5-1-LIN-2-1
+ODB Field Frame Number     70 of    100 requested intervals at  3.500011E+00
+    59356  3.550E+00 3.550E+00  00:05:56 5.977E-05          10  4.952E+05  6.390E+06  4.999E+05
+INSTANCE WITH CRITICAL ELEMENT: PART-27-1-LIN-5-1-LIN-2-1
+ODB Field Frame Number     71 of    100 requested intervals at  3.550040E+00
+
+
+***WARNING: Master surface ASSEMBLY_CP-4-C-C-3 of contact pair # 16 contains
+            facets with out-of-plane warping of at least 20.000 degrees in
+            increment 59800. Large warping that develops during an analysis
+            often corresponds to severe distortion of the underlying elements.
+            It may be appropriate to rerun the analysis with a refined mesh.
+
+    60191  3.600E+00 3.600E+00  00:06:01 5.977E-05          10  5.309E+05  7.344E+06  4.999E+05
+INSTANCE WITH CRITICAL ELEMENT: PART-27-1-LIN-5-1-LIN-2-1
+ODB Field Frame Number     72 of    100 requested intervals at  3.600009E+00
+    61027  3.650E+00 3.650E+00  00:06:06 5.977E-05          10  5.343E+05  8.377E+06  4.999E+05
+INSTANCE WITH CRITICAL ELEMENT: PART-27-1-LIN-5-1-LIN-2-1
+ODB Field Frame Number     73 of    100 requested intervals at  3.650038E+00
+    61862  3.700E+00 3.700E+00  00:06:11 5.974E-05         433  5.001E+05  9.446E+06  4.999E+05
+INSTANCE WITH CRITICAL ELEMENT: PART-25-1-LIN-3-1-LIN-2-1
+ODB Field Frame Number     74 of    100 requested intervals at  3.700007E+00
+    62698  3.750E+00 3.750E+00  00:06:16 5.977E-05          10  4.194E+05  1.061E+07  4.999E+05
+INSTANCE WITH CRITICAL ELEMENT: PART-27-1-LIN-5-1-LIN-2-1
+ODB Field Frame Number     75 of    100 requested intervals at  3.750036E+00
+    63533  3.800E+00 3.800E+00  00:06:21 5.977E-05          10  3.429E+05  1.174E+07  4.999E+05
+INSTANCE WITH CRITICAL ELEMENT: PART-27-1-LIN-5-1-LIN-2-1
+ODB Field Frame Number     76 of    100 requested intervals at  3.800000E+00
+    64371  3.850E+00 3.850E+00  00:06:26 5.977E-05          10  3.010E+05  1.275E+07  4.999E+05
+INSTANCE WITH CRITICAL ELEMENT: PART-27-1-LIN-5-1-LIN-2-1
+ODB Field Frame Number     77 of    100 requested intervals at  3.850034E+00
+    65208  3.900E+00 3.900E+00  00:06:31 5.970E-05         433  2.948E+05  1.379E+07  4.999E+05
+INSTANCE WITH CRITICAL ELEMENT: PART-25-1-LIN-3-1-LIN-2-1
+ODB Field Frame Number     78 of    100 requested intervals at  3.900007E+00
+    66046  3.950E+00 3.950E+00  00:06:36 5.969E-05         433  2.901E+05  1.497E+07  4.999E+05
+INSTANCE WITH CRITICAL ELEMENT: PART-25-1-LIN-3-1-LIN-2-1
+ODB Field Frame Number     79 of    100 requested intervals at  3.950022E+00
+
+ STEP 1  ORIGIN 0.0000
+
+              STEP     TOTAL       CPU      STABLE    CRITICAL    KINETIC      TOTAL    PERCENT
+INCREMENT     TIME      TIME      TIME   INCREMENT     ELEMENT     ENERGY     ENERGY  CHNG MASS
+    66884  4.000E+00 4.000E+00  00:06:41 5.969E-05         433  2.911E+05  1.626E+07  4.999E+05
+INSTANCE WITH CRITICAL ELEMENT: PART-25-1-LIN-3-1-LIN-2-1
+ODB Field Frame Number     80 of    100 requested intervals at  4.000059E+00
+    67722  4.050E+00 4.050E+00  00:06:46 5.968E-05         433  2.991E+05  1.761E+07  4.999E+05
+INSTANCE WITH CRITICAL ELEMENT: PART-25-1-LIN-3-1-LIN-2-1
+ODB Field Frame Number     81 of    100 requested intervals at  4.050007E+00
+    68561  4.100E+00 4.100E+00  00:06:51 5.968E-05         433  2.931E+05  1.904E+07  4.999E+05
+INSTANCE WITH CRITICAL ELEMENT: PART-25-1-LIN-3-1-LIN-2-1
+ODB Field Frame Number     82 of    100 requested intervals at  4.100016E+00
+    69400  4.150E+00 4.150E+00  00:06:56 5.968E-05         433  2.620E+05  2.057E+07  4.999E+05
+INSTANCE WITH CRITICAL ELEMENT: PART-25-1-LIN-3-1-LIN-2-1
+ODB Field Frame Number     83 of    100 requested intervals at  4.150024E+00
+    70239  4.200E+00 4.200E+00  00:07:01 5.968E-05         433  1.982E+05  2.218E+07  4.999E+05
+INSTANCE WITH CRITICAL ELEMENT: PART-25-1-LIN-3-1-LIN-2-1
+ODB Field Frame Number     84 of    100 requested intervals at  4.200032E+00
+    71078  4.250E+00 4.250E+00  00:07:07 5.968E-05         433  1.300E+05  2.391E+07  4.999E+05
+INSTANCE WITH CRITICAL ELEMENT: PART-25-1-LIN-3-1-LIN-2-1
+ODB Field Frame Number     85 of    100 requested intervals at  4.250041E+00
+    71917  4.300E+00 4.300E+00  00:07:12 5.968E-05         433  8.125E+04  2.570E+07  4.999E+05
+INSTANCE WITH CRITICAL ELEMENT: PART-25-1-LIN-3-1-LIN-2-1
+ODB Field Frame Number     86 of    100 requested intervals at  4.300049E+00
+    72756  4.350E+00 4.350E+00  00:07:17 5.968E-05         433  5.779E+04  2.761E+07  4.999E+05
+INSTANCE WITH CRITICAL ELEMENT: PART-25-1-LIN-3-1-LIN-2-1
+ODB Field Frame Number     87 of    100 requested intervals at  4.350057E+00
+    73594  4.400E+00 4.400E+00  00:07:22 5.968E-05         433  5.598E+04  2.956E+07  4.999E+05
+INSTANCE WITH CRITICAL ELEMENT: PART-25-1-LIN-3-1-LIN-2-1
+ODB Field Frame Number     88 of    100 requested intervals at  4.400006E+00
+    74433  4.450E+00 4.450E+00  00:07:27 5.968E-05         433  8.204E+04  3.131E+07  4.999E+05
+INSTANCE WITH CRITICAL ELEMENT: PART-25-1-LIN-3-1-LIN-2-1
+ODB Field Frame Number     89 of    100 requested intervals at  4.450014E+00
+
+
+***WARNING: Master surface ASSEMBLY_CP-3-C-C-3 of contact pair # 15 contains
+            facets with out-of-plane warping of at least 20.000 degrees in
+            increment 74960. Large warping that develops during an analysis
+            often corresponds to severe distortion of the underlying elements.
+            It may be appropriate to rerun the analysis with a refined mesh.
+
+    75272  4.500E+00 4.500E+00  00:07:32 5.968E-05         433  1.130E+05  3.314E+07  4.999E+05
+INSTANCE WITH CRITICAL ELEMENT: PART-25-1-LIN-3-1-LIN-2-1
+ODB Field Frame Number     90 of    100 requested intervals at  4.500022E+00
+    76111  4.550E+00 4.550E+00  00:07:37 5.968E-05         433  2.236E+05  3.459E+07  4.999E+05
+INSTANCE WITH CRITICAL ELEMENT: PART-25-1-LIN-3-1-LIN-2-1
+ODB Field Frame Number     91 of    100 requested intervals at  4.550031E+00
+    76950  4.600E+00 4.600E+00  00:07:42 5.968E-05         433  1.662E+05  3.503E+07  4.999E+05
+INSTANCE WITH CRITICAL ELEMENT: PART-25-1-LIN-3-1-LIN-2-1
+ODB Field Frame Number     92 of    100 requested intervals at  4.600039E+00
+    77789  4.650E+00 4.650E+00  00:07:47 5.968E-05         433  1.547E+05  3.558E+07  4.999E+05
+INSTANCE WITH CRITICAL ELEMENT: PART-25-1-LIN-3-1-LIN-2-1
+ODB Field Frame Number     93 of    100 requested intervals at  4.650047E+00
+    78628  4.700E+00 4.700E+00  00:07:52 5.968E-05         433  1.363E+05  3.618E+07  4.999E+05
+INSTANCE WITH CRITICAL ELEMENT: PART-25-1-LIN-3-1-LIN-2-1
+ODB Field Frame Number     94 of    100 requested intervals at  4.700056E+00
+    79466  4.750E+00 4.750E+00  00:07:57 5.968E-05         433  1.144E+05  3.684E+07  4.999E+05
+INSTANCE WITH CRITICAL ELEMENT: PART-25-1-LIN-3-1-LIN-2-1
+ODB Field Frame Number     95 of    100 requested intervals at  4.750004E+00
+    80305  4.800E+00 4.800E+00  00:08:02 5.968E-05         433  9.307E+04  3.755E+07  4.999E+05
+INSTANCE WITH CRITICAL ELEMENT: PART-25-1-LIN-3-1-LIN-2-1
+ODB Field Frame Number     96 of    100 requested intervals at  4.800013E+00
+    81144  4.850E+00 4.850E+00  00:08:08 5.968E-05         433  7.824E+04  3.830E+07  4.999E+05
+INSTANCE WITH CRITICAL ELEMENT: PART-25-1-LIN-3-1-LIN-2-1
+ODB Field Frame Number     97 of    100 requested intervals at  4.850021E+00
+    81983  4.900E+00 4.900E+00  00:08:13 5.968E-05         433  7.643E+04  3.908E+07  4.999E+05
+INSTANCE WITH CRITICAL ELEMENT: PART-25-1-LIN-3-1-LIN-2-1
+ODB Field Frame Number     98 of    100 requested intervals at  4.900029E+00
+    82822  4.950E+00 4.950E+00  00:08:18 5.968E-05         433  8.808E+04  3.988E+07  4.999E+05
+INSTANCE WITH CRITICAL ELEMENT: PART-25-1-LIN-3-1-LIN-2-1
+ODB Field Frame Number     99 of    100 requested intervals at  4.950037E+00
+    83661  5.000E+00 5.000E+00  00:08:23 5.968E-05         433  1.008E+05  4.073E+07  4.999E+05
+INSTANCE WITH CRITICAL ELEMENT: PART-25-1-LIN-3-1-LIN-2-1
+Restart Number  1 at 5.0000
+ODB Field Frame Number    100 of    100 requested intervals at  5.000000E+00
+
+SUMMARY FOR STEP 1
+
+
+   The maximum number of points that failed to converge in the material
+  constitutive routines was      30 in increment   45419.
+
+
+  The material constitutive routines failed to converge in 45077 increments.
+
+  EXPLICIT EXECUTABLE TIME SUMMARY
+    USER TIME (SEC)      =   503.50
+    SYSTEM TIME (SEC)    =   13.500
+    WALLCLOCK TIME (SEC) =        552
+
+  THE ANALYSIS HAS COMPLETED SUCCESSFULLY
+

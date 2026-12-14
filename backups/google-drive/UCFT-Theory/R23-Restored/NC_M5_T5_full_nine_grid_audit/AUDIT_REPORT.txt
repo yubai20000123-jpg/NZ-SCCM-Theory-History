@@ -1,0 +1,37 @@
+NC-M5 / T5 audit
+
+T5(r)=P8(r)/Q8(r), coefficients are ascending powers.
+
+P:
+[0.0, 1.0, -1.75097804029, 1.13048200179, -0.0846335376902, -0.0337140826189, 0.00762023069439, -0.000634513017411, 2.01154758756e-05]
+
+Q:
+[1.0, -1.83488765925, 1.61630171237, -1.05371536507, 0.738658387222, -0.206491596446, 0.0293277836449, -0.00217520309897, 6.70515862521e-05]
+
+Stress RMS on r in [0,34] = 0.000713901301334
+Stress max abs on r in [0,34] = 0.0014417512854
+Tangent RMS on r in [0,34] = 0.0018042476837
+Tangent max abs on r in [0,34] = 0.01326262042
+
+TNC peak tau = 0.977862112142 at r = 1.2353
+T5 peak tau = 0.977286695152 at r = 1.2415
+
+T5 asymptote = 0.3
+Q8 min on [0,34] = 0.265232124855
+Q8 positive real roots = []
+P8 positive real roots except zero = []
+
+Positive real critical points of T5:
+[1.241475061848402, 11.128839623298068, 13.083996513710675, 18.973027590415132, 59.186416593854126]
+T5 values there:
+[0.9772866954186761, 0.2989673198954394, 0.3013007075928761, 0.2990300535387708, 0.3021673214907754]
+
+Gates:
+- T5 stress fit: PASS
+- T5 tangent fit: PASS
+- T5 full-domain boundedness: PASS
+- Common origin tangent in all CC/TC/CT/TT sectors: PASS
+- Stress continuity on finite sector boundaries: PASS
+- Tangent continuity on finite sector boundaries: FAIL before the already-registered NC-benchmark C1/C2 regularization
+- Within-sector stress boundedness: PASS
+- Within-sector tangent boundedness: PASS

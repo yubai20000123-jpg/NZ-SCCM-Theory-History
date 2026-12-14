@@ -1,0 +1,504 @@
+# UCFT L0 BLIND12 FULL CALCULATION PROCESS R04 INDEX
+
+定位链：匿名ID → 离散层级 → 路径步/尝试 → Newton/线搜索 → 矩阵NPZ/材料NPZ。
+
+## P7K4M2
+
+- 计算书：`FULL_CALCULATION_PROCESS_P7K4M2_R04.md`
+- `Q0` / `L2_G2_C16x16x7_S8x8`
+  - 路径：`results_full_trace/P7K4M2/Q0/ACCEPTED_PATH_POINTS.jsonl`
+  - 尝试：`results_full_trace/P7K4M2/Q0/STEP_ATTEMPTS.jsonl`；拒绝：`results_full_trace/P7K4M2/Q0/REJECTED_PATH_ATTEMPTS.jsonl`
+  - Newton：`results_full_trace/P7K4M2/Q0/NEWTON_ITERATIONS.jsonl`
+  - 线搜索：`results_full_trace/P7K4M2/Q0/LINE_SEARCH_TRIALS.jsonl`
+  - 矩阵定位：`results_full_trace/P7K4M2/Q0/MATRIX_INDEX.csv` → `results_full_trace/P7K4M2/Q0/MATRIX_SNAPSHOTS/*.npz`
+  - 材料：`results_full_trace/P7K4M2/Q0/MATERIAL_STATE_TRACE.jsonl` → `results_full_trace/P7K4M2/Q0/MATERIAL_STATE_SNAPSHOTS/*.npz`
+  - 局部/分支/峰值：`results_full_trace/P7K4M2/Q0/LOCAL_SUBPLATE_TRACE.jsonl`、`BRANCH_CONTINUITY_TRACE.jsonl`、`PEAK_REFINEMENT_TRACE.jsonl`
+- `Q1` / `L2_G2_C20x20x9_S10x10`
+  - 路径：`results_full_trace/P7K4M2/Q1/ACCEPTED_PATH_POINTS.jsonl`
+  - 尝试：`results_full_trace/P7K4M2/Q1/STEP_ATTEMPTS.jsonl`；拒绝：`results_full_trace/P7K4M2/Q1/REJECTED_PATH_ATTEMPTS.jsonl`
+  - Newton：`results_full_trace/P7K4M2/Q1/NEWTON_ITERATIONS.jsonl`
+  - 线搜索：`results_full_trace/P7K4M2/Q1/LINE_SEARCH_TRIALS.jsonl`
+  - 矩阵定位：`results_full_trace/P7K4M2/Q1/MATRIX_INDEX.csv` → `results_full_trace/P7K4M2/Q1/MATRIX_SNAPSHOTS/*.npz`
+  - 材料：`results_full_trace/P7K4M2/Q1/MATERIAL_STATE_TRACE.jsonl` → `results_full_trace/P7K4M2/Q1/MATERIAL_STATE_SNAPSHOTS/*.npz`
+  - 局部/分支/峰值：`results_full_trace/P7K4M2/Q1/LOCAL_SUBPLATE_TRACE.jsonl`、`BRANCH_CONTINUITY_TRACE.jsonl`、`PEAK_REFINEMENT_TRACE.jsonl`
+- `M1` / `L3_G3_C20x20x9_S10x10`
+  - 路径：`results_full_trace/P7K4M2/M1/ACCEPTED_PATH_POINTS.jsonl`
+  - 尝试：`results_full_trace/P7K4M2/M1/STEP_ATTEMPTS.jsonl`；拒绝：`results_full_trace/P7K4M2/M1/REJECTED_PATH_ATTEMPTS.jsonl`
+  - Newton：`results_full_trace/P7K4M2/M1/NEWTON_ITERATIONS.jsonl`
+  - 线搜索：`results_full_trace/P7K4M2/M1/LINE_SEARCH_TRIALS.jsonl`
+  - 矩阵定位：`results_full_trace/P7K4M2/M1/MATRIX_INDEX.csv` → `results_full_trace/P7K4M2/M1/MATRIX_SNAPSHOTS/*.npz`
+  - 材料：`results_full_trace/P7K4M2/M1/MATERIAL_STATE_TRACE.jsonl` → `results_full_trace/P7K4M2/M1/MATERIAL_STATE_SNAPSHOTS/*.npz`
+  - 局部/分支/峰值：`results_full_trace/P7K4M2/M1/LOCAL_SUBPLATE_TRACE.jsonl`、`BRANCH_CONTINUITY_TRACE.jsonl`、`PEAK_REFINEMENT_TRACE.jsonl`
+- `M2` / `L4_G4_C20x20x9_S10x10`
+  - 路径：`results_full_trace/P7K4M2/M2/ACCEPTED_PATH_POINTS.jsonl`
+  - 尝试：`results_full_trace/P7K4M2/M2/STEP_ATTEMPTS.jsonl`；拒绝：`results_full_trace/P7K4M2/M2/REJECTED_PATH_ATTEMPTS.jsonl`
+  - Newton：`results_full_trace/P7K4M2/M2/NEWTON_ITERATIONS.jsonl`
+  - 线搜索：`results_full_trace/P7K4M2/M2/LINE_SEARCH_TRIALS.jsonl`
+  - 矩阵定位：`results_full_trace/P7K4M2/M2/MATRIX_INDEX.csv` → `results_full_trace/P7K4M2/M2/MATRIX_SNAPSHOTS/*.npz`
+  - 材料：`results_full_trace/P7K4M2/M2/MATERIAL_STATE_TRACE.jsonl` → `results_full_trace/P7K4M2/M2/MATERIAL_STATE_SNAPSHOTS/*.npz`
+  - 局部/分支/峰值：`results_full_trace/P7K4M2/M2/LOCAL_SUBPLATE_TRACE.jsonl`、`BRANCH_CONTINUITY_TRACE.jsonl`、`PEAK_REFINEMENT_TRACE.jsonl`
+- `M0`：`results_full_trace/P7K4M2/M0/RUN_ALIAS.json`（R03缓存复用，不是第二次求解）
+
+## Q9V3L8
+
+- 计算书：`FULL_CALCULATION_PROCESS_Q9V3L8_R04.md`
+- `Q0` / `L2_G2_C16x16x7_S8x8`
+  - 路径：`results_full_trace/Q9V3L8/Q0/ACCEPTED_PATH_POINTS.jsonl`
+  - 尝试：`results_full_trace/Q9V3L8/Q0/STEP_ATTEMPTS.jsonl`；拒绝：`results_full_trace/Q9V3L8/Q0/REJECTED_PATH_ATTEMPTS.jsonl`
+  - Newton：`results_full_trace/Q9V3L8/Q0/NEWTON_ITERATIONS.jsonl`
+  - 线搜索：`results_full_trace/Q9V3L8/Q0/LINE_SEARCH_TRIALS.jsonl`
+  - 矩阵定位：`results_full_trace/Q9V3L8/Q0/MATRIX_INDEX.csv` → `results_full_trace/Q9V3L8/Q0/MATRIX_SNAPSHOTS/*.npz`
+  - 材料：`results_full_trace/Q9V3L8/Q0/MATERIAL_STATE_TRACE.jsonl` → `results_full_trace/Q9V3L8/Q0/MATERIAL_STATE_SNAPSHOTS/*.npz`
+  - 局部/分支/峰值：`results_full_trace/Q9V3L8/Q0/LOCAL_SUBPLATE_TRACE.jsonl`、`BRANCH_CONTINUITY_TRACE.jsonl`、`PEAK_REFINEMENT_TRACE.jsonl`
+- `Q1` / `L2_G2_C20x20x9_S10x10`
+  - 路径：`results_full_trace/Q9V3L8/Q1/ACCEPTED_PATH_POINTS.jsonl`
+  - 尝试：`results_full_trace/Q9V3L8/Q1/STEP_ATTEMPTS.jsonl`；拒绝：`results_full_trace/Q9V3L8/Q1/REJECTED_PATH_ATTEMPTS.jsonl`
+  - Newton：`results_full_trace/Q9V3L8/Q1/NEWTON_ITERATIONS.jsonl`
+  - 线搜索：`results_full_trace/Q9V3L8/Q1/LINE_SEARCH_TRIALS.jsonl`
+  - 矩阵定位：`results_full_trace/Q9V3L8/Q1/MATRIX_INDEX.csv` → `results_full_trace/Q9V3L8/Q1/MATRIX_SNAPSHOTS/*.npz`
+  - 材料：`results_full_trace/Q9V3L8/Q1/MATERIAL_STATE_TRACE.jsonl` → `results_full_trace/Q9V3L8/Q1/MATERIAL_STATE_SNAPSHOTS/*.npz`
+  - 局部/分支/峰值：`results_full_trace/Q9V3L8/Q1/LOCAL_SUBPLATE_TRACE.jsonl`、`BRANCH_CONTINUITY_TRACE.jsonl`、`PEAK_REFINEMENT_TRACE.jsonl`
+- `M1` / `L3_G3_C20x20x9_S10x10`
+  - 路径：`results_full_trace/Q9V3L8/M1/ACCEPTED_PATH_POINTS.jsonl`
+  - 尝试：`results_full_trace/Q9V3L8/M1/STEP_ATTEMPTS.jsonl`；拒绝：`results_full_trace/Q9V3L8/M1/REJECTED_PATH_ATTEMPTS.jsonl`
+  - Newton：`results_full_trace/Q9V3L8/M1/NEWTON_ITERATIONS.jsonl`
+  - 线搜索：`results_full_trace/Q9V3L8/M1/LINE_SEARCH_TRIALS.jsonl`
+  - 矩阵定位：`results_full_trace/Q9V3L8/M1/MATRIX_INDEX.csv` → `results_full_trace/Q9V3L8/M1/MATRIX_SNAPSHOTS/*.npz`
+  - 材料：`results_full_trace/Q9V3L8/M1/MATERIAL_STATE_TRACE.jsonl` → `results_full_trace/Q9V3L8/M1/MATERIAL_STATE_SNAPSHOTS/*.npz`
+  - 局部/分支/峰值：`results_full_trace/Q9V3L8/M1/LOCAL_SUBPLATE_TRACE.jsonl`、`BRANCH_CONTINUITY_TRACE.jsonl`、`PEAK_REFINEMENT_TRACE.jsonl`
+- `M2` / `L4_G4_C20x20x9_S10x10`
+  - 路径：`results_full_trace/Q9V3L8/M2/ACCEPTED_PATH_POINTS.jsonl`
+  - 尝试：`results_full_trace/Q9V3L8/M2/STEP_ATTEMPTS.jsonl`；拒绝：`results_full_trace/Q9V3L8/M2/REJECTED_PATH_ATTEMPTS.jsonl`
+  - Newton：`results_full_trace/Q9V3L8/M2/NEWTON_ITERATIONS.jsonl`
+  - 线搜索：`results_full_trace/Q9V3L8/M2/LINE_SEARCH_TRIALS.jsonl`
+  - 矩阵定位：`results_full_trace/Q9V3L8/M2/MATRIX_INDEX.csv` → `results_full_trace/Q9V3L8/M2/MATRIX_SNAPSHOTS/*.npz`
+  - 材料：`results_full_trace/Q9V3L8/M2/MATERIAL_STATE_TRACE.jsonl` → `results_full_trace/Q9V3L8/M2/MATERIAL_STATE_SNAPSHOTS/*.npz`
+  - 局部/分支/峰值：`results_full_trace/Q9V3L8/M2/LOCAL_SUBPLATE_TRACE.jsonl`、`BRANCH_CONTINUITY_TRACE.jsonl`、`PEAK_REFINEMENT_TRACE.jsonl`
+- `M0`：`results_full_trace/Q9V3L8/M0/RUN_ALIAS.json`（R03缓存复用，不是第二次求解）
+
+## R2H7X5
+
+- 计算书：`FULL_CALCULATION_PROCESS_R2H7X5_R04.md`
+- `Q0` / `L2_G2_C16x16x7_S8x8`
+  - 路径：`results_full_trace/R2H7X5/Q0/ACCEPTED_PATH_POINTS.jsonl`
+  - 尝试：`results_full_trace/R2H7X5/Q0/STEP_ATTEMPTS.jsonl`；拒绝：`results_full_trace/R2H7X5/Q0/REJECTED_PATH_ATTEMPTS.jsonl`
+  - Newton：`results_full_trace/R2H7X5/Q0/NEWTON_ITERATIONS.jsonl`
+  - 线搜索：`results_full_trace/R2H7X5/Q0/LINE_SEARCH_TRIALS.jsonl`
+  - 矩阵定位：`results_full_trace/R2H7X5/Q0/MATRIX_INDEX.csv` → `results_full_trace/R2H7X5/Q0/MATRIX_SNAPSHOTS/*.npz`
+  - 材料：`results_full_trace/R2H7X5/Q0/MATERIAL_STATE_TRACE.jsonl` → `results_full_trace/R2H7X5/Q0/MATERIAL_STATE_SNAPSHOTS/*.npz`
+  - 局部/分支/峰值：`results_full_trace/R2H7X5/Q0/LOCAL_SUBPLATE_TRACE.jsonl`、`BRANCH_CONTINUITY_TRACE.jsonl`、`PEAK_REFINEMENT_TRACE.jsonl`
+- `Q1` / `L2_G2_C20x20x9_S10x10`
+  - 路径：`results_full_trace/R2H7X5/Q1/ACCEPTED_PATH_POINTS.jsonl`
+  - 尝试：`results_full_trace/R2H7X5/Q1/STEP_ATTEMPTS.jsonl`；拒绝：`results_full_trace/R2H7X5/Q1/REJECTED_PATH_ATTEMPTS.jsonl`
+  - Newton：`results_full_trace/R2H7X5/Q1/NEWTON_ITERATIONS.jsonl`
+  - 线搜索：`results_full_trace/R2H7X5/Q1/LINE_SEARCH_TRIALS.jsonl`
+  - 矩阵定位：`results_full_trace/R2H7X5/Q1/MATRIX_INDEX.csv` → `results_full_trace/R2H7X5/Q1/MATRIX_SNAPSHOTS/*.npz`
+  - 材料：`results_full_trace/R2H7X5/Q1/MATERIAL_STATE_TRACE.jsonl` → `results_full_trace/R2H7X5/Q1/MATERIAL_STATE_SNAPSHOTS/*.npz`
+  - 局部/分支/峰值：`results_full_trace/R2H7X5/Q1/LOCAL_SUBPLATE_TRACE.jsonl`、`BRANCH_CONTINUITY_TRACE.jsonl`、`PEAK_REFINEMENT_TRACE.jsonl`
+- `M1` / `L3_G3_C20x20x9_S10x10`
+  - 路径：`results_full_trace/R2H7X5/M1/ACCEPTED_PATH_POINTS.jsonl`
+  - 尝试：`results_full_trace/R2H7X5/M1/STEP_ATTEMPTS.jsonl`；拒绝：`results_full_trace/R2H7X5/M1/REJECTED_PATH_ATTEMPTS.jsonl`
+  - Newton：`results_full_trace/R2H7X5/M1/NEWTON_ITERATIONS.jsonl`
+  - 线搜索：`results_full_trace/R2H7X5/M1/LINE_SEARCH_TRIALS.jsonl`
+  - 矩阵定位：`results_full_trace/R2H7X5/M1/MATRIX_INDEX.csv` → `results_full_trace/R2H7X5/M1/MATRIX_SNAPSHOTS/*.npz`
+  - 材料：`results_full_trace/R2H7X5/M1/MATERIAL_STATE_TRACE.jsonl` → `results_full_trace/R2H7X5/M1/MATERIAL_STATE_SNAPSHOTS/*.npz`
+  - 局部/分支/峰值：`results_full_trace/R2H7X5/M1/LOCAL_SUBPLATE_TRACE.jsonl`、`BRANCH_CONTINUITY_TRACE.jsonl`、`PEAK_REFINEMENT_TRACE.jsonl`
+- `M2` / `L4_G4_C20x20x9_S10x10`
+  - 路径：`results_full_trace/R2H7X5/M2/ACCEPTED_PATH_POINTS.jsonl`
+  - 尝试：`results_full_trace/R2H7X5/M2/STEP_ATTEMPTS.jsonl`；拒绝：`results_full_trace/R2H7X5/M2/REJECTED_PATH_ATTEMPTS.jsonl`
+  - Newton：`results_full_trace/R2H7X5/M2/NEWTON_ITERATIONS.jsonl`
+  - 线搜索：`results_full_trace/R2H7X5/M2/LINE_SEARCH_TRIALS.jsonl`
+  - 矩阵定位：`results_full_trace/R2H7X5/M2/MATRIX_INDEX.csv` → `results_full_trace/R2H7X5/M2/MATRIX_SNAPSHOTS/*.npz`
+  - 材料：`results_full_trace/R2H7X5/M2/MATERIAL_STATE_TRACE.jsonl` → `results_full_trace/R2H7X5/M2/MATERIAL_STATE_SNAPSHOTS/*.npz`
+  - 局部/分支/峰值：`results_full_trace/R2H7X5/M2/LOCAL_SUBPLATE_TRACE.jsonl`、`BRANCH_CONTINUITY_TRACE.jsonl`、`PEAK_REFINEMENT_TRACE.jsonl`
+- `M0`：`results_full_trace/R2H7X5/M0/RUN_ALIAS.json`（R03缓存复用，不是第二次求解）
+
+## T6N1C9
+
+- 计算书：`FULL_CALCULATION_PROCESS_T6N1C9_R04.md`
+- `Q0` / `L2_G2_C16x16x7_S8x8`
+  - 路径：`results_full_trace/T6N1C9/Q0/ACCEPTED_PATH_POINTS.jsonl`
+  - 尝试：`results_full_trace/T6N1C9/Q0/STEP_ATTEMPTS.jsonl`；拒绝：`results_full_trace/T6N1C9/Q0/REJECTED_PATH_ATTEMPTS.jsonl`
+  - Newton：`results_full_trace/T6N1C9/Q0/NEWTON_ITERATIONS.jsonl`
+  - 线搜索：`results_full_trace/T6N1C9/Q0/LINE_SEARCH_TRIALS.jsonl`
+  - 矩阵定位：`results_full_trace/T6N1C9/Q0/MATRIX_INDEX.csv` → `results_full_trace/T6N1C9/Q0/MATRIX_SNAPSHOTS/*.npz`
+  - 材料：`results_full_trace/T6N1C9/Q0/MATERIAL_STATE_TRACE.jsonl` → `results_full_trace/T6N1C9/Q0/MATERIAL_STATE_SNAPSHOTS/*.npz`
+  - 局部/分支/峰值：`results_full_trace/T6N1C9/Q0/LOCAL_SUBPLATE_TRACE.jsonl`、`BRANCH_CONTINUITY_TRACE.jsonl`、`PEAK_REFINEMENT_TRACE.jsonl`
+- `Q1` / `L2_G2_C20x20x9_S10x10`
+  - 路径：`results_full_trace/T6N1C9/Q1/ACCEPTED_PATH_POINTS.jsonl`
+  - 尝试：`results_full_trace/T6N1C9/Q1/STEP_ATTEMPTS.jsonl`；拒绝：`results_full_trace/T6N1C9/Q1/REJECTED_PATH_ATTEMPTS.jsonl`
+  - Newton：`results_full_trace/T6N1C9/Q1/NEWTON_ITERATIONS.jsonl`
+  - 线搜索：`results_full_trace/T6N1C9/Q1/LINE_SEARCH_TRIALS.jsonl`
+  - 矩阵定位：`results_full_trace/T6N1C9/Q1/MATRIX_INDEX.csv` → `results_full_trace/T6N1C9/Q1/MATRIX_SNAPSHOTS/*.npz`
+  - 材料：`results_full_trace/T6N1C9/Q1/MATERIAL_STATE_TRACE.jsonl` → `results_full_trace/T6N1C9/Q1/MATERIAL_STATE_SNAPSHOTS/*.npz`
+  - 局部/分支/峰值：`results_full_trace/T6N1C9/Q1/LOCAL_SUBPLATE_TRACE.jsonl`、`BRANCH_CONTINUITY_TRACE.jsonl`、`PEAK_REFINEMENT_TRACE.jsonl`
+- `M1` / `L3_G3_C20x20x9_S10x10`
+  - 路径：`results_full_trace/T6N1C9/M1/ACCEPTED_PATH_POINTS.jsonl`
+  - 尝试：`results_full_trace/T6N1C9/M1/STEP_ATTEMPTS.jsonl`；拒绝：`results_full_trace/T6N1C9/M1/REJECTED_PATH_ATTEMPTS.jsonl`
+  - Newton：`results_full_trace/T6N1C9/M1/NEWTON_ITERATIONS.jsonl`
+  - 线搜索：`results_full_trace/T6N1C9/M1/LINE_SEARCH_TRIALS.jsonl`
+  - 矩阵定位：`results_full_trace/T6N1C9/M1/MATRIX_INDEX.csv` → `results_full_trace/T6N1C9/M1/MATRIX_SNAPSHOTS/*.npz`
+  - 材料：`results_full_trace/T6N1C9/M1/MATERIAL_STATE_TRACE.jsonl` → `results_full_trace/T6N1C9/M1/MATERIAL_STATE_SNAPSHOTS/*.npz`
+  - 局部/分支/峰值：`results_full_trace/T6N1C9/M1/LOCAL_SUBPLATE_TRACE.jsonl`、`BRANCH_CONTINUITY_TRACE.jsonl`、`PEAK_REFINEMENT_TRACE.jsonl`
+- `M2` / `L4_G4_C20x20x9_S10x10`
+  - 路径：`results_full_trace/T6N1C9/M2/ACCEPTED_PATH_POINTS.jsonl`
+  - 尝试：`results_full_trace/T6N1C9/M2/STEP_ATTEMPTS.jsonl`；拒绝：`results_full_trace/T6N1C9/M2/REJECTED_PATH_ATTEMPTS.jsonl`
+  - Newton：`results_full_trace/T6N1C9/M2/NEWTON_ITERATIONS.jsonl`
+  - 线搜索：`results_full_trace/T6N1C9/M2/LINE_SEARCH_TRIALS.jsonl`
+  - 矩阵定位：`results_full_trace/T6N1C9/M2/MATRIX_INDEX.csv` → `results_full_trace/T6N1C9/M2/MATRIX_SNAPSHOTS/*.npz`
+  - 材料：`results_full_trace/T6N1C9/M2/MATERIAL_STATE_TRACE.jsonl` → `results_full_trace/T6N1C9/M2/MATERIAL_STATE_SNAPSHOTS/*.npz`
+  - 局部/分支/峰值：`results_full_trace/T6N1C9/M2/LOCAL_SUBPLATE_TRACE.jsonl`、`BRANCH_CONTINUITY_TRACE.jsonl`、`PEAK_REFINEMENT_TRACE.jsonl`
+- `M0`：`results_full_trace/T6N1C9/M0/RUN_ALIAS.json`（R03缓存复用，不是第二次求解）
+
+## W4B8J3
+
+- 计算书：`FULL_CALCULATION_PROCESS_W4B8J3_R04.md`
+- `Q0` / `L2_G2_C16x16x7_S8x8`
+  - 路径：`results_full_trace/W4B8J3/Q0/ACCEPTED_PATH_POINTS.jsonl`
+  - 尝试：`results_full_trace/W4B8J3/Q0/STEP_ATTEMPTS.jsonl`；拒绝：`results_full_trace/W4B8J3/Q0/REJECTED_PATH_ATTEMPTS.jsonl`
+  - Newton：`results_full_trace/W4B8J3/Q0/NEWTON_ITERATIONS.jsonl`
+  - 线搜索：`results_full_trace/W4B8J3/Q0/LINE_SEARCH_TRIALS.jsonl`
+  - 矩阵定位：`results_full_trace/W4B8J3/Q0/MATRIX_INDEX.csv` → `results_full_trace/W4B8J3/Q0/MATRIX_SNAPSHOTS/*.npz`
+  - 材料：`results_full_trace/W4B8J3/Q0/MATERIAL_STATE_TRACE.jsonl` → `results_full_trace/W4B8J3/Q0/MATERIAL_STATE_SNAPSHOTS/*.npz`
+  - 局部/分支/峰值：`results_full_trace/W4B8J3/Q0/LOCAL_SUBPLATE_TRACE.jsonl`、`BRANCH_CONTINUITY_TRACE.jsonl`、`PEAK_REFINEMENT_TRACE.jsonl`
+- `Q1` / `L2_G2_C20x20x9_S10x10`
+  - 路径：`results_full_trace/W4B8J3/Q1/ACCEPTED_PATH_POINTS.jsonl`
+  - 尝试：`results_full_trace/W4B8J3/Q1/STEP_ATTEMPTS.jsonl`；拒绝：`results_full_trace/W4B8J3/Q1/REJECTED_PATH_ATTEMPTS.jsonl`
+  - Newton：`results_full_trace/W4B8J3/Q1/NEWTON_ITERATIONS.jsonl`
+  - 线搜索：`results_full_trace/W4B8J3/Q1/LINE_SEARCH_TRIALS.jsonl`
+  - 矩阵定位：`results_full_trace/W4B8J3/Q1/MATRIX_INDEX.csv` → `results_full_trace/W4B8J3/Q1/MATRIX_SNAPSHOTS/*.npz`
+  - 材料：`results_full_trace/W4B8J3/Q1/MATERIAL_STATE_TRACE.jsonl` → `results_full_trace/W4B8J3/Q1/MATERIAL_STATE_SNAPSHOTS/*.npz`
+  - 局部/分支/峰值：`results_full_trace/W4B8J3/Q1/LOCAL_SUBPLATE_TRACE.jsonl`、`BRANCH_CONTINUITY_TRACE.jsonl`、`PEAK_REFINEMENT_TRACE.jsonl`
+- `Q2` / `L2_G2_C24x24x11_S12x12`
+  - 路径：`results_full_trace/W4B8J3/Q2/ACCEPTED_PATH_POINTS.jsonl`
+  - 尝试：`results_full_trace/W4B8J3/Q2/STEP_ATTEMPTS.jsonl`；拒绝：`results_full_trace/W4B8J3/Q2/REJECTED_PATH_ATTEMPTS.jsonl`
+  - Newton：`results_full_trace/W4B8J3/Q2/NEWTON_ITERATIONS.jsonl`
+  - 线搜索：`results_full_trace/W4B8J3/Q2/LINE_SEARCH_TRIALS.jsonl`
+  - 矩阵定位：`results_full_trace/W4B8J3/Q2/MATRIX_INDEX.csv` → `results_full_trace/W4B8J3/Q2/MATRIX_SNAPSHOTS/*.npz`
+  - 材料：`results_full_trace/W4B8J3/Q2/MATERIAL_STATE_TRACE.jsonl` → `results_full_trace/W4B8J3/Q2/MATERIAL_STATE_SNAPSHOTS/*.npz`
+  - 局部/分支/峰值：`results_full_trace/W4B8J3/Q2/LOCAL_SUBPLATE_TRACE.jsonl`、`BRANCH_CONTINUITY_TRACE.jsonl`、`PEAK_REFINEMENT_TRACE.jsonl`
+- `M1` / `L3_G3_C24x24x11_S12x12`
+  - 路径：`results_full_trace/W4B8J3/M1/ACCEPTED_PATH_POINTS.jsonl`
+  - 尝试：`results_full_trace/W4B8J3/M1/STEP_ATTEMPTS.jsonl`；拒绝：`results_full_trace/W4B8J3/M1/REJECTED_PATH_ATTEMPTS.jsonl`
+  - Newton：`results_full_trace/W4B8J3/M1/NEWTON_ITERATIONS.jsonl`
+  - 线搜索：`results_full_trace/W4B8J3/M1/LINE_SEARCH_TRIALS.jsonl`
+  - 矩阵定位：`results_full_trace/W4B8J3/M1/MATRIX_INDEX.csv` → `results_full_trace/W4B8J3/M1/MATRIX_SNAPSHOTS/*.npz`
+  - 材料：`results_full_trace/W4B8J3/M1/MATERIAL_STATE_TRACE.jsonl` → `results_full_trace/W4B8J3/M1/MATERIAL_STATE_SNAPSHOTS/*.npz`
+  - 局部/分支/峰值：`results_full_trace/W4B8J3/M1/LOCAL_SUBPLATE_TRACE.jsonl`、`BRANCH_CONTINUITY_TRACE.jsonl`、`PEAK_REFINEMENT_TRACE.jsonl`
+- `M2` / `L4_G4_C24x24x11_S12x12`
+  - 路径：`results_full_trace/W4B8J3/M2/ACCEPTED_PATH_POINTS.jsonl`
+  - 尝试：`results_full_trace/W4B8J3/M2/STEP_ATTEMPTS.jsonl`；拒绝：`results_full_trace/W4B8J3/M2/REJECTED_PATH_ATTEMPTS.jsonl`
+  - Newton：`results_full_trace/W4B8J3/M2/NEWTON_ITERATIONS.jsonl`
+  - 线搜索：`results_full_trace/W4B8J3/M2/LINE_SEARCH_TRIALS.jsonl`
+  - 矩阵定位：`results_full_trace/W4B8J3/M2/MATRIX_INDEX.csv` → `results_full_trace/W4B8J3/M2/MATRIX_SNAPSHOTS/*.npz`
+  - 材料：`results_full_trace/W4B8J3/M2/MATERIAL_STATE_TRACE.jsonl` → `results_full_trace/W4B8J3/M2/MATERIAL_STATE_SNAPSHOTS/*.npz`
+  - 局部/分支/峰值：`results_full_trace/W4B8J3/M2/LOCAL_SUBPLATE_TRACE.jsonl`、`BRANCH_CONTINUITY_TRACE.jsonl`、`PEAK_REFINEMENT_TRACE.jsonl`
+- `M0`：`results_full_trace/W4B8J3/M0/RUN_ALIAS.json`（R03缓存复用，不是第二次求解）
+
+## Y5D2F7
+
+- 计算书：`FULL_CALCULATION_PROCESS_Y5D2F7_R04.md`
+- `Q0` / `L2_G2_C16x16x7_S8x8`
+  - 路径：`results_full_trace/Y5D2F7/Q0/ACCEPTED_PATH_POINTS.jsonl`
+  - 尝试：`results_full_trace/Y5D2F7/Q0/STEP_ATTEMPTS.jsonl`；拒绝：`results_full_trace/Y5D2F7/Q0/REJECTED_PATH_ATTEMPTS.jsonl`
+  - Newton：`results_full_trace/Y5D2F7/Q0/NEWTON_ITERATIONS.jsonl`
+  - 线搜索：`results_full_trace/Y5D2F7/Q0/LINE_SEARCH_TRIALS.jsonl`
+  - 矩阵定位：`results_full_trace/Y5D2F7/Q0/MATRIX_INDEX.csv` → `results_full_trace/Y5D2F7/Q0/MATRIX_SNAPSHOTS/*.npz`
+  - 材料：`results_full_trace/Y5D2F7/Q0/MATERIAL_STATE_TRACE.jsonl` → `results_full_trace/Y5D2F7/Q0/MATERIAL_STATE_SNAPSHOTS/*.npz`
+  - 局部/分支/峰值：`results_full_trace/Y5D2F7/Q0/LOCAL_SUBPLATE_TRACE.jsonl`、`BRANCH_CONTINUITY_TRACE.jsonl`、`PEAK_REFINEMENT_TRACE.jsonl`
+- `Q1` / `L2_G2_C20x20x9_S10x10`
+  - 路径：`results_full_trace/Y5D2F7/Q1/ACCEPTED_PATH_POINTS.jsonl`
+  - 尝试：`results_full_trace/Y5D2F7/Q1/STEP_ATTEMPTS.jsonl`；拒绝：`results_full_trace/Y5D2F7/Q1/REJECTED_PATH_ATTEMPTS.jsonl`
+  - Newton：`results_full_trace/Y5D2F7/Q1/NEWTON_ITERATIONS.jsonl`
+  - 线搜索：`results_full_trace/Y5D2F7/Q1/LINE_SEARCH_TRIALS.jsonl`
+  - 矩阵定位：`results_full_trace/Y5D2F7/Q1/MATRIX_INDEX.csv` → `results_full_trace/Y5D2F7/Q1/MATRIX_SNAPSHOTS/*.npz`
+  - 材料：`results_full_trace/Y5D2F7/Q1/MATERIAL_STATE_TRACE.jsonl` → `results_full_trace/Y5D2F7/Q1/MATERIAL_STATE_SNAPSHOTS/*.npz`
+  - 局部/分支/峰值：`results_full_trace/Y5D2F7/Q1/LOCAL_SUBPLATE_TRACE.jsonl`、`BRANCH_CONTINUITY_TRACE.jsonl`、`PEAK_REFINEMENT_TRACE.jsonl`
+- `M1` / `L3_G3_C20x20x9_S10x10`
+  - 路径：`results_full_trace/Y5D2F7/M1/ACCEPTED_PATH_POINTS.jsonl`
+  - 尝试：`results_full_trace/Y5D2F7/M1/STEP_ATTEMPTS.jsonl`；拒绝：`results_full_trace/Y5D2F7/M1/REJECTED_PATH_ATTEMPTS.jsonl`
+  - Newton：`results_full_trace/Y5D2F7/M1/NEWTON_ITERATIONS.jsonl`
+  - 线搜索：`results_full_trace/Y5D2F7/M1/LINE_SEARCH_TRIALS.jsonl`
+  - 矩阵定位：`results_full_trace/Y5D2F7/M1/MATRIX_INDEX.csv` → `results_full_trace/Y5D2F7/M1/MATRIX_SNAPSHOTS/*.npz`
+  - 材料：`results_full_trace/Y5D2F7/M1/MATERIAL_STATE_TRACE.jsonl` → `results_full_trace/Y5D2F7/M1/MATERIAL_STATE_SNAPSHOTS/*.npz`
+  - 局部/分支/峰值：`results_full_trace/Y5D2F7/M1/LOCAL_SUBPLATE_TRACE.jsonl`、`BRANCH_CONTINUITY_TRACE.jsonl`、`PEAK_REFINEMENT_TRACE.jsonl`
+- `M2` / `L4_G4_C20x20x9_S10x10`
+  - 路径：`results_full_trace/Y5D2F7/M2/ACCEPTED_PATH_POINTS.jsonl`
+  - 尝试：`results_full_trace/Y5D2F7/M2/STEP_ATTEMPTS.jsonl`；拒绝：`results_full_trace/Y5D2F7/M2/REJECTED_PATH_ATTEMPTS.jsonl`
+  - Newton：`results_full_trace/Y5D2F7/M2/NEWTON_ITERATIONS.jsonl`
+  - 线搜索：`results_full_trace/Y5D2F7/M2/LINE_SEARCH_TRIALS.jsonl`
+  - 矩阵定位：`results_full_trace/Y5D2F7/M2/MATRIX_INDEX.csv` → `results_full_trace/Y5D2F7/M2/MATRIX_SNAPSHOTS/*.npz`
+  - 材料：`results_full_trace/Y5D2F7/M2/MATERIAL_STATE_TRACE.jsonl` → `results_full_trace/Y5D2F7/M2/MATERIAL_STATE_SNAPSHOTS/*.npz`
+  - 局部/分支/峰值：`results_full_trace/Y5D2F7/M2/LOCAL_SUBPLATE_TRACE.jsonl`、`BRANCH_CONTINUITY_TRACE.jsonl`、`PEAK_REFINEMENT_TRACE.jsonl`
+- `M0`：`results_full_trace/Y5D2F7/M0/RUN_ALIAS.json`（R03缓存复用，不是第二次求解）
+
+## A8S6U1
+
+- 计算书：`FULL_CALCULATION_PROCESS_A8S6U1_R04.md`
+- `Q0` / `L2_G2_C16x16x7_S8x8`
+  - 路径：`results_full_trace/A8S6U1/Q0/ACCEPTED_PATH_POINTS.jsonl`
+  - 尝试：`results_full_trace/A8S6U1/Q0/STEP_ATTEMPTS.jsonl`；拒绝：`results_full_trace/A8S6U1/Q0/REJECTED_PATH_ATTEMPTS.jsonl`
+  - Newton：`results_full_trace/A8S6U1/Q0/NEWTON_ITERATIONS.jsonl`
+  - 线搜索：`results_full_trace/A8S6U1/Q0/LINE_SEARCH_TRIALS.jsonl`
+  - 矩阵定位：`results_full_trace/A8S6U1/Q0/MATRIX_INDEX.csv` → `results_full_trace/A8S6U1/Q0/MATRIX_SNAPSHOTS/*.npz`
+  - 材料：`results_full_trace/A8S6U1/Q0/MATERIAL_STATE_TRACE.jsonl` → `results_full_trace/A8S6U1/Q0/MATERIAL_STATE_SNAPSHOTS/*.npz`
+  - 局部/分支/峰值：`results_full_trace/A8S6U1/Q0/LOCAL_SUBPLATE_TRACE.jsonl`、`BRANCH_CONTINUITY_TRACE.jsonl`、`PEAK_REFINEMENT_TRACE.jsonl`
+- `Q1` / `L2_G2_C20x20x9_S10x10`
+  - 路径：`results_full_trace/A8S6U1/Q1/ACCEPTED_PATH_POINTS.jsonl`
+  - 尝试：`results_full_trace/A8S6U1/Q1/STEP_ATTEMPTS.jsonl`；拒绝：`results_full_trace/A8S6U1/Q1/REJECTED_PATH_ATTEMPTS.jsonl`
+  - Newton：`results_full_trace/A8S6U1/Q1/NEWTON_ITERATIONS.jsonl`
+  - 线搜索：`results_full_trace/A8S6U1/Q1/LINE_SEARCH_TRIALS.jsonl`
+  - 矩阵定位：`results_full_trace/A8S6U1/Q1/MATRIX_INDEX.csv` → `results_full_trace/A8S6U1/Q1/MATRIX_SNAPSHOTS/*.npz`
+  - 材料：`results_full_trace/A8S6U1/Q1/MATERIAL_STATE_TRACE.jsonl` → `results_full_trace/A8S6U1/Q1/MATERIAL_STATE_SNAPSHOTS/*.npz`
+  - 局部/分支/峰值：`results_full_trace/A8S6U1/Q1/LOCAL_SUBPLATE_TRACE.jsonl`、`BRANCH_CONTINUITY_TRACE.jsonl`、`PEAK_REFINEMENT_TRACE.jsonl`
+- `M1` / `L3_G3_C20x20x9_S10x10`
+  - 路径：`results_full_trace/A8S6U1/M1/ACCEPTED_PATH_POINTS.jsonl`
+  - 尝试：`results_full_trace/A8S6U1/M1/STEP_ATTEMPTS.jsonl`；拒绝：`results_full_trace/A8S6U1/M1/REJECTED_PATH_ATTEMPTS.jsonl`
+  - Newton：`results_full_trace/A8S6U1/M1/NEWTON_ITERATIONS.jsonl`
+  - 线搜索：`results_full_trace/A8S6U1/M1/LINE_SEARCH_TRIALS.jsonl`
+  - 矩阵定位：`results_full_trace/A8S6U1/M1/MATRIX_INDEX.csv` → `results_full_trace/A8S6U1/M1/MATRIX_SNAPSHOTS/*.npz`
+  - 材料：`results_full_trace/A8S6U1/M1/MATERIAL_STATE_TRACE.jsonl` → `results_full_trace/A8S6U1/M1/MATERIAL_STATE_SNAPSHOTS/*.npz`
+  - 局部/分支/峰值：`results_full_trace/A8S6U1/M1/LOCAL_SUBPLATE_TRACE.jsonl`、`BRANCH_CONTINUITY_TRACE.jsonl`、`PEAK_REFINEMENT_TRACE.jsonl`
+- `M2` / `L4_G4_C20x20x9_S10x10`
+  - 路径：`results_full_trace/A8S6U1/M2/ACCEPTED_PATH_POINTS.jsonl`
+  - 尝试：`results_full_trace/A8S6U1/M2/STEP_ATTEMPTS.jsonl`；拒绝：`results_full_trace/A8S6U1/M2/REJECTED_PATH_ATTEMPTS.jsonl`
+  - Newton：`results_full_trace/A8S6U1/M2/NEWTON_ITERATIONS.jsonl`
+  - 线搜索：`results_full_trace/A8S6U1/M2/LINE_SEARCH_TRIALS.jsonl`
+  - 矩阵定位：`results_full_trace/A8S6U1/M2/MATRIX_INDEX.csv` → `results_full_trace/A8S6U1/M2/MATRIX_SNAPSHOTS/*.npz`
+  - 材料：`results_full_trace/A8S6U1/M2/MATERIAL_STATE_TRACE.jsonl` → `results_full_trace/A8S6U1/M2/MATERIAL_STATE_SNAPSHOTS/*.npz`
+  - 局部/分支/峰值：`results_full_trace/A8S6U1/M2/LOCAL_SUBPLATE_TRACE.jsonl`、`BRANCH_CONTINUITY_TRACE.jsonl`、`PEAK_REFINEMENT_TRACE.jsonl`
+- `M0`：`results_full_trace/A8S6U1/M0/RUN_ALIAS.json`（R03缓存复用，不是第二次求解）
+
+## C3G9P4
+
+- 计算书：`FULL_CALCULATION_PROCESS_C3G9P4_R04.md`
+- `Q0` / `L2_G2_C16x16x7_S8x8`
+  - 路径：`results_full_trace/C3G9P4/Q0/ACCEPTED_PATH_POINTS.jsonl`
+  - 尝试：`results_full_trace/C3G9P4/Q0/STEP_ATTEMPTS.jsonl`；拒绝：`results_full_trace/C3G9P4/Q0/REJECTED_PATH_ATTEMPTS.jsonl`
+  - Newton：`results_full_trace/C3G9P4/Q0/NEWTON_ITERATIONS.jsonl`
+  - 线搜索：`results_full_trace/C3G9P4/Q0/LINE_SEARCH_TRIALS.jsonl`
+  - 矩阵定位：`results_full_trace/C3G9P4/Q0/MATRIX_INDEX.csv` → `results_full_trace/C3G9P4/Q0/MATRIX_SNAPSHOTS/*.npz`
+  - 材料：`results_full_trace/C3G9P4/Q0/MATERIAL_STATE_TRACE.jsonl` → `results_full_trace/C3G9P4/Q0/MATERIAL_STATE_SNAPSHOTS/*.npz`
+  - 局部/分支/峰值：`results_full_trace/C3G9P4/Q0/LOCAL_SUBPLATE_TRACE.jsonl`、`BRANCH_CONTINUITY_TRACE.jsonl`、`PEAK_REFINEMENT_TRACE.jsonl`
+- `Q1` / `L2_G2_C20x20x9_S10x10`
+  - 路径：`results_full_trace/C3G9P4/Q1/ACCEPTED_PATH_POINTS.jsonl`
+  - 尝试：`results_full_trace/C3G9P4/Q1/STEP_ATTEMPTS.jsonl`；拒绝：`results_full_trace/C3G9P4/Q1/REJECTED_PATH_ATTEMPTS.jsonl`
+  - Newton：`results_full_trace/C3G9P4/Q1/NEWTON_ITERATIONS.jsonl`
+  - 线搜索：`results_full_trace/C3G9P4/Q1/LINE_SEARCH_TRIALS.jsonl`
+  - 矩阵定位：`results_full_trace/C3G9P4/Q1/MATRIX_INDEX.csv` → `results_full_trace/C3G9P4/Q1/MATRIX_SNAPSHOTS/*.npz`
+  - 材料：`results_full_trace/C3G9P4/Q1/MATERIAL_STATE_TRACE.jsonl` → `results_full_trace/C3G9P4/Q1/MATERIAL_STATE_SNAPSHOTS/*.npz`
+  - 局部/分支/峰值：`results_full_trace/C3G9P4/Q1/LOCAL_SUBPLATE_TRACE.jsonl`、`BRANCH_CONTINUITY_TRACE.jsonl`、`PEAK_REFINEMENT_TRACE.jsonl`
+- `Q2` / `L2_G2_C24x24x11_S12x12`
+  - 路径：`results_full_trace/C3G9P4/Q2/ACCEPTED_PATH_POINTS.jsonl`
+  - 尝试：`results_full_trace/C3G9P4/Q2/STEP_ATTEMPTS.jsonl`；拒绝：`results_full_trace/C3G9P4/Q2/REJECTED_PATH_ATTEMPTS.jsonl`
+  - Newton：`results_full_trace/C3G9P4/Q2/NEWTON_ITERATIONS.jsonl`
+  - 线搜索：`results_full_trace/C3G9P4/Q2/LINE_SEARCH_TRIALS.jsonl`
+  - 矩阵定位：`results_full_trace/C3G9P4/Q2/MATRIX_INDEX.csv` → `results_full_trace/C3G9P4/Q2/MATRIX_SNAPSHOTS/*.npz`
+  - 材料：`results_full_trace/C3G9P4/Q2/MATERIAL_STATE_TRACE.jsonl` → `results_full_trace/C3G9P4/Q2/MATERIAL_STATE_SNAPSHOTS/*.npz`
+  - 局部/分支/峰值：`results_full_trace/C3G9P4/Q2/LOCAL_SUBPLATE_TRACE.jsonl`、`BRANCH_CONTINUITY_TRACE.jsonl`、`PEAK_REFINEMENT_TRACE.jsonl`
+- `M1` / `L3_G3_C24x24x11_S12x12`
+  - 路径：`results_full_trace/C3G9P4/M1/ACCEPTED_PATH_POINTS.jsonl`
+  - 尝试：`results_full_trace/C3G9P4/M1/STEP_ATTEMPTS.jsonl`；拒绝：`results_full_trace/C3G9P4/M1/REJECTED_PATH_ATTEMPTS.jsonl`
+  - Newton：`results_full_trace/C3G9P4/M1/NEWTON_ITERATIONS.jsonl`
+  - 线搜索：`results_full_trace/C3G9P4/M1/LINE_SEARCH_TRIALS.jsonl`
+  - 矩阵定位：`results_full_trace/C3G9P4/M1/MATRIX_INDEX.csv` → `results_full_trace/C3G9P4/M1/MATRIX_SNAPSHOTS/*.npz`
+  - 材料：`results_full_trace/C3G9P4/M1/MATERIAL_STATE_TRACE.jsonl` → `results_full_trace/C3G9P4/M1/MATERIAL_STATE_SNAPSHOTS/*.npz`
+  - 局部/分支/峰值：`results_full_trace/C3G9P4/M1/LOCAL_SUBPLATE_TRACE.jsonl`、`BRANCH_CONTINUITY_TRACE.jsonl`、`PEAK_REFINEMENT_TRACE.jsonl`
+- `M2` / `L4_G4_C24x24x11_S12x12`
+  - 路径：`results_full_trace/C3G9P4/M2/ACCEPTED_PATH_POINTS.jsonl`
+  - 尝试：`results_full_trace/C3G9P4/M2/STEP_ATTEMPTS.jsonl`；拒绝：`results_full_trace/C3G9P4/M2/REJECTED_PATH_ATTEMPTS.jsonl`
+  - Newton：`results_full_trace/C3G9P4/M2/NEWTON_ITERATIONS.jsonl`
+  - 线搜索：`results_full_trace/C3G9P4/M2/LINE_SEARCH_TRIALS.jsonl`
+  - 矩阵定位：`results_full_trace/C3G9P4/M2/MATRIX_INDEX.csv` → `results_full_trace/C3G9P4/M2/MATRIX_SNAPSHOTS/*.npz`
+  - 材料：`results_full_trace/C3G9P4/M2/MATERIAL_STATE_TRACE.jsonl` → `results_full_trace/C3G9P4/M2/MATERIAL_STATE_SNAPSHOTS/*.npz`
+  - 局部/分支/峰值：`results_full_trace/C3G9P4/M2/LOCAL_SUBPLATE_TRACE.jsonl`、`BRANCH_CONTINUITY_TRACE.jsonl`、`PEAK_REFINEMENT_TRACE.jsonl`
+- `M0`：`results_full_trace/C3G9P4/M0/RUN_ALIAS.json`（R03缓存复用，不是第二次求解）
+
+## E7R5K2
+
+- 计算书：`FULL_CALCULATION_PROCESS_E7R5K2_R04.md`
+- `Q0` / `L2_G2_C16x16x7_S8x8`
+  - 路径：`results_full_trace/E7R5K2/Q0/ACCEPTED_PATH_POINTS.jsonl`
+  - 尝试：`results_full_trace/E7R5K2/Q0/STEP_ATTEMPTS.jsonl`；拒绝：`results_full_trace/E7R5K2/Q0/REJECTED_PATH_ATTEMPTS.jsonl`
+  - Newton：`results_full_trace/E7R5K2/Q0/NEWTON_ITERATIONS.jsonl`
+  - 线搜索：`results_full_trace/E7R5K2/Q0/LINE_SEARCH_TRIALS.jsonl`
+  - 矩阵定位：`results_full_trace/E7R5K2/Q0/MATRIX_INDEX.csv` → `results_full_trace/E7R5K2/Q0/MATRIX_SNAPSHOTS/*.npz`
+  - 材料：`results_full_trace/E7R5K2/Q0/MATERIAL_STATE_TRACE.jsonl` → `results_full_trace/E7R5K2/Q0/MATERIAL_STATE_SNAPSHOTS/*.npz`
+  - 局部/分支/峰值：`results_full_trace/E7R5K2/Q0/LOCAL_SUBPLATE_TRACE.jsonl`、`BRANCH_CONTINUITY_TRACE.jsonl`、`PEAK_REFINEMENT_TRACE.jsonl`
+- `Q1` / `L2_G2_C20x20x9_S10x10`
+  - 路径：`results_full_trace/E7R5K2/Q1/ACCEPTED_PATH_POINTS.jsonl`
+  - 尝试：`results_full_trace/E7R5K2/Q1/STEP_ATTEMPTS.jsonl`；拒绝：`results_full_trace/E7R5K2/Q1/REJECTED_PATH_ATTEMPTS.jsonl`
+  - Newton：`results_full_trace/E7R5K2/Q1/NEWTON_ITERATIONS.jsonl`
+  - 线搜索：`results_full_trace/E7R5K2/Q1/LINE_SEARCH_TRIALS.jsonl`
+  - 矩阵定位：`results_full_trace/E7R5K2/Q1/MATRIX_INDEX.csv` → `results_full_trace/E7R5K2/Q1/MATRIX_SNAPSHOTS/*.npz`
+  - 材料：`results_full_trace/E7R5K2/Q1/MATERIAL_STATE_TRACE.jsonl` → `results_full_trace/E7R5K2/Q1/MATERIAL_STATE_SNAPSHOTS/*.npz`
+  - 局部/分支/峰值：`results_full_trace/E7R5K2/Q1/LOCAL_SUBPLATE_TRACE.jsonl`、`BRANCH_CONTINUITY_TRACE.jsonl`、`PEAK_REFINEMENT_TRACE.jsonl`
+- `Q2` / `L2_G2_C24x24x11_S12x12`
+  - 路径：`results_full_trace/E7R5K2/Q2/ACCEPTED_PATH_POINTS.jsonl`
+  - 尝试：`results_full_trace/E7R5K2/Q2/STEP_ATTEMPTS.jsonl`；拒绝：`results_full_trace/E7R5K2/Q2/REJECTED_PATH_ATTEMPTS.jsonl`
+  - Newton：`results_full_trace/E7R5K2/Q2/NEWTON_ITERATIONS.jsonl`
+  - 线搜索：`results_full_trace/E7R5K2/Q2/LINE_SEARCH_TRIALS.jsonl`
+  - 矩阵定位：`results_full_trace/E7R5K2/Q2/MATRIX_INDEX.csv` → `results_full_trace/E7R5K2/Q2/MATRIX_SNAPSHOTS/*.npz`
+  - 材料：`results_full_trace/E7R5K2/Q2/MATERIAL_STATE_TRACE.jsonl` → `results_full_trace/E7R5K2/Q2/MATERIAL_STATE_SNAPSHOTS/*.npz`
+  - 局部/分支/峰值：`results_full_trace/E7R5K2/Q2/LOCAL_SUBPLATE_TRACE.jsonl`、`BRANCH_CONTINUITY_TRACE.jsonl`、`PEAK_REFINEMENT_TRACE.jsonl`
+- `Q3` / `L2_G2_C28x28x13_S16x16`
+  - 路径：`results_full_trace/E7R5K2/Q3/ACCEPTED_PATH_POINTS.jsonl`
+  - 尝试：`results_full_trace/E7R5K2/Q3/STEP_ATTEMPTS.jsonl`；拒绝：`results_full_trace/E7R5K2/Q3/REJECTED_PATH_ATTEMPTS.jsonl`
+  - Newton：`results_full_trace/E7R5K2/Q3/NEWTON_ITERATIONS.jsonl`
+  - 线搜索：`results_full_trace/E7R5K2/Q3/LINE_SEARCH_TRIALS.jsonl`
+  - 矩阵定位：`results_full_trace/E7R5K2/Q3/MATRIX_INDEX.csv` → `results_full_trace/E7R5K2/Q3/MATRIX_SNAPSHOTS/*.npz`
+  - 材料：`results_full_trace/E7R5K2/Q3/MATERIAL_STATE_TRACE.jsonl` → `results_full_trace/E7R5K2/Q3/MATERIAL_STATE_SNAPSHOTS/*.npz`
+  - 局部/分支/峰值：`results_full_trace/E7R5K2/Q3/LOCAL_SUBPLATE_TRACE.jsonl`、`BRANCH_CONTINUITY_TRACE.jsonl`、`PEAK_REFINEMENT_TRACE.jsonl`
+- `Q4` / `L2_G2_C32x32x15_S20x20`
+  - 路径：`results_full_trace/E7R5K2/Q4/ACCEPTED_PATH_POINTS.jsonl`
+  - 尝试：`results_full_trace/E7R5K2/Q4/STEP_ATTEMPTS.jsonl`；拒绝：`results_full_trace/E7R5K2/Q4/REJECTED_PATH_ATTEMPTS.jsonl`
+  - Newton：`results_full_trace/E7R5K2/Q4/NEWTON_ITERATIONS.jsonl`
+  - 线搜索：`results_full_trace/E7R5K2/Q4/LINE_SEARCH_TRIALS.jsonl`
+  - 矩阵定位：`results_full_trace/E7R5K2/Q4/MATRIX_INDEX.csv` → `results_full_trace/E7R5K2/Q4/MATRIX_SNAPSHOTS/*.npz`
+  - 材料：`results_full_trace/E7R5K2/Q4/MATERIAL_STATE_TRACE.jsonl` → `results_full_trace/E7R5K2/Q4/MATERIAL_STATE_SNAPSHOTS/*.npz`
+  - 局部/分支/峰值：`results_full_trace/E7R5K2/Q4/LOCAL_SUBPLATE_TRACE.jsonl`、`BRANCH_CONTINUITY_TRACE.jsonl`、`PEAK_REFINEMENT_TRACE.jsonl`
+- `M1` / `L3_G3_C32x32x15_S20x20`
+  - 路径：`results_full_trace/E7R5K2/M1/ACCEPTED_PATH_POINTS.jsonl`
+  - 尝试：`results_full_trace/E7R5K2/M1/STEP_ATTEMPTS.jsonl`；拒绝：`results_full_trace/E7R5K2/M1/REJECTED_PATH_ATTEMPTS.jsonl`
+  - Newton：`results_full_trace/E7R5K2/M1/NEWTON_ITERATIONS.jsonl`
+  - 线搜索：`results_full_trace/E7R5K2/M1/LINE_SEARCH_TRIALS.jsonl`
+  - 矩阵定位：`results_full_trace/E7R5K2/M1/MATRIX_INDEX.csv` → `results_full_trace/E7R5K2/M1/MATRIX_SNAPSHOTS/*.npz`
+  - 材料：`results_full_trace/E7R5K2/M1/MATERIAL_STATE_TRACE.jsonl` → `results_full_trace/E7R5K2/M1/MATERIAL_STATE_SNAPSHOTS/*.npz`
+  - 局部/分支/峰值：`results_full_trace/E7R5K2/M1/LOCAL_SUBPLATE_TRACE.jsonl`、`BRANCH_CONTINUITY_TRACE.jsonl`、`PEAK_REFINEMENT_TRACE.jsonl`
+- `M2` / `L4_G4_C32x32x15_S20x20`
+  - 路径：`results_full_trace/E7R5K2/M2/ACCEPTED_PATH_POINTS.jsonl`
+  - 尝试：`results_full_trace/E7R5K2/M2/STEP_ATTEMPTS.jsonl`；拒绝：`results_full_trace/E7R5K2/M2/REJECTED_PATH_ATTEMPTS.jsonl`
+  - Newton：`results_full_trace/E7R5K2/M2/NEWTON_ITERATIONS.jsonl`
+  - 线搜索：`results_full_trace/E7R5K2/M2/LINE_SEARCH_TRIALS.jsonl`
+  - 矩阵定位：`results_full_trace/E7R5K2/M2/MATRIX_INDEX.csv` → `results_full_trace/E7R5K2/M2/MATRIX_SNAPSHOTS/*.npz`
+  - 材料：`results_full_trace/E7R5K2/M2/MATERIAL_STATE_TRACE.jsonl` → `results_full_trace/E7R5K2/M2/MATERIAL_STATE_SNAPSHOTS/*.npz`
+  - 局部/分支/峰值：`results_full_trace/E7R5K2/M2/LOCAL_SUBPLATE_TRACE.jsonl`、`BRANCH_CONTINUITY_TRACE.jsonl`、`PEAK_REFINEMENT_TRACE.jsonl`
+- `M0`：`results_full_trace/E7R5K2/M0/RUN_ALIAS.json`（R03缓存复用，不是第二次求解）
+
+## H2M8V6
+
+- 计算书：`FULL_CALCULATION_PROCESS_H2M8V6_R04.md`
+- `Q0` / `L2_G2_C16x16x7_S8x8`
+  - 路径：`results_full_trace/H2M8V6/Q0/ACCEPTED_PATH_POINTS.jsonl`
+  - 尝试：`results_full_trace/H2M8V6/Q0/STEP_ATTEMPTS.jsonl`；拒绝：`results_full_trace/H2M8V6/Q0/REJECTED_PATH_ATTEMPTS.jsonl`
+  - Newton：`results_full_trace/H2M8V6/Q0/NEWTON_ITERATIONS.jsonl`
+  - 线搜索：`results_full_trace/H2M8V6/Q0/LINE_SEARCH_TRIALS.jsonl`
+  - 矩阵定位：`results_full_trace/H2M8V6/Q0/MATRIX_INDEX.csv` → `results_full_trace/H2M8V6/Q0/MATRIX_SNAPSHOTS/*.npz`
+  - 材料：`results_full_trace/H2M8V6/Q0/MATERIAL_STATE_TRACE.jsonl` → `results_full_trace/H2M8V6/Q0/MATERIAL_STATE_SNAPSHOTS/*.npz`
+  - 局部/分支/峰值：`results_full_trace/H2M8V6/Q0/LOCAL_SUBPLATE_TRACE.jsonl`、`BRANCH_CONTINUITY_TRACE.jsonl`、`PEAK_REFINEMENT_TRACE.jsonl`
+- `Q1` / `L2_G2_C20x20x9_S10x10`
+  - 路径：`results_full_trace/H2M8V6/Q1/ACCEPTED_PATH_POINTS.jsonl`
+  - 尝试：`results_full_trace/H2M8V6/Q1/STEP_ATTEMPTS.jsonl`；拒绝：`results_full_trace/H2M8V6/Q1/REJECTED_PATH_ATTEMPTS.jsonl`
+  - Newton：`results_full_trace/H2M8V6/Q1/NEWTON_ITERATIONS.jsonl`
+  - 线搜索：`results_full_trace/H2M8V6/Q1/LINE_SEARCH_TRIALS.jsonl`
+  - 矩阵定位：`results_full_trace/H2M8V6/Q1/MATRIX_INDEX.csv` → `results_full_trace/H2M8V6/Q1/MATRIX_SNAPSHOTS/*.npz`
+  - 材料：`results_full_trace/H2M8V6/Q1/MATERIAL_STATE_TRACE.jsonl` → `results_full_trace/H2M8V6/Q1/MATERIAL_STATE_SNAPSHOTS/*.npz`
+  - 局部/分支/峰值：`results_full_trace/H2M8V6/Q1/LOCAL_SUBPLATE_TRACE.jsonl`、`BRANCH_CONTINUITY_TRACE.jsonl`、`PEAK_REFINEMENT_TRACE.jsonl`
+- `Q2` / `L2_G2_C24x24x11_S12x12`
+  - 路径：`results_full_trace/H2M8V6/Q2/ACCEPTED_PATH_POINTS.jsonl`
+  - 尝试：`results_full_trace/H2M8V6/Q2/STEP_ATTEMPTS.jsonl`；拒绝：`results_full_trace/H2M8V6/Q2/REJECTED_PATH_ATTEMPTS.jsonl`
+  - Newton：`results_full_trace/H2M8V6/Q2/NEWTON_ITERATIONS.jsonl`
+  - 线搜索：`results_full_trace/H2M8V6/Q2/LINE_SEARCH_TRIALS.jsonl`
+  - 矩阵定位：`results_full_trace/H2M8V6/Q2/MATRIX_INDEX.csv` → `results_full_trace/H2M8V6/Q2/MATRIX_SNAPSHOTS/*.npz`
+  - 材料：`results_full_trace/H2M8V6/Q2/MATERIAL_STATE_TRACE.jsonl` → `results_full_trace/H2M8V6/Q2/MATERIAL_STATE_SNAPSHOTS/*.npz`
+  - 局部/分支/峰值：`results_full_trace/H2M8V6/Q2/LOCAL_SUBPLATE_TRACE.jsonl`、`BRANCH_CONTINUITY_TRACE.jsonl`、`PEAK_REFINEMENT_TRACE.jsonl`
+- `Q3` / `L2_G2_C28x28x13_S16x16`
+  - 路径：`results_full_trace/H2M8V6/Q3/ACCEPTED_PATH_POINTS.jsonl`
+  - 尝试：`results_full_trace/H2M8V6/Q3/STEP_ATTEMPTS.jsonl`；拒绝：`results_full_trace/H2M8V6/Q3/REJECTED_PATH_ATTEMPTS.jsonl`
+  - Newton：`results_full_trace/H2M8V6/Q3/NEWTON_ITERATIONS.jsonl`
+  - 线搜索：`results_full_trace/H2M8V6/Q3/LINE_SEARCH_TRIALS.jsonl`
+  - 矩阵定位：`results_full_trace/H2M8V6/Q3/MATRIX_INDEX.csv` → `results_full_trace/H2M8V6/Q3/MATRIX_SNAPSHOTS/*.npz`
+  - 材料：`results_full_trace/H2M8V6/Q3/MATERIAL_STATE_TRACE.jsonl` → `results_full_trace/H2M8V6/Q3/MATERIAL_STATE_SNAPSHOTS/*.npz`
+  - 局部/分支/峰值：`results_full_trace/H2M8V6/Q3/LOCAL_SUBPLATE_TRACE.jsonl`、`BRANCH_CONTINUITY_TRACE.jsonl`、`PEAK_REFINEMENT_TRACE.jsonl`
+- `M1` / `L3_G3_C28x28x13_S16x16`
+  - 路径：`results_full_trace/H2M8V6/M1/ACCEPTED_PATH_POINTS.jsonl`
+  - 尝试：`results_full_trace/H2M8V6/M1/STEP_ATTEMPTS.jsonl`；拒绝：`results_full_trace/H2M8V6/M1/REJECTED_PATH_ATTEMPTS.jsonl`
+  - Newton：`results_full_trace/H2M8V6/M1/NEWTON_ITERATIONS.jsonl`
+  - 线搜索：`results_full_trace/H2M8V6/M1/LINE_SEARCH_TRIALS.jsonl`
+  - 矩阵定位：`results_full_trace/H2M8V6/M1/MATRIX_INDEX.csv` → `results_full_trace/H2M8V6/M1/MATRIX_SNAPSHOTS/*.npz`
+  - 材料：`results_full_trace/H2M8V6/M1/MATERIAL_STATE_TRACE.jsonl` → `results_full_trace/H2M8V6/M1/MATERIAL_STATE_SNAPSHOTS/*.npz`
+  - 局部/分支/峰值：`results_full_trace/H2M8V6/M1/LOCAL_SUBPLATE_TRACE.jsonl`、`BRANCH_CONTINUITY_TRACE.jsonl`、`PEAK_REFINEMENT_TRACE.jsonl`
+- `M2` / `L4_G4_C28x28x13_S16x16`
+  - 路径：`results_full_trace/H2M8V6/M2/ACCEPTED_PATH_POINTS.jsonl`
+  - 尝试：`results_full_trace/H2M8V6/M2/STEP_ATTEMPTS.jsonl`；拒绝：`results_full_trace/H2M8V6/M2/REJECTED_PATH_ATTEMPTS.jsonl`
+  - Newton：`results_full_trace/H2M8V6/M2/NEWTON_ITERATIONS.jsonl`
+  - 线搜索：`results_full_trace/H2M8V6/M2/LINE_SEARCH_TRIALS.jsonl`
+  - 矩阵定位：`results_full_trace/H2M8V6/M2/MATRIX_INDEX.csv` → `results_full_trace/H2M8V6/M2/MATRIX_SNAPSHOTS/*.npz`
+  - 材料：`results_full_trace/H2M8V6/M2/MATERIAL_STATE_TRACE.jsonl` → `results_full_trace/H2M8V6/M2/MATERIAL_STATE_SNAPSHOTS/*.npz`
+  - 局部/分支/峰值：`results_full_trace/H2M8V6/M2/LOCAL_SUBPLATE_TRACE.jsonl`、`BRANCH_CONTINUITY_TRACE.jsonl`、`PEAK_REFINEMENT_TRACE.jsonl`
+- `M0`：`results_full_trace/H2M8V6/M0/RUN_ALIAS.json`（R03缓存复用，不是第二次求解）
+
+## L9T4Q1
+
+- 计算书：`FULL_CALCULATION_PROCESS_L9T4Q1_R04.md`
+- `Q0` / `L2_G2_C16x16x7_S8x8`
+  - 路径：`results_full_trace/L9T4Q1/Q0/ACCEPTED_PATH_POINTS.jsonl`
+  - 尝试：`results_full_trace/L9T4Q1/Q0/STEP_ATTEMPTS.jsonl`；拒绝：`results_full_trace/L9T4Q1/Q0/REJECTED_PATH_ATTEMPTS.jsonl`
+  - Newton：`results_full_trace/L9T4Q1/Q0/NEWTON_ITERATIONS.jsonl`
+  - 线搜索：`results_full_trace/L9T4Q1/Q0/LINE_SEARCH_TRIALS.jsonl`
+  - 矩阵定位：`results_full_trace/L9T4Q1/Q0/MATRIX_INDEX.csv` → `results_full_trace/L9T4Q1/Q0/MATRIX_SNAPSHOTS/*.npz`
+  - 材料：`results_full_trace/L9T4Q1/Q0/MATERIAL_STATE_TRACE.jsonl` → `results_full_trace/L9T4Q1/Q0/MATERIAL_STATE_SNAPSHOTS/*.npz`
+  - 局部/分支/峰值：`results_full_trace/L9T4Q1/Q0/LOCAL_SUBPLATE_TRACE.jsonl`、`BRANCH_CONTINUITY_TRACE.jsonl`、`PEAK_REFINEMENT_TRACE.jsonl`
+- `Q1` / `L2_G2_C20x20x9_S10x10`
+  - 路径：`results_full_trace/L9T4Q1/Q1/ACCEPTED_PATH_POINTS.jsonl`
+  - 尝试：`results_full_trace/L9T4Q1/Q1/STEP_ATTEMPTS.jsonl`；拒绝：`results_full_trace/L9T4Q1/Q1/REJECTED_PATH_ATTEMPTS.jsonl`
+  - Newton：`results_full_trace/L9T4Q1/Q1/NEWTON_ITERATIONS.jsonl`
+  - 线搜索：`results_full_trace/L9T4Q1/Q1/LINE_SEARCH_TRIALS.jsonl`
+  - 矩阵定位：`results_full_trace/L9T4Q1/Q1/MATRIX_INDEX.csv` → `results_full_trace/L9T4Q1/Q1/MATRIX_SNAPSHOTS/*.npz`
+  - 材料：`results_full_trace/L9T4Q1/Q1/MATERIAL_STATE_TRACE.jsonl` → `results_full_trace/L9T4Q1/Q1/MATERIAL_STATE_SNAPSHOTS/*.npz`
+  - 局部/分支/峰值：`results_full_trace/L9T4Q1/Q1/LOCAL_SUBPLATE_TRACE.jsonl`、`BRANCH_CONTINUITY_TRACE.jsonl`、`PEAK_REFINEMENT_TRACE.jsonl`
+- `M1` / `L3_G3_C20x20x9_S10x10`
+  - 路径：`results_full_trace/L9T4Q1/M1/ACCEPTED_PATH_POINTS.jsonl`
+  - 尝试：`results_full_trace/L9T4Q1/M1/STEP_ATTEMPTS.jsonl`；拒绝：`results_full_trace/L9T4Q1/M1/REJECTED_PATH_ATTEMPTS.jsonl`
+  - Newton：`results_full_trace/L9T4Q1/M1/NEWTON_ITERATIONS.jsonl`
+  - 线搜索：`results_full_trace/L9T4Q1/M1/LINE_SEARCH_TRIALS.jsonl`
+  - 矩阵定位：`results_full_trace/L9T4Q1/M1/MATRIX_INDEX.csv` → `results_full_trace/L9T4Q1/M1/MATRIX_SNAPSHOTS/*.npz`
+  - 材料：`results_full_trace/L9T4Q1/M1/MATERIAL_STATE_TRACE.jsonl` → `results_full_trace/L9T4Q1/M1/MATERIAL_STATE_SNAPSHOTS/*.npz`
+  - 局部/分支/峰值：`results_full_trace/L9T4Q1/M1/LOCAL_SUBPLATE_TRACE.jsonl`、`BRANCH_CONTINUITY_TRACE.jsonl`、`PEAK_REFINEMENT_TRACE.jsonl`
+- `M2` / `L4_G4_C20x20x9_S10x10`
+  - 路径：`results_full_trace/L9T4Q1/M2/ACCEPTED_PATH_POINTS.jsonl`
+  - 尝试：`results_full_trace/L9T4Q1/M2/STEP_ATTEMPTS.jsonl`；拒绝：`results_full_trace/L9T4Q1/M2/REJECTED_PATH_ATTEMPTS.jsonl`
+  - Newton：`results_full_trace/L9T4Q1/M2/NEWTON_ITERATIONS.jsonl`
+  - 线搜索：`results_full_trace/L9T4Q1/M2/LINE_SEARCH_TRIALS.jsonl`
+  - 矩阵定位：`results_full_trace/L9T4Q1/M2/MATRIX_INDEX.csv` → `results_full_trace/L9T4Q1/M2/MATRIX_SNAPSHOTS/*.npz`
+  - 材料：`results_full_trace/L9T4Q1/M2/MATERIAL_STATE_TRACE.jsonl` → `results_full_trace/L9T4Q1/M2/MATERIAL_STATE_SNAPSHOTS/*.npz`
+  - 局部/分支/峰值：`results_full_trace/L9T4Q1/M2/LOCAL_SUBPLATE_TRACE.jsonl`、`BRANCH_CONTINUITY_TRACE.jsonl`、`PEAK_REFINEMENT_TRACE.jsonl`
+- `M0`：`results_full_trace/L9T4Q1/M0/RUN_ALIAS.json`（R03缓存复用，不是第二次求解）
+
+## N6X3A8
+
+- 计算书：`FULL_CALCULATION_PROCESS_N6X3A8_R04.md`
+- `Q0` / `L2_G2_C16x16x7_S8x8`
+  - 路径：`results_full_trace/N6X3A8/Q0/ACCEPTED_PATH_POINTS.jsonl`
+  - 尝试：`results_full_trace/N6X3A8/Q0/STEP_ATTEMPTS.jsonl`；拒绝：`results_full_trace/N6X3A8/Q0/REJECTED_PATH_ATTEMPTS.jsonl`
+  - Newton：`results_full_trace/N6X3A8/Q0/NEWTON_ITERATIONS.jsonl`
+  - 线搜索：`results_full_trace/N6X3A8/Q0/LINE_SEARCH_TRIALS.jsonl`
+  - 矩阵定位：`results_full_trace/N6X3A8/Q0/MATRIX_INDEX.csv` → `results_full_trace/N6X3A8/Q0/MATRIX_SNAPSHOTS/*.npz`
+  - 材料：`results_full_trace/N6X3A8/Q0/MATERIAL_STATE_TRACE.jsonl` → `results_full_trace/N6X3A8/Q0/MATERIAL_STATE_SNAPSHOTS/*.npz`
+  - 局部/分支/峰值：`results_full_trace/N6X3A8/Q0/LOCAL_SUBPLATE_TRACE.jsonl`、`BRANCH_CONTINUITY_TRACE.jsonl`、`PEAK_REFINEMENT_TRACE.jsonl`
+- `Q1` / `L2_G2_C20x20x9_S10x10`
+  - 路径：`results_full_trace/N6X3A8/Q1/ACCEPTED_PATH_POINTS.jsonl`
+  - 尝试：`results_full_trace/N6X3A8/Q1/STEP_ATTEMPTS.jsonl`；拒绝：`results_full_trace/N6X3A8/Q1/REJECTED_PATH_ATTEMPTS.jsonl`
+  - Newton：`results_full_trace/N6X3A8/Q1/NEWTON_ITERATIONS.jsonl`
+  - 线搜索：`results_full_trace/N6X3A8/Q1/LINE_SEARCH_TRIALS.jsonl`
+  - 矩阵定位：`results_full_trace/N6X3A8/Q1/MATRIX_INDEX.csv` → `results_full_trace/N6X3A8/Q1/MATRIX_SNAPSHOTS/*.npz`
+  - 材料：`results_full_trace/N6X3A8/Q1/MATERIAL_STATE_TRACE.jsonl` → `results_full_trace/N6X3A8/Q1/MATERIAL_STATE_SNAPSHOTS/*.npz`
+  - 局部/分支/峰值：`results_full_trace/N6X3A8/Q1/LOCAL_SUBPLATE_TRACE.jsonl`、`BRANCH_CONTINUITY_TRACE.jsonl`、`PEAK_REFINEMENT_TRACE.jsonl`
+- `M1` / `L3_G3_C20x20x9_S10x10`
+  - 路径：`results_full_trace/N6X3A8/M1/ACCEPTED_PATH_POINTS.jsonl`
+  - 尝试：`results_full_trace/N6X3A8/M1/STEP_ATTEMPTS.jsonl`；拒绝：`results_full_trace/N6X3A8/M1/REJECTED_PATH_ATTEMPTS.jsonl`
+  - Newton：`results_full_trace/N6X3A8/M1/NEWTON_ITERATIONS.jsonl`
+  - 线搜索：`results_full_trace/N6X3A8/M1/LINE_SEARCH_TRIALS.jsonl`
+  - 矩阵定位：`results_full_trace/N6X3A8/M1/MATRIX_INDEX.csv` → `results_full_trace/N6X3A8/M1/MATRIX_SNAPSHOTS/*.npz`
+  - 材料：`results_full_trace/N6X3A8/M1/MATERIAL_STATE_TRACE.jsonl` → `results_full_trace/N6X3A8/M1/MATERIAL_STATE_SNAPSHOTS/*.npz`
+  - 局部/分支/峰值：`results_full_trace/N6X3A8/M1/LOCAL_SUBPLATE_TRACE.jsonl`、`BRANCH_CONTINUITY_TRACE.jsonl`、`PEAK_REFINEMENT_TRACE.jsonl`
+- `M2` / `L4_G4_C20x20x9_S10x10`
+  - 路径：`results_full_trace/N6X3A8/M2/ACCEPTED_PATH_POINTS.jsonl`
+  - 尝试：`results_full_trace/N6X3A8/M2/STEP_ATTEMPTS.jsonl`；拒绝：`results_full_trace/N6X3A8/M2/REJECTED_PATH_ATTEMPTS.jsonl`
+  - Newton：`results_full_trace/N6X3A8/M2/NEWTON_ITERATIONS.jsonl`
+  - 线搜索：`results_full_trace/N6X3A8/M2/LINE_SEARCH_TRIALS.jsonl`
+  - 矩阵定位：`results_full_trace/N6X3A8/M2/MATRIX_INDEX.csv` → `results_full_trace/N6X3A8/M2/MATRIX_SNAPSHOTS/*.npz`
+  - 材料：`results_full_trace/N6X3A8/M2/MATERIAL_STATE_TRACE.jsonl` → `results_full_trace/N6X3A8/M2/MATERIAL_STATE_SNAPSHOTS/*.npz`
+  - 局部/分支/峰值：`results_full_trace/N6X3A8/M2/LOCAL_SUBPLATE_TRACE.jsonl`、`BRANCH_CONTINUITY_TRACE.jsonl`、`PEAK_REFINEMENT_TRACE.jsonl`
+- `M0`：`results_full_trace/N6X3A8/M0/RUN_ALIAS.json`（R03缓存复用，不是第二次求解）
+
