@@ -1,0 +1,19 @@
+{
+  "artifact": "Case21_local_step_masks.bin",
+  "identity": "CASE21_LOCAL_FIXED_SUPPORT_MASK",
+  "scope": "Case21 local regression only; not Swartz24 common production policy",
+  "N": 60,
+  "TOL": 1e-6,
+  "reference_D": 0.71,
+  "reference_q": 0.00220821,
+  "expected_mask_calls": 2021,
+  "hashes": {
+    "Case21_local_step_masks.bin": "39642fca993c7bbec2a07c9179e9bdfa41a964d19b22849949455f3202ecf4b3",
+    "ug.txt": "5e7ceb33abe87112743ff676f6cca2f0fc5721a3b4af9191d64403e1f46471b2",
+    "Cg.txt": "2d11fc20d9f25ae8b15aaea11c6384e5665ecb8374399279d0fe27171462708d",
+    "Tg.txt": "d2046220bc66092c372b57ee59010001249ce7d360716fb5624dca81ab03252a",
+    "original_eval_stepmask.cpp": "33eb45bfee5e6fb157f06add1f45fa07b3ec007e3244e8b48c85866aa85b3ce2",
+    "original_gen_state.py": "f3d2f5c6de7e6ce0b396f551201e5d68c26a1f89ca275ced33bfb911eb96048a"
+  },
+  "note": "R1 strict runtime additionally enforces PRUNE_CALL == mask size. N/TOL/hash preflight is enforced by run_case21_regression.py."
+}

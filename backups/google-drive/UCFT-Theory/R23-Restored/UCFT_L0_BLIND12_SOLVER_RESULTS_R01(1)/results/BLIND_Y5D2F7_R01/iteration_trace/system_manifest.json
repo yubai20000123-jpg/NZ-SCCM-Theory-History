@@ -1,0 +1,150 @@
+{
+  "dof_counts": {
+    "eta": 4,
+    "local_minus": 6,
+    "local_plus": 6,
+    "q_u": 6,
+    "q_v": 5
+  },
+  "dof_size": 27,
+  "global_size": 15,
+  "integration": {
+    "core_order_x": 16,
+    "core_order_y": 16,
+    "core_xy_points": 256,
+    "core_z_points": 7,
+    "minus_shell_points": [
+      1280,
+      256,
+      256,
+      256,
+      256,
+      1280
+    ],
+    "plus_shell_points": [
+      1280,
+      256,
+      256,
+      256,
+      256,
+      1280
+    ],
+    "shell_order_x_per_half_wave": 8,
+    "shell_order_y": 8,
+    "shell_partition_mode": "per_subplate_half_wave",
+    "shell_segments_per_half_wave": 1,
+    "through_thickness_order": 7
+  },
+  "minus_subplates": [
+    {
+      "axial_length": 1600.0,
+      "half_wave": 20,
+      "index": 0,
+      "thickness": 4.0,
+      "width": 80.0,
+      "y_end": 80.0,
+      "y_start": 0.0
+    },
+    {
+      "axial_length": 1600.0,
+      "half_wave": 4,
+      "index": 1,
+      "thickness": 4.0,
+      "width": 360.0,
+      "y_end": 440.0,
+      "y_start": 80.0
+    },
+    {
+      "axial_length": 1600.0,
+      "half_wave": 4,
+      "index": 2,
+      "thickness": 4.0,
+      "width": 360.0,
+      "y_end": 800.0,
+      "y_start": 440.0
+    },
+    {
+      "axial_length": 1600.0,
+      "half_wave": 4,
+      "index": 3,
+      "thickness": 4.0,
+      "width": 360.0,
+      "y_end": 1160.0,
+      "y_start": 800.0
+    },
+    {
+      "axial_length": 1600.0,
+      "half_wave": 4,
+      "index": 4,
+      "thickness": 4.0,
+      "width": 360.0,
+      "y_end": 1520.0,
+      "y_start": 1160.0
+    },
+    {
+      "axial_length": 1600.0,
+      "half_wave": 20,
+      "index": 5,
+      "thickness": 4.0,
+      "width": 80.0,
+      "y_end": 1600.0,
+      "y_start": 1520.0
+    }
+  ],
+  "plus_subplates": [
+    {
+      "axial_length": 1600.0,
+      "half_wave": 20,
+      "index": 0,
+      "thickness": 4.0,
+      "width": 80.0,
+      "y_end": 80.0,
+      "y_start": 0.0
+    },
+    {
+      "axial_length": 1600.0,
+      "half_wave": 4,
+      "index": 1,
+      "thickness": 4.0,
+      "width": 360.0,
+      "y_end": 440.0,
+      "y_start": 80.0
+    },
+    {
+      "axial_length": 1600.0,
+      "half_wave": 4,
+      "index": 2,
+      "thickness": 4.0,
+      "width": 360.0,
+      "y_end": 800.0,
+      "y_start": 440.0
+    },
+    {
+      "axial_length": 1600.0,
+      "half_wave": 4,
+      "index": 3,
+      "thickness": 4.0,
+      "width": 360.0,
+      "y_end": 1160.0,
+      "y_start": 800.0
+    },
+    {
+      "axial_length": 1600.0,
+      "half_wave": 4,
+      "index": 4,
+      "thickness": 4.0,
+      "width": 360.0,
+      "y_end": 1520.0,
+      "y_start": 1160.0
+    },
+    {
+      "axial_length": 1600.0,
+      "half_wave": 20,
+      "index": 5,
+      "thickness": 4.0,
+      "width": 80.0,
+      "y_end": 1600.0,
+      "y_start": 1520.0
+    }
+  ]
+}

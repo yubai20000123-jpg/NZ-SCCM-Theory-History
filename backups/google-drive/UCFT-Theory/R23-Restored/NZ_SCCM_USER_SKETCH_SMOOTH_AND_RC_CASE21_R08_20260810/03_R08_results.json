@@ -1,0 +1,80 @@
+{
+  "material_shape_audit": {
+    "rise_monotone_non_decreasing": true,
+    "fall_monotone_non_increasing": true,
+    "peak_sigma_over_fc": 0.0899999999999999,
+    "peak_lambda": 0.04998967881294695,
+    "residual_sigma_over_fc": 0.030000000000000138,
+    "slope_at_origin": 2.0005129533678754,
+    "slope_at_peak": -4.442031083779775e-15,
+    "slope_at_residual": 0.0,
+    "rise_coefficients_tau_power": [
+      0.0,
+      0.1,
+      0.0,
+      0.29999999999999916,
+      -0.5499999999999988,
+      0.23999999999999955
+    ],
+    "fall_coefficients_tau_power": [
+      0.09,
+      0.0,
+      0.0,
+      -0.5999999999999989,
+      0.8999999999999984,
+      -0.3599999999999993
+    ]
+  },
+  "global_target_validation": {
+    "Pc_max_abs_kN": 2.7131523624956912,
+    "Pc_p95_abs_kN": 1.8400773745327637,
+    "Rc_max_abs_kNmm": 711.3329979717014,
+    "Rc_p95_abs_kNmm": 421.4230494632873
+  },
+  "chosen_RC_root": {
+    "D": 0.7194377066297585,
+    "q": 0.01696737381765599,
+    "A_mm": 20.700196057540307,
+    "Pc_kN": 316.6148636127448,
+    "Ps_kN": 18.432796692961194,
+    "Pu_kN": 335.04766030570596,
+    "Rc_kNmm": -865.4480219903614,
+    "Rs_kNmm": 865.4480220039752,
+    "Rtotal_kNmm": 1.3613771443488076e-08,
+    "L": -0.0004652738571166992,
+    "experiment_kN": 368.31275,
+    "error_percent": -9.03175078633418
+  },
+  "independent_audit_at_same_root": {
+    "Pc_kN": 316.48679359072355,
+    "Ps_kN": 18.432796692961194,
+    "Ptotal_kN": 334.9195902836847,
+    "Rc_kNmm": -902.4895840319326,
+    "Rs_kNmm": 865.4480220039752,
+    "Rtotal_kNmm": -37.04156202795741,
+    "lambda_plus_range": [
+      -0.7260010026720977,
+      1.050889979699396
+    ],
+    "lambda_minus_range": [
+      -1.4468086029040093,
+      0.32804091972334015
+    ]
+  },
+  "reinforcement_elasticity_check": {
+    "eps_y_rebar_min": -0.0015036248068561952,
+    "eps_y_rebar_max": 0.0003357173225847927,
+    "eps_x_rebar_min": 0.00027065246523411514,
+    "eps_x_rebar_max": 0.002109994594675103,
+    "yield_strain_abs": 0.00265,
+    "all_rebar_elastic": true
+  },
+  "formal_status": {
+    "material_formula": "EXPLICIT_PIECEWISE_C1/C2",
+    "material_derivative": "EXPLICIT",
+    "steel_formula": "EXACT_ANALYTIC_ELASTIC_CASE21",
+    "P_R_global_runtime": "EXPLICIT_CHEBYSHEV_POLYNOMIAL",
+    "offline_coefficient_identification": "HIGH_ACCURACY_SPATIAL_QUADRATURE_USED",
+    "formal_zero_quadrature_production": "HOLD_SAME_AS_R07R_PROOF_OF_CONCEPT"
+  }
+}

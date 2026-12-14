@@ -1,0 +1,43 @@
+{
+  "identity": "NZ_SCCM_CURRENT_TARGET_GEOMETRIC_REGULARIZATION_R01_20260810",
+  "visuals": [
+    {
+      "file": "02_current_map_4D_sigma1_color_sigma2.png",
+      "coords": "lambda1,lambda2,sigma1/fc;color=sigma2/fc"
+    },
+    {
+      "file": "03_current_map_4D_sigma2_color_sigma1.png",
+      "coords": "lambda1,lambda2,sigma2/fc;color=sigma1/fc"
+    },
+    {
+      "file": "04_tensile_utilization_transitions.png",
+      "coords": "lambda,T(lambda)"
+    },
+    {
+      "file": "05_tensile_curvature_concentration.png",
+      "coords": "lambda,|T second derivative|"
+    },
+    {
+      "file": "06_TT_strength_domain_contraction_candidates.png",
+      "coords": "sigma1/ft,sigma2/ft; p=8,4,2"
+    },
+    {
+      "file": "10_actual_eps1_eps2_sigma1_color_sigma2.png",
+      "coords": "eps1,eps2,sigma1;color=sigma2"
+    },
+    {
+      "file": "11_actual_eps1_eps2_sigma2_color_sigma1.png",
+      "coords": "eps1,eps2,sigma2;color=sigma1"
+    },
+    {
+      "file": "12_TC_slice_eps2_minus700.png",
+      "coords": "eps1,sigma1,sigma2 at eps2=-700 microstrain"
+    },
+    {
+      "file": "13_TC_slice_eps2_minus1300.png",
+      "coords": "eps1,sigma1,sigma2 at eps2=-1300 microstrain"
+    }
+  ],
+  "formal_spatial_quadrature": 0,
+  "note": "All figures are material-coordinate diagnostics; no structural spatial numerical integration."
+}

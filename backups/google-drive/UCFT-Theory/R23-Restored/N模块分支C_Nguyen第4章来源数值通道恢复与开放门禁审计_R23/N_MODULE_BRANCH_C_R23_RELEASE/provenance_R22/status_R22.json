@@ -1,0 +1,49 @@
+{
+  "release": "R22",
+  "highest_principle": "NO_SCOPE_EXPANSION",
+  "system_identity": "N-Y = Nguyen N-module overall plate framework + Yun Y-module local steel-shell response",
+  "active_module": "N-module Nguyen complete Branch C",
+  "Y_module": "OFF",
+  "nguyen_material_or_residual_equations_changed": false,
+  "r22_numerical_changes": [
+    "streaming diagnostics",
+    "uniform per-attempt model-evaluation budget",
+    "transaction-safe budget rejection",
+    "finite Anderson fallback work guard"
+  ],
+  "complete_test_suite": "77/77 PASS",
+  "compileall": "PASS",
+  "all_24_submitted_before_result_consumption": true,
+  "first_formal_solver_failure": {
+    "case": 3,
+    "attempt": 36,
+    "accepted_steps_before_failure": 25,
+    "load_factor_start_kn": 145.17287503357642,
+    "step_size": 4.76837158203125e-05,
+    "reason": "MODEL_EVALUATION_BUDGET_EXHAUSTED",
+    "model_evaluations": 400,
+    "committed_source_states": {
+      "U": 1440
+    },
+    "source_events": 0
+  },
+  "second_independent_solver_failure": {
+    "case": 2,
+    "attempt": 45,
+    "accepted_steps_before_failure": 37,
+    "load_factor_start_kn": 259.5410394337084,
+    "step_size": 0.000762939453125,
+    "reason": "MODEL_EVALUATION_BUDGET_EXHAUSTED",
+    "model_evaluations": 400,
+    "committed_source_states": {
+      "U": 1440
+    },
+    "source_events": 0
+  },
+  "material_local_failure_observed": false,
+  "global_arc_corrector_gate": "FAIL_EQUILIBRIUM_RESIDUAL_STAGNATION_WITH_ARC_CONSTRAINT_NEAR_SATISFIED",
+  "batch_status": "FAILED_NO_PARTIAL_PUBLICATION",
+  "ready_for_swartz_24_panel_calculation": false,
+  "swartz_pcr_or_pu_published": false,
+  "next_unique_task": "Add exact accepted-state checkpoint serialization and replay for the formal batch failure state; at that same frozen 4x8 state audit the original source tangent and augmented system conditioning, predictor/corrector direction, and globalization merit history. Fix only the numerical organization of the same Nguyen augmented equations, rerun all pre-Swartz regressions, then resubmit all 24 together."
+}

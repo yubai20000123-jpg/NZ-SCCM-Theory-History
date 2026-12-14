@@ -1,0 +1,301 @@
+{
+  "summary": {
+    "case": 1,
+    "m": 4,
+    "halfwave_length_mm": 610.0,
+    "independent_concrete_points": 27,
+    "independent_plan_points": 9,
+    "steel_layers": 1,
+    "independent_steel_direction_points": 18,
+    "status": "PEAK_VALID",
+    "message": "peak bracketed with at least three lower accepted postpeak points",
+    "n_accepted": 93,
+    "last_factor": 0.8855078125000004,
+    "last_P_kN": 537.8693211544396,
+    "last_Q_N": -0.26332058989481766,
+    "last_K_N_per_mm": 1727.6752985055823,
+    "Pu_kN": 540.9511538429904,
+    "Pu_factor": 0.834723073522499
+  },
+  "peak_discrete": {
+    "case": 1,
+    "m": 4,
+    "halfwave_length_mm": 610.0,
+    "step": 85,
+    "factor": 0.8366406250000005,
+    "delta": 0.001756945312500001,
+    "A_mm": 7.293066371680212,
+    "total_amp_mm": 13.393066371680213,
+    "P_kN": 540.9427223048499,
+    "Q_N": 0.36248871715565656,
+    "K_N_per_mm": 2997.804651364568,
+    "Kcm": 4252.90873200308,
+    "Kcg": -1368.2947011168753,
+    "Ksm": 144.15437449648792,
+    "Ksg": -30.96375401812463,
+    "concrete_states": "CC:2;TC:9;TCX:2;TT:3;U:11",
+    "steel_states": "E:18;Y:0",
+    "accepted_df": 0.01,
+    "iterations": 5,
+    "line_search_cuts": 0
+  },
+  "peak_quadratic": {
+    "factor": 0.834723073522499,
+    "P_kN": 540.9511538429904,
+    "coefficients": [
+      -2293.0458868625265,
+      3828.116620820025,
+      -1056.7574819237368
+    ]
+  },
+  "three_postpeak": [
+    {
+      "case": 1,
+      "m": 4,
+      "halfwave_length_mm": 610.0,
+      "step": 86,
+      "factor": 0.8466406250000005,
+      "delta": 0.0017779453125000009,
+      "A_mm": 7.441455228236985,
+      "total_amp_mm": 13.541455228236984,
+      "P_kN": 540.6254770455971,
+      "Q_N": 0.3851236594450711,
+      "K_N_per_mm": 1401.9577295780857,
+      "Kcm": 2641.77497978009,
+      "Kcg": -1356.7730123659871,
+      "Ksm": 147.36639521790715,
+      "Ksg": -30.410633053924194,
+      "concrete_states": "CC:2;TC:9;TCX:3;TT:3;U:10",
+      "steel_states": "E:18;Y:0",
+      "accepted_df": 0.01,
+      "iterations": 7,
+      "line_search_cuts": 0
+    },
+    {
+      "case": 1,
+      "m": 4,
+      "halfwave_length_mm": 610.0,
+      "step": 87,
+      "factor": 0.8566406250000005,
+      "delta": 0.0017989453125000008,
+      "A_mm": 7.613105149411908,
+      "total_amp_mm": 13.713105149411907,
+      "P_kN": 539.7966745496761,
+      "Q_N": 0.41898940678078134,
+      "K_N_per_mm": 1479.8546942036219,
+      "Kcm": 2702.6371022675535,
+      "Kcg": -1344.3247968216892,
+      "Ksm": 151.12607254476296,
+      "Ksg": -29.583683787005477,
+      "concrete_states": "CC:2;TC:9;TCX:3;TT:3;U:10",
+      "steel_states": "E:18;Y:0",
+      "accepted_df": 0.01,
+      "iterations": 8,
+      "line_search_cuts": 0
+    },
+    {
+      "case": 1,
+      "m": 4,
+      "halfwave_length_mm": 610.0,
+      "step": 88,
+      "factor": 0.8666406250000005,
+      "delta": 0.001819945312500001,
+      "A_mm": 7.763765446685293,
+      "total_amp_mm": 13.863765446685292,
+      "P_kN": 539.400064371951,
+      "Q_N": 0.30370697064461183,
+      "K_N_per_mm": 1565.479631961535,
+      "Kcm": 2774.0240468263346,
+      "Kcg": -1334.0423584786238,
+      "Ksm": 154.46503537981354,
+      "Ksg": -28.96709176598937,
+      "concrete_states": "CC:2;TC:8;TCX:4;TT:3;U:10",
+      "steel_states": "E:18;Y:0",
+      "accepted_df": 0.01,
+      "iterations": 11,
+      "line_search_cuts": 0
+    }
+  ],
+  "attempts_tail": [
+    {
+      "from_factor": 0.7866406250000004,
+      "try_factor": 0.7966406250000004,
+      "df": 0.01,
+      "converged": true,
+      "message": "converged",
+      "iterations": 5,
+      "line_search_cuts": 0
+    },
+    {
+      "from_factor": 0.7966406250000004,
+      "try_factor": 0.8066406250000004,
+      "df": 0.01,
+      "converged": true,
+      "message": "converged",
+      "iterations": 5,
+      "line_search_cuts": 0
+    },
+    {
+      "from_factor": 0.8066406250000004,
+      "try_factor": 0.8166406250000005,
+      "df": 0.01,
+      "converged": true,
+      "message": "converged",
+      "iterations": 5,
+      "line_search_cuts": 0
+    },
+    {
+      "from_factor": 0.8166406250000005,
+      "try_factor": 0.8266406250000005,
+      "df": 0.01,
+      "converged": true,
+      "message": "converged",
+      "iterations": 4,
+      "line_search_cuts": 0
+    },
+    {
+      "from_factor": 0.8266406250000005,
+      "try_factor": 0.8366406250000005,
+      "df": 0.01,
+      "converged": true,
+      "message": "converged",
+      "iterations": 5,
+      "line_search_cuts": 0
+    },
+    {
+      "from_factor": 0.8366406250000005,
+      "try_factor": 0.8466406250000005,
+      "df": 0.01,
+      "converged": true,
+      "message": "converged",
+      "iterations": 7,
+      "line_search_cuts": 0
+    },
+    {
+      "from_factor": 0.8466406250000005,
+      "try_factor": 0.8566406250000005,
+      "df": 0.01,
+      "converged": true,
+      "message": "converged",
+      "iterations": 8,
+      "line_search_cuts": 0
+    },
+    {
+      "from_factor": 0.8566406250000005,
+      "try_factor": 0.8666406250000005,
+      "df": 0.01,
+      "converged": true,
+      "message": "converged",
+      "iterations": 11,
+      "line_search_cuts": 0
+    },
+    {
+      "from_factor": 0.8666406250000005,
+      "try_factor": 0.8766406250000005,
+      "df": 0.01,
+      "converged": true,
+      "message": "converged",
+      "iterations": 9,
+      "line_search_cuts": 0
+    },
+    {
+      "from_factor": 0.8766406250000005,
+      "try_factor": 0.8866406250000005,
+      "df": 0.01,
+      "converged": false,
+      "message": "line search failed",
+      "iterations": 12,
+      "line_search_cuts": 30
+    },
+    {
+      "from_factor": 0.8766406250000005,
+      "try_factor": 0.8816406250000005,
+      "df": 0.005,
+      "converged": true,
+      "message": "converged",
+      "iterations": 7,
+      "line_search_cuts": 0
+    },
+    {
+      "from_factor": 0.8816406250000005,
+      "try_factor": 0.8866406250000005,
+      "df": 0.005,
+      "converged": false,
+      "message": "line search failed",
+      "iterations": 12,
+      "line_search_cuts": 43
+    },
+    {
+      "from_factor": 0.8816406250000005,
+      "try_factor": 0.8841406250000005,
+      "df": 0.0025,
+      "converged": true,
+      "message": "converged",
+      "iterations": 6,
+      "line_search_cuts": 1
+    },
+    {
+      "from_factor": 0.8841406250000005,
+      "try_factor": 0.8866406250000004,
+      "df": 0.0025,
+      "converged": false,
+      "message": "line search failed",
+      "iterations": 10,
+      "line_search_cuts": 62
+    },
+    {
+      "from_factor": 0.8841406250000005,
+      "try_factor": 0.8853906250000004,
+      "df": 0.00125,
+      "converged": true,
+      "message": "converged",
+      "iterations": 14,
+      "line_search_cuts": 68
+    },
+    {
+      "from_factor": 0.8853906250000004,
+      "try_factor": 0.8863281250000005,
+      "df": 0.0009375,
+      "converged": false,
+      "message": "line search failed",
+      "iterations": 9,
+      "line_search_cuts": 68
+    },
+    {
+      "from_factor": 0.8853906250000004,
+      "try_factor": 0.8858593750000004,
+      "df": 0.00046875,
+      "converged": false,
+      "message": "line search failed",
+      "iterations": 6,
+      "line_search_cuts": 27
+    },
+    {
+      "from_factor": 0.8853906250000004,
+      "try_factor": 0.8856250000000004,
+      "df": 0.000234375,
+      "converged": false,
+      "message": "line search failed",
+      "iterations": 7,
+      "line_search_cuts": 41
+    },
+    {
+      "from_factor": 0.8853906250000004,
+      "try_factor": 0.8855078125000004,
+      "df": 0.0001171875,
+      "converged": true,
+      "message": "converged",
+      "iterations": 12,
+      "line_search_cuts": 25
+    },
+    {
+      "from_factor": 0.8855078125000004,
+      "try_factor": 0.8855957031250005,
+      "df": 8.7890625e-05,
+      "converged": false,
+      "message": "line search failed",
+      "iterations": 3,
+      "line_search_cuts": 21
+    }
+  ]
+}

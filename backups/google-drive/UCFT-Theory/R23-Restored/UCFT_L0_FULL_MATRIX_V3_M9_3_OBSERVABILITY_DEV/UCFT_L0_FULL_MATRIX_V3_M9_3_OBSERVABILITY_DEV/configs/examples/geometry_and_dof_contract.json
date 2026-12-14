@@ -1,0 +1,140 @@
+{
+  "schema_version": "3.0",
+  "units": {
+    "length": "mm",
+    "stress": "MPa",
+    "force": "N"
+  },
+  "geometry": {
+    "axial_length": 1200.0,
+    "width": 1000.0,
+    "core_thickness": 40.0,
+    "core_material_model_id": "uhpc_core",
+    "shells": {
+      "plus": {
+        "partition": {
+          "mode": "stiffener_positions",
+          "stiffener_positions": [
+            180.0,
+            520.0,
+            790.0
+          ]
+        },
+        "thicknesses": [
+          4.0,
+          4.5,
+          4.0,
+          3.5
+        ],
+        "material_model_ids": "steel_shell",
+        "initial_imperfections": [
+          0.0,
+          0.1,
+          -0.05,
+          0.0
+        ],
+        "half_wave_candidates": [
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            2,
+            3
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1
+          ]
+        ]
+      },
+      "minus": {
+        "partition": {
+          "mode": "equal_internal_stiffeners",
+          "internal_stiffener_count": 2
+        },
+        "thicknesses": 5.0,
+        "material_model_ids": "steel_shell",
+        "initial_imperfections": 0.0,
+        "half_wave_candidates": [
+          1,
+          2,
+          3
+        ]
+      }
+    }
+  },
+  "materials": {
+    "uhpc_core": {
+      "material_model_id": "uhpc_spectral_uniaxial_v1",
+      "parameters": {
+        "elastic_modulus": 43400.0,
+        "poisson_ratio": 0.2,
+        "compressive_strength": 141.1,
+        "compressive_peak_strain": 0.0035,
+        "tensile_strength": 7.3,
+        "tensile_peak_strain": 0.001,
+        "tensile_shape": 0.4418
+      }
+    },
+    "steel_shell": {
+      "material_model_id": "steel_ideal_plastic_v1",
+      "parameters": {
+        "elastic_modulus": 206000.0,
+        "yield_strength": 355.0,
+        "poisson_ratio": 0.3
+      }
+    }
+  },
+  "basis": {
+    "inplane_ritz_level": 2,
+    "global_modes": [
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        1
+      ]
+    ]
+  },
+  "imperfections": {
+    "global_mode_amplitudes": [
+      2.5,
+      -0.4
+    ],
+    "local_mode_half_waves": {
+      "plus": [
+        1,
+        2,
+        1,
+        1
+      ],
+      "minus": [
+        2,
+        2,
+        2
+      ]
+    }
+  },
+  "integration": {
+    "inplane_order": 6,
+    "through_thickness_order": 5
+  },
+  "continuation": {
+    "initial_step": 1e-05,
+    "minimum_step": 1e-08,
+    "maximum_step": 0.001,
+    "residual_tolerance": 1e-08,
+    "newton_max_iterations": 30,
+    "postpeak_minimum_points": 3
+  },
+  "layer1": {
+    "enabled": false
+  }
+}

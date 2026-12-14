@@ -1,0 +1,209 @@
+{
+  "schema_version": "3.0",
+  "units": {
+    "length": "mm",
+    "stress": "MPa",
+    "force": "N"
+  },
+  "geometry": {
+    "axial_length": 1280,
+    "width": 1600,
+    "core_thickness": 80,
+    "core_material_model_id": "uhpc_core",
+    "shells": {
+      "plus": {
+        "partition": {
+          "mode": "subplate_widths",
+          "subplate_widths": [
+            400,
+            400,
+            400,
+            400
+          ]
+        },
+        "thicknesses": 4,
+        "material_model_ids": "steel_shell",
+        "initial_imperfections": [
+          0.2857,
+          0.2857,
+          0.2857,
+          0.2857
+        ],
+        "half_wave_candidates": [
+          [
+            3
+          ],
+          [
+            3
+          ],
+          [
+            3
+          ],
+          [
+            3
+          ]
+        ],
+        "z_mid": 42.0
+      },
+      "minus": {
+        "partition": {
+          "mode": "subplate_widths",
+          "subplate_widths": [
+            200,
+            200,
+            200,
+            200,
+            200,
+            200,
+            200,
+            200
+          ]
+        },
+        "thicknesses": 5,
+        "material_model_ids": "steel_shell",
+        "initial_imperfections": [
+          0.3333,
+          0.3333,
+          0.3333,
+          0.3333,
+          0.3333,
+          0.3333,
+          0.3333,
+          0.3333
+        ],
+        "half_wave_candidates": [
+          [
+            6
+          ],
+          [
+            6
+          ],
+          [
+            6
+          ],
+          [
+            6
+          ],
+          [
+            6
+          ],
+          [
+            6
+          ],
+          [
+            6
+          ],
+          [
+            6
+          ]
+        ],
+        "z_mid": -42.5
+      }
+    }
+  },
+  "materials": {
+    "uhpc_core": {
+      "material_model_id": "uhpc_spectral_uniaxial_v1",
+      "parameters": {
+        "elastic_modulus": 49000,
+        "poisson_ratio": 0.2,
+        "compressive_strength": 180,
+        "compressive_peak_strain": 0.0038,
+        "tensile_strength": 5.0982,
+        "tensile_peak_strain": 0.001,
+        "tensile_shape": 0.4418
+      }
+    },
+    "steel_shell": {
+      "material_model_id": "steel_ideal_plastic_v1",
+      "parameters": {
+        "elastic_modulus": 206000,
+        "yield_strength": 460,
+        "poisson_ratio": 0.3
+      }
+    }
+  },
+  "basis": {
+    "inplane_ritz_level": 2,
+    "global_modes": [
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        2
+      ]
+    ]
+  },
+  "imperfections": {
+    "global_mode_amplitudes": [
+      1.6,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "local_mode_half_waves": {
+      "plus": [
+        3,
+        3,
+        3,
+        3
+      ],
+      "minus": [
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6
+      ]
+    }
+  },
+  "integration": {
+    "inplane_order": 4,
+    "core_order_x": 16,
+    "core_order_y": 16,
+    "through_thickness_order": 7,
+    "shell_order_x_per_half_wave": 8,
+    "shell_order_y": 8,
+    "shell_segments_per_half_wave": 1,
+    "shell_partition_mode": "per_subplate_half_wave"
+  },
+  "continuation": {
+    "initial_step": 0.0003,
+    "minimum_step": 1e-07,
+    "maximum_step": 0.0008,
+    "residual_tolerance": 2e-08,
+    "newton_max_iterations": 30,
+    "postpeak_minimum_points": 2,
+    "maximum_load_parameter": 0.0055,
+    "maximum_steps": 50,
+    "arc_length_lambda_scale": 0.0003,
+    "arc_length_initial_radius": 0.8,
+    "peak_slope_fraction": 0.12,
+    "jacobian_mode": "analytic",
+    "peak_refinement_tolerance": 1e-07,
+    "peak_force_relative_tolerance": 1e-09,
+    "peak_refinement_max_iterations": 10,
+    "force_energy_relative_tolerance": 1e-09,
+    "force_energy_absolute_tolerance": 1e-06
+  },
+  "layer1": {
+    "enabled": false
+  },
+  "trace": {
+    "enabled": true,
+    "save_matrices": true
+  }
+}

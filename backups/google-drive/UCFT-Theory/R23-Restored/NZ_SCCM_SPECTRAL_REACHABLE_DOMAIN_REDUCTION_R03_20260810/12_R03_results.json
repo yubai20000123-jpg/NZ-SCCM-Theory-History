@@ -1,0 +1,191 @@
+{
+  "identity": "SPECTRAL_REACHABLE_DOMAIN_REDUCTION_R03",
+  "r_convention": "r=ell/b",
+  "diagnostic_contract": {
+    "D": [
+      0.6,
+      0.78
+    ],
+    "q": [
+      0.0001,
+      0.006
+    ],
+    "status": "DIAGNOSTIC_NOT_FINAL_SWARTZ_PRODUCTION_BOX"
+  },
+  "analytic_spectral_separation": {
+    "all_24_certified_in_diagnostic_contract": true,
+    "worst_case": 11,
+    "worst_certified_gap_lower": 0.2785023279580049,
+    "worst_D_sep_threshold_at_qmax": 0.3214976720419951
+  },
+  "audit": {
+    "minimum_observed_gap": 0.31793295086792606,
+    "case_at_minimum": 11,
+    "lambda_plus_union": [
+      -0.47928466072035325,
+      0.47928466072035325
+    ],
+    "lambda_minus_union": [
+      -1.1234666851099888,
+      -0.2521594728711599
+    ]
+  },
+  "saddle_diagnostic": {
+    "s1_hessian_negative_fraction": 0.3062030738221214,
+    "s1_convex_like_fraction": 0.6854421768707483,
+    "s1_concave_like_fraction": 0.00835474930713026,
+    "conclusion": "LOCAL_SADDLE_PATCHES_EXIST_BUT_SURFACE_IS_NOT_A_SINGLE_GLOBAL_HYPERBOLIC_PARABOLOID"
+  },
+  "low_rank": {
+    "full_square_rank_for_1e-3_frobenius": 3,
+    "reachable_rectangle_rank_for_1e-3_frobenius": 2,
+    "full_square_rank_for_1e-4_frobenius": 3,
+    "reachable_rectangle_rank_for_1e-4_frobenius": 2
+  },
+  "appell_demo": {
+    "a": 1.2,
+    "b": 0.35,
+    "c": 0.22,
+    "d": 0.11,
+    "formal_Appell_F1_value": 6.611588675823622,
+    "audit_Gauss_value": 6.611588675823635,
+    "relative_difference": 1.880712561758503e-15,
+    "formal_spatial_quadrature_count": 0,
+    "audit_only_quadrature_order": 120
+  },
+  "decision": {
+    "R03": "PASS_DIAGNOSTIC",
+    "global_two_branch_separation_in_this_contract": "CERTIFIED",
+    "final_Swartz24_production_Dq_box": "OPEN",
+    "preferred_next_mathematical_representation": "COALESCENCE_SAFE_2x2_MATRIX_FUNCTION_PLUS_REACHABLE_DOMAIN_LOW_RANK",
+    "special_function_kernel": "APPELL_F1_CARLSON_WHEN_REDUCED_DENOMINATOR_MATCHES",
+    "route_switch": false,
+    "case21_Pu_run": false,
+    "swartz24_Pu_run": false,
+    "exact_rank4_principal_coordinate_factorization": "PROMOTED",
+    "two_dimensional_surface_fit_needed": "NO_FOR_SOURCE_SHAPED_REFERENCE",
+    "next_representation_focus": "1D_BRANCH_PRIMITIVES_PLUS_EXACT_RANK4_CONTRACTION"
+  },
+  "exact_separable_current_map": {
+    "rank_upper_bound_exact": 4,
+    "splus_formula": "U(lp) - acc Cp^2 Cm + Cp Tm - rho at Tp Tm^8",
+    "sminus_formula": "U(lm) - acc Cm^2 Cp + Cm Tp - rho at Tm Tp^8",
+    "audit_term_magnitudes": [
+      {
+        "term": "splus_U",
+        "max_abs_normalized_stress": 0.7795597138661796,
+        "p95_abs_normalized_stress": 0.4273391549505218,
+        "mean_abs_normalized_stress": 0.09956776854256588
+      },
+      {
+        "term": "splus_CC",
+        "max_abs_normalized_stress": 0.06514630595732747,
+        "p95_abs_normalized_stress": 0.019076214815353057,
+        "mean_abs_normalized_stress": 0.0028440244287515153
+      },
+      {
+        "term": "splus_C_times_Tminus",
+        "max_abs_normalized_stress": 3.0528328326812044e-05,
+        "p95_abs_normalized_stress": 1.6259108945512345e-05,
+        "mean_abs_normalized_stress": 3.481347617647535e-06
+      },
+      {
+        "term": "splus_Tplus_Tminus8",
+        "max_abs_normalized_stress": 6.451594895421752e-36,
+        "p95_abs_normalized_stress": 1.6528339862998172e-37,
+        "mean_abs_normalized_stress": 3.307815570564137e-38
+      },
+      {
+        "term": "sminus_U",
+        "max_abs_normalized_stress": 1.0000090609251775,
+        "p95_abs_normalized_stress": 0.9876521745484138,
+        "mean_abs_normalized_stress": 0.941105035797935
+      },
+      {
+        "term": "sminus_CC",
+        "max_abs_normalized_stress": 0.08354798198209483,
+        "p95_abs_normalized_stress": 0.04330171855889751,
+        "mean_abs_normalized_stress": 0.008616238703652513
+      },
+      {
+        "term": "sminus_Cminus_Tplus",
+        "max_abs_normalized_stress": 0.9734502656486874,
+        "p95_abs_normalized_stress": 0.8083330003258156,
+        "mean_abs_normalized_stress": 0.11808819653560114
+      },
+      {
+        "term": "sminus_Tminus_Tplus8",
+        "max_abs_normalized_stress": 3.919630922456188e-07,
+        "p95_abs_normalized_stress": 1.340623361462211e-07,
+        "mean_abs_normalized_stress": 1.5689675538052195e-08
+      }
+    ],
+    "interval_bounds": {
+      "lambda_plus_interval": [
+        -0.4792846607203532,
+        0.4792846607203532
+      ],
+      "lambda_minus_interval": [
+        -1.1234666851099888,
+        -0.2521594728711599
+      ],
+      "max_T_minus": 0.00012379927723702558,
+      "max_C_minus": 0.9999999999997741,
+      "max_T_plus": 0.9867294466118925,
+      "max_C_plus": 0.7795401545888047,
+      "bound_splus_C_times_Tminus": 9.650650771533321e-05,
+      "bound_splus_Tplus_Tminus8": 4.51855838699712e-34,
+      "bound_sminus_Tminus_Tplus8": 9.233359737095038e-07
+    },
+    "compiler_degree_summary": [
+      {
+        "branch": "lambda_minus",
+        "primitive": "C",
+        "first_degree_maxerr_le_0.01": 8,
+        "first_degree_maxerr_le_0.001": 8
+      },
+      {
+        "branch": "lambda_minus",
+        "primitive": "T",
+        "first_degree_maxerr_le_0.01": 8,
+        "first_degree_maxerr_le_0.001": 8
+      },
+      {
+        "branch": "lambda_minus",
+        "primitive": "T8",
+        "first_degree_maxerr_le_0.01": 8,
+        "first_degree_maxerr_le_0.001": 8
+      },
+      {
+        "branch": "lambda_minus",
+        "primitive": "U",
+        "first_degree_maxerr_le_0.01": 8,
+        "first_degree_maxerr_le_0.001": 8
+      },
+      {
+        "branch": "lambda_plus",
+        "primitive": "C",
+        "first_degree_maxerr_le_0.01": 48,
+        "first_degree_maxerr_le_0.001": null
+      },
+      {
+        "branch": "lambda_plus",
+        "primitive": "T",
+        "first_degree_maxerr_le_0.01": null,
+        "first_degree_maxerr_le_0.001": null
+      },
+      {
+        "branch": "lambda_plus",
+        "primitive": "T8",
+        "first_degree_maxerr_le_0.01": null,
+        "first_degree_maxerr_le_0.001": null
+      },
+      {
+        "branch": "lambda_plus",
+        "primitive": "U",
+        "first_degree_maxerr_le_0.01": 32,
+        "first_degree_maxerr_le_0.001": null
+      }
+    ]
+  }
+}

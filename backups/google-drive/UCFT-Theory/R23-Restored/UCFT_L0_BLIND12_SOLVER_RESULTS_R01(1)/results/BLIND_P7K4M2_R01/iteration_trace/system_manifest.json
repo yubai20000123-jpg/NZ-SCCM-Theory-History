@@ -1,0 +1,110 @@
+{
+  "dof_counts": {
+    "eta": 4,
+    "local_minus": 3,
+    "local_plus": 5,
+    "q_u": 6,
+    "q_v": 5
+  },
+  "dof_size": 23,
+  "global_size": 15,
+  "integration": {
+    "core_order_x": 16,
+    "core_order_y": 16,
+    "core_xy_points": 256,
+    "core_z_points": 7,
+    "minus_shell_points": [
+      320,
+      320,
+      320
+    ],
+    "plus_shell_points": [
+      576,
+      576,
+      576,
+      576,
+      576
+    ],
+    "shell_order_x_per_half_wave": 8,
+    "shell_order_y": 8,
+    "shell_partition_mode": "per_subplate_half_wave",
+    "shell_segments_per_half_wave": 1,
+    "through_thickness_order": 7
+  },
+  "minus_subplates": [
+    {
+      "axial_length": 3510.0,
+      "half_wave": 5,
+      "index": 0,
+      "thickness": 7.0,
+      "width": 650.0,
+      "y_end": 650.0,
+      "y_start": 0.0
+    },
+    {
+      "axial_length": 3510.0,
+      "half_wave": 5,
+      "index": 1,
+      "thickness": 7.0,
+      "width": 650.0,
+      "y_end": 1300.0,
+      "y_start": 650.0
+    },
+    {
+      "axial_length": 3510.0,
+      "half_wave": 5,
+      "index": 2,
+      "thickness": 7.0,
+      "width": 650.0,
+      "y_end": 1950.0,
+      "y_start": 1300.0
+    }
+  ],
+  "plus_subplates": [
+    {
+      "axial_length": 3510.0,
+      "half_wave": 9,
+      "index": 0,
+      "thickness": 10.0,
+      "width": 390.0,
+      "y_end": 390.0,
+      "y_start": 0.0
+    },
+    {
+      "axial_length": 3510.0,
+      "half_wave": 9,
+      "index": 1,
+      "thickness": 10.0,
+      "width": 390.0,
+      "y_end": 780.0,
+      "y_start": 390.0
+    },
+    {
+      "axial_length": 3510.0,
+      "half_wave": 9,
+      "index": 2,
+      "thickness": 10.0,
+      "width": 390.0,
+      "y_end": 1170.0,
+      "y_start": 780.0
+    },
+    {
+      "axial_length": 3510.0,
+      "half_wave": 9,
+      "index": 3,
+      "thickness": 10.0,
+      "width": 390.0,
+      "y_end": 1560.0,
+      "y_start": 1170.0
+    },
+    {
+      "axial_length": 3510.0,
+      "half_wave": 9,
+      "index": 4,
+      "thickness": 10.0,
+      "width": 390.0,
+      "y_end": 1950.0,
+      "y_start": 1560.0
+    }
+  ]
+}

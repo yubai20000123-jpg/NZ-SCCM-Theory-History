@@ -1,0 +1,37 @@
+{
+  "artifact": "Swartz24_common_PTDC_mask_N60.bin",
+  "identity": "SWARTZ24_COMMON_STATE_INDEPENDENT_PTDC_SUPPORT_POLICY_R2",
+  "construction": "For each of the 2021 frozen nested-Clenshaw/D15 pruning operations, retain every Chebyshev spatial key in the admissible EEE/OOO parity sector inside the Case21-seed per-operation coordinate maxima and total-degree cap. This removes coefficient-magnitude holes and is fixed for all states/panels.",
+  "N": 60,
+  "formal_TOL": 1e-06,
+  "mask_calls": 2021,
+  "local_seed_keys": 1342030,
+  "common_policy_keys": 1962295,
+  "key_increase_fraction": 0.462185,
+  "max_keys_per_operation": 13941,
+  "formal_spatial_quadrature": 0,
+  "representative_halfwave": {
+    "cases_1_16_ell_mm": 2440.0,
+    "cases_17_24_ell_mm": 1220.0,
+    "active_m_within_representative_halfwave": 1
+  },
+  "qualification_domains": {
+    "group_1_16": {
+      "D_min": 0.9,
+      "D_max": 1.22,
+      "q_min": 0.00025,
+      "q_max": 0.0009,
+      "r": 0.5
+    },
+    "group_17_24": {
+      "D_min": 0.7,
+      "D_max": 0.94,
+      "q_min": 0.0012,
+      "q_max": 0.00217,
+      "r": 1.0
+    },
+    "kappa_min_tested": 1.9993148514851484,
+    "kappa_max_tested": 2.0008935611038106
+  },
+  "scope": "Common N60 support policy + Case21 regression + common-domain TT analytic certificate. Swartz24 production remains blocked only by N-order total stress/consistent tangent/Rq/L convergence."
+}

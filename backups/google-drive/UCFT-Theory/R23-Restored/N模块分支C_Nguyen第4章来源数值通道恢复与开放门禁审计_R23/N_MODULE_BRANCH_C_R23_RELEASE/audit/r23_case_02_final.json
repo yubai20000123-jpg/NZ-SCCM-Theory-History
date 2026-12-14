@@ -1,0 +1,343 @@
+{
+  "case": 2,
+  "doubled_legacy_steel": false,
+  "nguyen_table_5_2_kn": 430,
+  "in_plane_failure": null,
+  "exact_robust_pcr_kn": 516.1051904018738,
+  "exact_relative_error_vs_nguyen": 0.20024462884156688,
+  "legacy_w_only_robust_pcr_kn": 515.8693840526247,
+  "boundary_relative_change": 0.00045689590733518026,
+  "boundaries": {
+    "exact_hermite_trace": {
+      "first_eigen_crossing_found": true,
+      "first_eigen_bracket_kn": [
+        500.0,
+        525.0
+      ],
+      "robust_diagnostic_pcr_kn": 516.1051904018738,
+      "robust_diagnostic_min_eigenvalue": -0.004714262401403045,
+      "robust_diagnostic_bracket_error": 0.0003448277254788449,
+      "first_determinant_sign_bracket_kn": [
+        500.0,
+        525.0
+      ],
+      "source_determinant_missed_first_crossing": false,
+      "lower_negative_eigenvalues": 0,
+      "upper_negative_eigenvalues": 1,
+      "eigen_mode": {
+        "m": 1,
+        "n": 2,
+        "projection_share": 0.9999999999985328,
+        "edge_max_abs_w": 5.017676683280231e-16
+      },
+      "appendix_b_forced_mode": {
+        "m": 1,
+        "n": 1,
+        "projection_share": 0.9998922734685343,
+        "edge_max_abs_w": 8.836214184270044e-16
+      },
+      "appendix_b_forced_mode_residual": 2.0621814723128785e-10,
+      "state_counts_lower": {
+        "U": 288
+      },
+      "state_counts_upper": {
+        "U": 288
+      }
+    },
+    "legacy_nodal_w_only": {
+      "first_eigen_crossing_found": true,
+      "first_eigen_bracket_kn": [
+        500.0,
+        525.0
+      ],
+      "robust_diagnostic_pcr_kn": 515.8693840526247,
+      "robust_diagnostic_min_eigenvalue": -0.004741306367644813,
+      "robust_diagnostic_bracket_error": 0.00035413110130627954,
+      "first_determinant_sign_bracket_kn": [
+        500.0,
+        525.0
+      ],
+      "source_determinant_missed_first_crossing": false,
+      "lower_negative_eigenvalues": 0,
+      "upper_negative_eigenvalues": 1,
+      "eigen_mode": {
+        "m": 1,
+        "n": 2,
+        "projection_share": 0.9999998087619247,
+        "edge_max_abs_w": 0.0010394259747557497
+      },
+      "appendix_b_forced_mode": {
+        "m": 1,
+        "n": 1,
+        "projection_share": 0.9998888849367543,
+        "edge_max_abs_w": 0.0007698720822259877
+      },
+      "appendix_b_forced_mode_residual": 1.578679146460841e-10,
+      "state_counts_lower": {
+        "U": 288
+      },
+      "state_counts_upper": {
+        "U": 288
+      }
+    }
+  },
+  "history": {
+    "exact_hermite_trace": [
+      {
+        "load_kn": 25.0,
+        "min_eigenvalue": 202.83382140911266,
+        "determinant_sign": 1,
+        "signed_log10_absdet": 1129.089188191792
+      },
+      {
+        "load_kn": 50.0,
+        "min_eigenvalue": 196.34377388193082,
+        "determinant_sign": 1,
+        "signed_log10_absdet": 1128.479724807728
+      },
+      {
+        "load_kn": 75.0,
+        "min_eigenvalue": 189.52868256720436,
+        "determinant_sign": 1,
+        "signed_log10_absdet": 1127.7968341670742
+      },
+      {
+        "load_kn": 100.0,
+        "min_eigenvalue": 182.38079940546692,
+        "determinant_sign": 1,
+        "signed_log10_absdet": 1127.0362791433413
+      },
+      {
+        "load_kn": 125.0,
+        "min_eigenvalue": 174.89102948833235,
+        "determinant_sign": 1,
+        "signed_log10_absdet": 1126.1933012295244
+      },
+      {
+        "load_kn": 150.0,
+        "min_eigenvalue": 167.05115686892162,
+        "determinant_sign": 1,
+        "signed_log10_absdet": 1125.2625416011772
+      },
+      {
+        "load_kn": 175.0,
+        "min_eigenvalue": 158.85337768651647,
+        "determinant_sign": 1,
+        "signed_log10_absdet": 1124.23794411282
+      },
+      {
+        "load_kn": 200.0,
+        "min_eigenvalue": 150.2903964184376,
+        "determinant_sign": 1,
+        "signed_log10_absdet": 1123.1126346897313
+      },
+      {
+        "load_kn": 225.0,
+        "min_eigenvalue": 141.35450518496037,
+        "determinant_sign": 1,
+        "signed_log10_absdet": 1121.8787692650765
+      },
+      {
+        "load_kn": 250.0,
+        "min_eigenvalue": 132.03960586267152,
+        "determinant_sign": 1,
+        "signed_log10_absdet": 1120.5273387625866
+      },
+      {
+        "load_kn": 275.0,
+        "min_eigenvalue": 122.33942351422212,
+        "determinant_sign": 1,
+        "signed_log10_absdet": 1119.0479137677908
+      },
+      {
+        "load_kn": 300.0,
+        "min_eigenvalue": 112.2486716524887,
+        "determinant_sign": 1,
+        "signed_log10_absdet": 1117.428301405231
+      },
+      {
+        "load_kn": 325.0,
+        "min_eigenvalue": 101.76318084340909,
+        "determinant_sign": 1,
+        "signed_log10_absdet": 1115.654068656928
+      },
+      {
+        "load_kn": 350.0,
+        "min_eigenvalue": 90.87929049088173,
+        "determinant_sign": 1,
+        "signed_log10_absdet": 1113.7078506667224
+      },
+      {
+        "load_kn": 375.0,
+        "min_eigenvalue": 79.59498227216031,
+        "determinant_sign": 1,
+        "signed_log10_absdet": 1111.5682865776853
+      },
+      {
+        "load_kn": 400.0,
+        "min_eigenvalue": 67.90907414771317,
+        "determinant_sign": 1,
+        "signed_log10_absdet": 1109.2082445933688
+      },
+      {
+        "load_kn": 425.0,
+        "min_eigenvalue": 55.82214860064144,
+        "determinant_sign": 1,
+        "signed_log10_absdet": 1106.5915006882688
+      },
+      {
+        "load_kn": 450.0,
+        "min_eigenvalue": 43.336443474677694,
+        "determinant_sign": 1,
+        "signed_log10_absdet": 1103.665366428435
+      },
+      {
+        "load_kn": 475.0,
+        "min_eigenvalue": 30.455969812013514,
+        "determinant_sign": 1,
+        "signed_log10_absdet": 1100.3391486054638
+      },
+      {
+        "load_kn": 500.0,
+        "min_eigenvalue": 17.18700239915988,
+        "determinant_sign": 1,
+        "signed_log10_absdet": 1096.3744963817321
+      },
+      {
+        "load_kn": 525.0,
+        "min_eigenvalue": -11.961255432181403,
+        "determinant_sign": -1,
+        "signed_log10_absdet": -1091.6906339175637
+      }
+    ],
+    "legacy_nodal_w_only": [
+      {
+        "load_kn": 25.0,
+        "min_eigenvalue": 202.73670003694048,
+        "determinant_sign": 1,
+        "signed_log10_absdet": 1344.2502353960767
+      },
+      {
+        "load_kn": 50.0,
+        "min_eigenvalue": 196.2526346849166,
+        "determinant_sign": 1,
+        "signed_log10_absdet": 1343.5001851090685
+      },
+      {
+        "load_kn": 75.0,
+        "min_eigenvalue": 189.4437066215777,
+        "determinant_sign": 1,
+        "signed_log10_absdet": 1342.661557132316
+      },
+      {
+        "load_kn": 100.0,
+        "min_eigenvalue": 182.30116608850153,
+        "determinant_sign": 1,
+        "signed_log10_absdet": 1341.729317545112
+      },
+      {
+        "load_kn": 125.0,
+        "min_eigenvalue": 174.81713313883125,
+        "determinant_sign": 1,
+        "signed_log10_absdet": 1340.6978169705922
+      },
+      {
+        "load_kn": 150.0,
+        "min_eigenvalue": 166.983043030399,
+        "determinant_sign": 1,
+        "signed_log10_absdet": 1339.5606989960277
+      },
+      {
+        "load_kn": 175.0,
+        "min_eigenvalue": 158.79090454568927,
+        "determinant_sign": 1,
+        "signed_log10_absdet": 1338.3107880495936
+      },
+      {
+        "load_kn": 200.0,
+        "min_eigenvalue": 150.23302494513615,
+        "determinant_sign": 1,
+        "signed_log10_absdet": 1336.9399506020384
+      },
+      {
+        "load_kn": 225.0,
+        "min_eigenvalue": 141.30233999641723,
+        "determinant_sign": 1,
+        "signed_log10_absdet": 1335.4389210725565
+      },
+      {
+        "load_kn": 250.0,
+        "min_eigenvalue": 131.99256267421345,
+        "determinant_sign": 1,
+        "signed_log10_absdet": 1333.7970799182076
+      },
+      {
+        "load_kn": 275.0,
+        "min_eigenvalue": 122.2969691897865,
+        "determinant_sign": 1,
+        "signed_log10_absdet": 1332.0021651976751
+      },
+      {
+        "load_kn": 300.0,
+        "min_eigenvalue": 112.21090160882805,
+        "determinant_sign": 1,
+        "signed_log10_absdet": 1330.0398882811799
+      },
+      {
+        "load_kn": 325.0,
+        "min_eigenvalue": 101.7295626590215,
+        "determinant_sign": 1,
+        "signed_log10_absdet": 1327.8934053888665
+      },
+      {
+        "load_kn": 350.0,
+        "min_eigenvalue": 90.84940629244667,
+        "determinant_sign": 1,
+        "signed_log10_absdet": 1325.542559856355
+      },
+      {
+        "load_kn": 375.0,
+        "min_eigenvalue": 79.5684704421649,
+        "determinant_sign": 1,
+        "signed_log10_absdet": 1322.9627322380773
+      },
+      {
+        "load_kn": 400.0,
+        "min_eigenvalue": 67.88546268366741,
+        "determinant_sign": 1,
+        "signed_log10_absdet": 1320.1229512130685
+      },
+      {
+        "load_kn": 425.0,
+        "min_eigenvalue": 55.80066472277053,
+        "determinant_sign": 1,
+        "signed_log10_absdet": 1316.9824136600253
+      },
+      {
+        "load_kn": 450.0,
+        "min_eigenvalue": 43.31622836029764,
+        "determinant_sign": 1,
+        "signed_log10_absdet": 1313.4828707804456
+      },
+      {
+        "load_kn": 475.0,
+        "min_eigenvalue": 30.43613808402786,
+        "determinant_sign": 1,
+        "signed_log10_absdet": 1309.5266096983146
+      },
+      {
+        "load_kn": 500.0,
+        "min_eigenvalue": 17.165930906402927,
+        "determinant_sign": 1,
+        "signed_log10_absdet": 1304.8644311105713
+      },
+      {
+        "load_kn": 525.0,
+        "min_eigenvalue": -12.269600381510934,
+        "determinant_sign": -1,
+        "signed_log10_absdet": -1299.4272599151288
+      }
+    ]
+  },
+  "elapsed_s": 18.22992992401123
+}

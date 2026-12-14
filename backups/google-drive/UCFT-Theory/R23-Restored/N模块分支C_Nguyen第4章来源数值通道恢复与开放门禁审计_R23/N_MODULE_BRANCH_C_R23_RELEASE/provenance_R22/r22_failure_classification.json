@@ -1,0 +1,43 @@
+{
+  "release": "R22",
+  "batch_status": "FAILED_NO_PARTIAL_PUBLICATION",
+  "first_solver_failure_case": 3,
+  "first_solver_failure_elapsed_s": 1848.9330370426178,
+  "independent_solver_failures": [
+    2,
+    3
+  ],
+  "solver_failure_reason": "MODEL_EVALUATION_BUDGET_EXHAUSTED",
+  "controlled_stop_after_formal_failure": true,
+  "controlled_stop_note": "After case 3 was returned as the first formal solver failure and case 2 also independently reached the same uniform budget, the remaining active worker processes were terminated to enforce immediate batch stop. BrokenProcessPool/CancelledError entries are cancellation evidence, not additional structural solver failures.",
+  "active_at_controlled_stop_with_trace": [
+    1,
+    4,
+    5,
+    6
+  ],
+  "submitted_but_no_start_trace_before_pool_stop": [
+    7,
+    8,
+    9,
+    10
+  ],
+  "pending_futures_cancelled": [
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24
+  ],
+  "formal_success_count": 0,
+  "partial_results_published": false
+}

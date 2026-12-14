@@ -1,0 +1,209 @@
+{
+  "basis": {
+    "global_modes": [
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        2
+      ]
+    ],
+    "inplane_ritz_level": 2
+  },
+  "continuation": {
+    "arc_length_initial_radius": 0.8,
+    "arc_length_lambda_scale": 0.0003,
+    "force_energy_absolute_tolerance": 1e-06,
+    "force_energy_relative_tolerance": 1e-09,
+    "initial_step": 0.0003,
+    "jacobian_mode": "analytic",
+    "maximum_load_parameter": 0.0055,
+    "maximum_step": 0.0008,
+    "maximum_steps": 50,
+    "minimum_step": 1e-07,
+    "newton_max_iterations": 30,
+    "peak_force_relative_tolerance": 1e-09,
+    "peak_refinement_max_iterations": 10,
+    "peak_refinement_tolerance": 1e-07,
+    "peak_slope_fraction": 0.12,
+    "postpeak_minimum_points": 2,
+    "residual_tolerance": 2e-08
+  },
+  "geometry": {
+    "axial_length": 2185,
+    "core_material_model_id": "uhpc_core",
+    "core_thickness": 20,
+    "shells": {
+      "minus": {
+        "half_wave_candidates": [
+          [
+            9
+          ],
+          [
+            9
+          ],
+          [
+            9
+          ],
+          [
+            9
+          ],
+          [
+            9
+          ],
+          [
+            9
+          ],
+          [
+            9
+          ],
+          [
+            9
+          ]
+        ],
+        "initial_imperfections": [
+          0.1319,
+          0.1319,
+          0.1319,
+          0.1319,
+          0.1319,
+          0.1319,
+          0.1319,
+          0.1319
+        ],
+        "material_model_ids": "steel_shell",
+        "partition": {
+          "mode": "subplate_widths",
+          "subplate_widths": [
+            237.5,
+            237.5,
+            237.5,
+            237.5,
+            237.5,
+            237.5,
+            237.5,
+            237.5
+          ]
+        },
+        "thicknesses": 3,
+        "z_mid": -11.5
+      },
+      "plus": {
+        "half_wave_candidates": [
+          [
+            5
+          ],
+          [
+            5
+          ],
+          [
+            5
+          ],
+          [
+            5
+          ]
+        ],
+        "initial_imperfections": [
+          0.5278,
+          0.5278,
+          0.5278,
+          0.5278
+        ],
+        "material_model_ids": "steel_shell",
+        "partition": {
+          "mode": "subplate_widths",
+          "subplate_widths": [
+            475,
+            475,
+            475,
+            475
+          ]
+        },
+        "thicknesses": 5,
+        "z_mid": 12.5
+      }
+    },
+    "width": 1900
+  },
+  "imperfections": {
+    "global_mode_amplitudes": [
+      2.714,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "local_mode_half_waves": {
+      "minus": [
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9
+      ],
+      "plus": [
+        5,
+        5,
+        5,
+        5
+      ]
+    }
+  },
+  "integration": {
+    "core_order_x": 16,
+    "core_order_y": 16,
+    "inplane_order": 4,
+    "shell_order_x_per_half_wave": 8,
+    "shell_order_y": 8,
+    "shell_partition_mode": "per_subplate_half_wave",
+    "shell_segments_per_half_wave": 1,
+    "through_thickness_order": 7
+  },
+  "layer1": {
+    "enabled": false
+  },
+  "materials": {
+    "steel_shell": {
+      "material_model_id": "steel_ideal_plastic_v1",
+      "parameters": {
+        "elastic_modulus": 206000,
+        "poisson_ratio": 0.3,
+        "yield_strength": 420
+      }
+    },
+    "uhpc_core": {
+      "material_model_id": "uhpc_spectral_uniaxial_v1",
+      "parameters": {
+        "compressive_peak_strain": 0.0035,
+        "compressive_strength": 150,
+        "elastic_modulus": 44500,
+        "poisson_ratio": 0.2,
+        "tensile_peak_strain": 0.001,
+        "tensile_shape": 0.4418,
+        "tensile_strength": 4.654
+      }
+    }
+  },
+  "schema_version": "3.0",
+  "trace": {
+    "enabled": true,
+    "save_matrices": true
+  },
+  "units": {
+    "force": "N",
+    "length": "mm",
+    "stress": "MPa"
+  }
+}

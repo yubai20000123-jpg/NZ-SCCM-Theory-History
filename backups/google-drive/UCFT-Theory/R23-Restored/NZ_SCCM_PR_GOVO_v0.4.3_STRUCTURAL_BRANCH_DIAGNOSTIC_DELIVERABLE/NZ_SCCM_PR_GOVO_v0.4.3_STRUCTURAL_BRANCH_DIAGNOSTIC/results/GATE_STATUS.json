@@ -1,0 +1,37 @@
+{
+  "package_id": "NZ_SCCM_PR_GOVO_v0.4.3_STRUCTURAL_BRANCH_DIAGNOSTIC",
+  "diagnostic_scope": "CONCRETE_M1_HALFWAVE_KERNEL_ONLY",
+  "reinforcement": "NOT_INCLUDED_IN_CURRENT_EXACT_MAP",
+  "orders": [
+    4,
+    6,
+    8
+  ],
+  "thicknesses_mm": [
+    19.3,
+    25.4,
+    32.0
+  ],
+  "alpha": 2.0,
+  "eps0": 0.002,
+  "imperfection_ratio": 0.0025,
+  "structural_gate_checks": {
+    "origin_and_zero_load_continuity": true,
+    "connected_imperfect_branch_before_first_peak": true,
+    "first_limit_point_and_postpeak_point": true,
+    "prepeak_material_domain_not_exceeded": true,
+    "N6_to_N8_peak_load_stability_all_thicknesses": false,
+    "N6_to_N8_flat_bifurcation_stability": false,
+    "orders_not_increased_above_N8": true,
+    "coefficients_not_modified": true,
+    "panel_load_calibration_zero": true,
+    "spatial_numerical_integration_zero_in_equilibrium": true,
+    "reinforcement_not_silently_added": true
+  },
+  "structural_branch_gate": "FAIL",
+  "d12_order_sensitivity_recurrence": "YES",
+  "production_material_release": "NO",
+  "d15_production_solver_release": "NO",
+  "swartz24": "PAUSED",
+  "next_action": "STOP_AND_REVISE_ACCEPTANCE_OR_OPERATOR_DOMAIN"
+}

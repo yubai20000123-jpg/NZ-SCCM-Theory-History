@@ -1,0 +1,171 @@
+{
+  "release": "R23",
+  "scope": "Nguyen Chapter 4 source numerical channel restoration/audit; Chapter 6 Swartz capacity batch not executed",
+  "theory_boundary_expanded": false,
+  "Y_module_enabled": false,
+  "Ritz_or_alternative_discretization_used": false,
+  "chapter4_components": {
+    "Q4_in_plane": "PASS_COMPONENT",
+    "Hermite16_out_of_plane": "PASS_COMPONENT",
+    "discrete_reinforcement_beams": "PASS_COMPONENT",
+    "3x3_area_quadrature": "PASS_COMPONENT",
+    "K_plus_S_assembly": "PASS_COMPONENT",
+    "Appendix_B_kernel": "PASS_TRANSCRIPTION",
+    "principal_stress_angle_scratch_handoff": "PASS_CORRECTED",
+    "Table_5_1_total_steel_ratio_mapping": "PASS_CORRECTED_R22_WAS_DOUBLE",
+    "exact_Hermite_zero_edge_trace": "PASS_MATHEMATICAL_TRACE_SOURCE_ID_STAB_DECK_ABSENT",
+    "determinant_first_critical_search": "OPEN_SOURCE_LOAD_INCREMENT_DEPENDENCY",
+    "Eq_4_51_mode_recovery": "OPEN_SOURCE_TEXT_CODE_PUBLISHED_MODE_CONFLICT",
+    "Table_5_2_exact_reproduction": "OPEN"
+  },
+  "selected_diagnostic_cases": [
+    {
+      "case": 1,
+      "nguyen_table_5_2_kn": 512,
+      "diagnostic_first_eigen_pcr_kn": 507.19530608740524,
+      "relative_error_vs_nguyen": -0.009384167798036636,
+      "legacy_w_only_pcr_kn": 506.9475037952951,
+      "boundary_relative_change": 0.00048857370944876,
+      "first_eigen_bracket_kn": "[500.0, 525.0]",
+      "determinant_sign_changed_in_same_bracket": false,
+      "negative_eigenvalues_at_upper_step": 2,
+      "first_eigen_mode_m": 1,
+      "first_eigen_mode_n": 2,
+      "appendix_b_forced_mode_m": 1,
+      "appendix_b_forced_mode_n": 1,
+      "concrete_states_lower": "{\"U\": 288}",
+      "concrete_states_upper": "{\"U\": 288}"
+    },
+    {
+      "case": 2,
+      "nguyen_table_5_2_kn": 430,
+      "diagnostic_first_eigen_pcr_kn": 516.1051904018738,
+      "relative_error_vs_nguyen": 0.20024462884156688,
+      "legacy_w_only_pcr_kn": 515.8693840526247,
+      "boundary_relative_change": 0.00045689590733518026,
+      "first_eigen_bracket_kn": "[500.0, 525.0]",
+      "determinant_sign_changed_in_same_bracket": true,
+      "negative_eigenvalues_at_upper_step": 1,
+      "first_eigen_mode_m": 1,
+      "first_eigen_mode_n": 2,
+      "appendix_b_forced_mode_m": 1,
+      "appendix_b_forced_mode_n": 1,
+      "concrete_states_lower": "{\"U\": 288}",
+      "concrete_states_upper": "{\"U\": 288}"
+    },
+    {
+      "case": 3,
+      "nguyen_table_5_2_kn": 461,
+      "diagnostic_first_eigen_pcr_kn": 448.0489837336014,
+      "relative_error_vs_nguyen": -0.028093310773098908,
+      "legacy_w_only_pcr_kn": 447.88639739050154,
+      "boundary_relative_change": 0.0003628762680031663,
+      "first_eigen_bracket_kn": "[425.0, 450.0]",
+      "determinant_sign_changed_in_same_bracket": true,
+      "negative_eigenvalues_at_upper_step": 1,
+      "first_eigen_mode_m": 1,
+      "first_eigen_mode_n": 2,
+      "appendix_b_forced_mode_m": 1,
+      "appendix_b_forced_mode_n": 1,
+      "concrete_states_lower": "{\"U\": 288}",
+      "concrete_states_upper": "{\"U\": 288}"
+    },
+    {
+      "case": 14,
+      "nguyen_table_5_2_kn": 624,
+      "diagnostic_first_eigen_pcr_kn": 632.8984796584707,
+      "relative_error_vs_nguyen": 0.014260384068062027,
+      "legacy_w_only_pcr_kn": 632.7868429168285,
+      "boundary_relative_change": 0.0001763896505209541,
+      "first_eigen_bracket_kn": "[625.0, 650.0]",
+      "determinant_sign_changed_in_same_bracket": false,
+      "negative_eigenvalues_at_upper_step": 2,
+      "first_eigen_mode_m": 1,
+      "first_eigen_mode_n": 2,
+      "appendix_b_forced_mode_m": 1,
+      "appendix_b_forced_mode_n": 1,
+      "concrete_states_lower": "{\"U\": 288}",
+      "concrete_states_upper": "{\"U\": 288}"
+    },
+    {
+      "case": 17,
+      "nguyen_table_5_2_kn": 313,
+      "diagnostic_first_eigen_pcr_kn": 250.23984533170608,
+      "relative_error_vs_nguyen": -0.2005116762565301,
+      "legacy_w_only_pcr_kn": 250.0761882706026,
+      "boundary_relative_change": 0.0006540008082508067,
+      "first_eigen_bracket_kn": "[250.0, 275.0]",
+      "determinant_sign_changed_in_same_bracket": false,
+      "negative_eigenvalues_at_upper_step": 2,
+      "first_eigen_mode_m": 1,
+      "first_eigen_mode_n": 2,
+      "appendix_b_forced_mode_m": 1,
+      "appendix_b_forced_mode_n": 1,
+      "concrete_states_lower": "{\"U\": 288}",
+      "concrete_states_upper": "{\"U\": 288}"
+    }
+  ],
+  "source_determinant_missed_first_crossing_cases": [
+    1,
+    14,
+    17
+  ],
+  "reinforcement_ratio_correction": {
+    "source": "Table 5.1 p is nominal total steel ratio percent",
+    "R22_mapping": "p assigned independently to x and y systems, doubling total steel",
+    "R23_mapping": "p/2 per orthogonal direction, then divided by physical layers",
+    "case14_R22_doubled_mapping_pcr_kn": 675.1635426518196,
+    "case14_R23_corrected_mapping_pcr_kn": 632.8984796584707
+  },
+  "boundary_audit": {
+    "R22_out_of_plane_fixed_dofs": 24,
+    "exact_Hermite_trace_fixed_dofs": 52,
+    "missing_trace_dofs": 28,
+    "R22_full_free_dofs": 223,
+    "exact_trace_full_free_dofs": 195,
+    "selected_case_max_abs_pcr_change": 0.0006540008082508067,
+    "elastic_4x8_exact_pcr_kn": 901.0211093843166,
+    "elastic_4x8_w_only_pcr_kn": 899.4936108221381,
+    "classical_pcr_kn": 900.786185738972
+  },
+  "R22_failure_relation": {
+    "panel_2": {
+      "r22_failed_attempt_start_kn": 259.541039,
+      "chapter4_first_eigen_diagnostic_kn": 516.1051904018738,
+      "ratio": 0.5028839930826973
+    },
+    "panel_3": {
+      "r22_failed_attempt_start_kn": 145.172875,
+      "chapter4_first_eigen_diagnostic_kn": 448.0489837336014,
+      "ratio": 0.32401116902502813
+    }
+  },
+  "source_evidence_gaps": [
+    "Original RECAP load-increment deck is absent; determinant sign may miss an even number of eigenvalue crossings inside a supplied load interval.",
+    "Original out-of-plane id_stab boundary flag deck is absent; only the continuum statement of four simply-supported edges is available.",
+    "Section 4.4 says random PRT, Appendix B assigns uniform 100 to active nodal-w equations, while published panels 17-24 use two half-waves.",
+    "Exact RECAP emod4/estore scratch-state path and original run files are absent; current Ch.3-to-Ch.4 handoff leaves approximately +20% and -20% selected-case discrepancies.",
+    "Nguyen Chapter 5 reports about one half-wave for panels 1-16 and two half-waves for panels 17-24; the selected current first eigenmodes are all two-half-wave while the Appendix-B uniform RHS modes are all one-half-wave."
+  ],
+  "gates": {
+    "CHAPTER4_NUMERICAL_COMPONENT_GATE": "PARTIAL_PASS",
+    "CHAPTER4_EXACT_SOURCE_REPRODUCTION_GATE": "OPEN",
+    "CHAPTER4_AS_CHAPTER6_INITIALIZER": "NOT_AUTHORIZED",
+    "READY_FOR_CHAPTER6_SWARTZ24_BATCH": "NO"
+  },
+  "next_unique_task": "Audit and reconstruct the source RECAP stab_conc/emod4/estore-to-STABILITY scratch handoff and identify the missing source run inputs; do not resume Chapter 6 batch calculation.",
+  "tests": {
+    "collected": 88,
+    "passed": 88,
+    "group1": 73,
+    "group2_R19": 3,
+    "group3_R20": 1,
+    "group4_R23": 11,
+    "compileall": "PASS"
+  },
+  "hashes": {
+    "chapter4.py": "6ddf633fdebfcb9d8aa05f7c56920c97fd10f1f5bc18bd55e02e1e881483d5cf",
+    "swartz.py": "1ec0a56c3cafa8dfe6f35c84f10afb2d9886b756863541708aff55104a4b6c58",
+    "test_r23_chapter4_source_path.py": "0ca333b0edbeb9c006fe86021162657c8de82a7b13dc6df8e06cbad2d0f20366"
+  }
+}

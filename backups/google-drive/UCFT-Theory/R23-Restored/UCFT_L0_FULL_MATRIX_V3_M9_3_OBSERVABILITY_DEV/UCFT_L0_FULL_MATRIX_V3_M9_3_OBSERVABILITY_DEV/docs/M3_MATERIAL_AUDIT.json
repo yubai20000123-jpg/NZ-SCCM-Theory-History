@@ -1,0 +1,202 @@
+{
+  "milestone": "M3",
+  "path_peak_nu_or_rho_outputs_created": false,
+  "physical_tangent_regularization_embedded": false,
+  "registered_plugin_ids": [
+    "steel_shell",
+    "uhpc_core"
+  ],
+  "resolved_model_ids": {
+    "steel_shell": "steel_ideal_plastic_v1",
+    "uhpc_core": "uhpc_spectral_uniaxial_v1"
+  },
+  "status": "PASS",
+  "steel": {
+    "checks": {
+      "elastic_compression": {
+        "events": [],
+        "strain": [
+          -0.001
+        ],
+        "stress": [
+          -206.0
+        ],
+        "tangent": [
+          [
+            206000.0
+          ]
+        ],
+        "tangent_fd_pass": true,
+        "tangent_max_abs_error": 8.509232429787517e-06,
+        "tangent_max_rel_error": 4.1306953542657846e-11
+      },
+      "elastic_tension": {
+        "events": [],
+        "strain": [
+          0.001
+        ],
+        "stress": [
+          206.0
+        ],
+        "tangent": [
+          [
+            206000.0
+          ]
+        ],
+        "tangent_fd_pass": true,
+        "tangent_max_abs_error": 8.509232429787517e-06,
+        "tangent_max_rel_error": 4.1306953542657846e-11
+      },
+      "plastic_compression": {
+        "events": [
+          "steel_yielded_compression"
+        ],
+        "strain": [
+          -0.003
+        ],
+        "stress": [
+          -355.0
+        ],
+        "tangent": [
+          [
+            0.0
+          ]
+        ],
+        "tangent_fd_pass": true,
+        "tangent_max_abs_error": 0.0,
+        "tangent_max_rel_error": 0.0
+      },
+      "plastic_tension": {
+        "events": [
+          "steel_yielded_tension"
+        ],
+        "strain": [
+          0.003
+        ],
+        "stress": [
+          355.0
+        ],
+        "tangent": [
+          [
+            0.0
+          ]
+        ],
+        "tangent_fd_pass": true,
+        "tangent_max_abs_error": 0.0,
+        "tangent_max_rel_error": 0.0
+      }
+    },
+    "max_physical_stress_cap_error": 0.0,
+    "max_tangent_fd_abs_error": 8.509232429787517e-06,
+    "max_tangent_fd_rel_error": 4.1306953542657846e-11
+  },
+  "transactional_state": {
+    "commit_matches_trial": true,
+    "first_trial_valid": true,
+    "rejected_trial_did_not_pollute": true,
+    "rollback_preserved_committed": true,
+    "trial_did_not_mutate_committed": true
+  },
+  "uhpc": {
+    "checks": {
+      "distinct_compression": {
+        "closure_iterations": 3,
+        "closure_residual_inf": 1.4175327578413999e-12,
+        "energy_gradient_max_abs_error": 7.896758802417025e-10,
+        "events": [],
+        "strain": [
+          -0.0012,
+          -0.0004,
+          0.0003
+        ],
+        "stress": [
+          -57.662773640761195,
+          -28.85387260389325,
+          5.401668944412741
+        ],
+        "tangent_fd_pass": true,
+        "tangent_max_abs_error": 6.30246349828667e-05,
+        "tangent_max_asymmetry": 9.094947017729282e-13,
+        "tangent_max_rel_error": 2.566000301373691e-06,
+        "valid": true
+      },
+      "mixed_tension_compression": {
+        "closure_iterations": 3,
+        "closure_residual_inf": 7.243983191074221e-12,
+        "energy_gradient_max_abs_error": 1.1346898531883198e-08,
+        "events": [
+          "uhpc_mixed_tension_compression"
+        ],
+        "strain": [
+          0.0003,
+          -0.0008,
+          0.00025
+        ],
+        "stress": [
+          3.5539572015487435,
+          -33.98944257159845,
+          4.2662954287667265
+        ],
+        "tangent_fd_pass": true,
+        "tangent_max_abs_error": 3.8036036130506545e-05,
+        "tangent_max_asymmetry": 0.0,
+        "tangent_max_rel_error": 4.937931684901233e-08,
+        "valid": true
+      },
+      "repeated_compression": {
+        "closure_iterations": 3,
+        "closure_residual_inf": 1.5631940186722204e-13,
+        "energy_gradient_max_abs_error": 7.977263294378645e-11,
+        "events": [
+          "uhpc_repeated_principal_strain"
+        ],
+        "strain": [
+          -0.0007,
+          -0.0007,
+          0.0
+        ],
+        "stress": [
+          -37.89111846708509,
+          -37.89111846708509,
+          -0.0
+        ],
+        "tangent_fd_pass": true,
+        "tangent_max_abs_error": 5.089350452180952e-05,
+        "tangent_max_asymmetry": 0.0,
+        "tangent_max_rel_error": 2.7390319181608885e-09,
+        "valid": true
+      },
+      "repeated_tension": {
+        "closure_iterations": 3,
+        "closure_residual_inf": 1.3589129821411916e-13,
+        "energy_gradient_max_abs_error": 2.835695589453735e-08,
+        "events": [
+          "uhpc_repeated_principal_strain"
+        ],
+        "strain": [
+          0.00025,
+          0.00025,
+          0.0
+        ],
+        "stress": [
+          5.3674135568031325,
+          5.3674135568031325,
+          0.0
+        ],
+        "tangent_fd_pass": true,
+        "tangent_max_abs_error": 8.88526119524613e-06,
+        "tangent_max_asymmetry": 0.0,
+        "tangent_max_rel_error": 1.570318514194209e-08,
+        "valid": true
+      }
+    },
+    "max_energy_gradient_abs_error": 2.835695589453735e-08,
+    "max_plane_stress_closure_residual_inf": 7.243983191074221e-12,
+    "max_tangent_asymmetry": 9.094947017729282e-13,
+    "max_tangent_fd_abs_error": 6.30246349828667e-05,
+    "max_tangent_fd_rel_error": 2.566000301373691e-06,
+    "zero_origin_centered_fd_applicable": false,
+    "zero_origin_elastic_tangent_abs_error": 0.0,
+    "zero_origin_note": "The exact origin uses the locked elastic-limit tangent. A centered finite difference is not a valid differentiability test when the supplied tension and compression scalar curves have unequal one-sided slopes."
+  }
+}

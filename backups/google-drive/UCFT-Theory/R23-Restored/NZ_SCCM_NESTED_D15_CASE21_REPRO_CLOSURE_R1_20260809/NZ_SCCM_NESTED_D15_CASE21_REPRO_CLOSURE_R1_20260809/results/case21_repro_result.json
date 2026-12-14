@@ -1,0 +1,106 @@
+{
+  "scan": [
+    {
+      "D": 0.7075,
+      "q": 0.002196483479843339,
+      "Pc_kN": 316.5699716417221,
+      "Ps_kN": 25.7682823410425,
+      "P_kN": 342.33825398276457,
+      "Rc": 4.348772252662316,
+      "Rs": -4.348772256899035,
+      "R": -4.236718531558381e-09,
+      "Snnz": 4345,
+      "sec": 18.285989348
+    },
+    {
+      "D": 0.70775,
+      "q": 0.002197276249010838,
+      "Pc_kN": 316.5609868693083,
+      "Ps_kN": 25.777347183657334,
+      "P_kN": 342.33833405296565,
+      "Rc": 4.351003291202268,
+      "Rs": -4.351003294678255,
+      "R": -3.4759866096578662e-09,
+      "Snnz": 4345,
+      "sec": 17.041674933
+    },
+    {
+      "D": 0.708,
+      "q": 0.0021980693661297103,
+      "Pc_kN": 316.5519402851274,
+      "Ps_kN": 25.786411927658357,
+      "P_kN": 342.33835221278576,
+      "Rc": 4.3532350612162976,
+      "Rs": -4.353235062969578,
+      "R": -1.7532801876996018e-09,
+      "Snnz": 4345,
+      "sec": 18.711801576
+    },
+    {
+      "D": 0.7085,
+      "q": 0.002199656640878181,
+      "Pc_kN": 316.53366194779665,
+      "Ps_kN": 25.80454112035931,
+      "P_kN": 342.33820306815596,
+      "Rc": 4.357700794149132,
+      "Rs": -4.357700789654768,
+      "R": 4.4943639920802525e-09,
+      "Snnz": 4345,
+      "sec": 16.880013536
+    }
+  ],
+  "peak": {
+    "D": 0.7079484365974951,
+    "q": 0.002197905754608218,
+    "Pc_kN": 316.55381122079257,
+    "Ps_kN": 25.784542299511205,
+    "P_kN": 342.33835352030377,
+    "Rc": 4.352774692981031,
+    "Rs": -4.352774693059813,
+    "R": -7.878231400582081e-11,
+    "Snnz": 4345,
+    "sec": 17.978067072,
+    "A_u_mm": 2.681445020622026,
+    "A_total_mm": 5.731445020622027,
+    "epsbar": 0.0014796122324887645,
+    "error_vs_exp_pct": -7.05226644467134,
+    "quadratic_coefficients": [
+      -494.57138540552324,
+      700.2620781673947,
+      94.46363180418483
+    ],
+    "limit_method": "Rq=0 at each D + local quadratic dP/dD=0 (equivalent to L=0 on smooth branch)"
+  },
+  "identity": {
+    "N": 60,
+    "TOL": 1e-06,
+    "expected_mask_calls": 2021,
+    "mask_metadata": {
+      "artifact": "Case21_local_step_masks.bin",
+      "identity": "CASE21_LOCAL_FIXED_SUPPORT_MASK",
+      "scope": "Case21 local regression only; not Swartz24 common production policy",
+      "N": 60,
+      "TOL": 1e-06,
+      "reference_D": 0.71,
+      "reference_q": 0.00220821,
+      "expected_mask_calls": 2021,
+      "hashes": {
+        "Case21_local_step_masks.bin": "39642fca993c7bbec2a07c9179e9bdfa41a964d19b22849949455f3202ecf4b3",
+        "ug.txt": "5e7ceb33abe87112743ff676f6cca2f0fc5721a3b4af9191d64403e1f46471b2",
+        "Cg.txt": "2d11fc20d9f25ae8b15aaea11c6384e5665ecb8374399279d0fe27171462708d",
+        "Tg.txt": "d2046220bc66092c372b57ee59010001249ce7d360716fb5624dca81ab03252a",
+        "original_eval_stepmask.cpp": "33eb45bfee5e6fb157f06add1f45fa07b3ec007e3244e8b48c85866aa85b3ce2",
+        "original_gen_state.py": "f3d2f5c6de7e6ce0b396f551201e5d68c26a1f89ca275ced33bfb911eb96048a"
+      },
+      "note": "R1 strict runtime additionally enforces PRUNE_CALL == mask size. N/TOL/hash preflight is enforced by run_case21_regression.py."
+    },
+    "hashes": {
+      "ug.txt": "5e7ceb33abe87112743ff676f6cca2f0fc5721a3b4af9191d64403e1f46471b2",
+      "Cg.txt": "2d11fc20d9f25ae8b15aaea11c6384e5665ecb8374399279d0fe27171462708d",
+      "Tg.txt": "d2046220bc66092c372b57ee59010001249ce7d360716fb5624dca81ab03252a",
+      "Case21_local_step_masks.bin": "39642fca993c7bbec2a07c9179e9bdfa41a964d19b22849949455f3202ecf4b3",
+      "gen_state_portable.py": "b852274a5cd2c19e3799446b14e05cdc060cdbb782a5da3d030b106d73b10cf8",
+      "eval_stepmask_strict.cpp": "8dcf1080f4f83364c35c53cffa80507fd727fe2f56e43ea3d5403d03f2da0a78"
+    }
+  }
+}

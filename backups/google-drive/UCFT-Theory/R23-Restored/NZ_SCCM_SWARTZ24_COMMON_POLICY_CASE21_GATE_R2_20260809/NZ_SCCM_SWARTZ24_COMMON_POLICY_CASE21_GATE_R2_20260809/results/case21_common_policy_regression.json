@@ -1,0 +1,33 @@
+{
+  "identity": "CASE21_COMMON_POLICY_REGRESSION_R2",
+  "policy": "SWARTZ24_COMMON_STATE_INDEPENDENT_PTDC_SUPPORT_POLICY_R2",
+  "N": 60,
+  "TOL": 1e-6,
+  "formal_spatial_quadrature": 0,
+  "root_points": [
+    {"D": 0.704, "q": 0.0021899714067560106, "P_kN": 342.1006787622215, "R_total": -1.257068396043337e-7},
+    {"D": 0.7054003270122192, "q": 0.002194466440108203, "P_kN": 342.1020400522348, "R_total": -1.0390963289808042e-7},
+    {"D": 0.706, "q": 0.0021963985319015016, "P_kN": 342.1017902165226, "R_total": -9.505842601953418e-8}
+  ],
+  "quadratic_peak_D": 0.7054001656218455,
+  "adopted_D_u": 0.7054003270122192,
+  "adopted_q_u": 0.002194466440108203,
+  "A_u_mm": 2.6772490569320073,
+  "A0_plus_Au_mm": 5.727249056932007,
+  "mean_axial_strain": 0.001474286683455538,
+  "Pc_kN": 316.4108405084275,
+  "Ps_kN": 25.69119954380731,
+  "Pu_kN": 342.1020400522348,
+  "R_total": -1.0390963289808042e-7,
+  "experimental_Pf_kN": 368.3127497435694,
+  "error_vs_experiment_pct": -7.116427468118669,
+  "comparison": {
+    "legacy_original_zip_Pu_kN": 342.10774,
+    "delta_vs_legacy_kN": -0.005699947765174462,
+    "R1_case21_local_mask_Pu_kN": 342.33835352,
+    "delta_vs_R1_local_mask_kN": -0.23631346776520192,
+    "old_independent_physical_operator_quadrature_kN": 342.32988,
+    "delta_vs_old_physical_operator_audit_kN": -0.22783994776519134
+  },
+  "interpretation": "The common topological support policy returns almost exactly to the legacy 342.10774 kN level. The R1 342.33835 kN value is therefore not the stable common-support target; it is retained as a Case21-local-mask result. The remaining ~0.067% gap to the old direct physical-operator audit belongs to the N60 material representation / convergence layer, not the common support topology."
+}
