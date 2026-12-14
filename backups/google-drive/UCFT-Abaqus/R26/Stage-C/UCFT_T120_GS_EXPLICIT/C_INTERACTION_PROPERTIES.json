@@ -1,0 +1,44 @@
+{
+  "CLEAN_HARD_FRIC_MU04": {
+    "normal_behavior": {
+      "allowSeparation": 1, 
+      "constraintEnforcementMethod": "DEFAULT", 
+      "contactStiffness": 0.0, 
+      "pressureOverclosure": "HARD"
+    }, 
+    "object_type": "ContactProperty", 
+    "repr": "({'category': MECHANICAL, 'cohesiveBehavior': 'unknown', 'damage': 'unknown', 'damping': 'unknown', 'electricalConductance': 'unknown', 'fractureCriterion': 'unknown', 'geometricProperties': 'unknown', 'heatGeneration': 'unknown', 'name': 'CLEAN_HARD_FRIC_MU04', 'normalBehavior': 'NormalBehavior object', 'radiation': 'unknown', 'tangentialBehavior': 'ContactTangentialBehavior object', 'thermalConductance': 'unknown', 'type': CONTACT})", 
+    "tangential_behavior": {
+      "directionality": "ISOTROPIC", 
+      "formulation": "PENALTY", 
+      "fraction": 0.005, 
+      "maximumElasticSlip": "FRACTION", 
+      "table": [
+        [
+          0.4
+        ]
+      ]
+    }
+  }, 
+  "PIN_HARD_MU050": {
+    "normal_behavior": {
+      "allowSeparation": 1, 
+      "constraintEnforcementMethod": "DEFAULT", 
+      "contactStiffness": 0.0, 
+      "pressureOverclosure": "HARD"
+    }, 
+    "object_type": "ContactProperty", 
+    "repr": "({'category': MECHANICAL, 'cohesiveBehavior': 'unknown', 'damage': 'unknown', 'damping': 'unknown', 'electricalConductance': 'unknown', 'fractureCriterion': 'unknown', 'geometricProperties': 'unknown', 'heatGeneration': 'unknown', 'name': 'PIN_HARD_MU050', 'normalBehavior': 'NormalBehavior object', 'radiation': 'unknown', 'tangentialBehavior': 'ContactTangentialBehavior object', 'thermalConductance': 'unknown', 'type': CONTACT})", 
+    "tangential_behavior": {
+      "directionality": "ISOTROPIC", 
+      "formulation": "PENALTY", 
+      "fraction": 0.005, 
+      "maximumElasticSlip": "FRACTION", 
+      "table": [
+        [
+          0.05
+        ]
+      ]
+    }
+  }
+}

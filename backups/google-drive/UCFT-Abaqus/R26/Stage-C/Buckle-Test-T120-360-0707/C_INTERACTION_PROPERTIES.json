@@ -1,0 +1,34 @@
+{
+  "IntProp-1": {
+    "normal_behavior": {
+      "allowSeparation": 1, 
+      "constraintEnforcementMethod": "DEFAULT", 
+      "contactStiffness": 0.0, 
+      "pressureOverclosure": "HARD"
+    }, 
+    "object_type": "ContactProperty", 
+    "repr": "({'category': MECHANICAL, 'cohesiveBehavior': 'unknown', 'damage': 'unknown', 'damping': 'unknown', 'electricalConductance': 'unknown', 'fractureCriterion': 'unknown', 'geometricProperties': 'unknown', 'heatGeneration': 'unknown', 'name': 'IntProp-1', 'normalBehavior': 'NormalBehavior object', 'radiation': 'unknown', 'tangentialBehavior': 'unknown', 'thermalConductance': 'unknown', 'type': CONTACT})", 
+    "tangential_behavior": {}
+  }, 
+  "IntProp-2": {
+    "normal_behavior": {
+      "allowSeparation": 1, 
+      "constraintEnforcementMethod": "DEFAULT", 
+      "contactStiffness": 0.0, 
+      "pressureOverclosure": "HARD"
+    }, 
+    "object_type": "ContactProperty", 
+    "repr": "({'category': MECHANICAL, 'cohesiveBehavior': 'unknown', 'damage': 'unknown', 'damping': 'unknown', 'electricalConductance': 'unknown', 'fractureCriterion': 'unknown', 'geometricProperties': 'unknown', 'heatGeneration': 'unknown', 'name': 'IntProp-2', 'normalBehavior': 'NormalBehavior object', 'radiation': 'unknown', 'tangentialBehavior': 'ContactTangentialBehavior object', 'thermalConductance': 'unknown', 'type': CONTACT})", 
+    "tangential_behavior": {
+      "directionality": "ISOTROPIC", 
+      "formulation": "PENALTY", 
+      "fraction": 0.005, 
+      "maximumElasticSlip": "FRACTION", 
+      "table": [
+        [
+          0.4
+        ]
+      ]
+    }
+  }
+}
