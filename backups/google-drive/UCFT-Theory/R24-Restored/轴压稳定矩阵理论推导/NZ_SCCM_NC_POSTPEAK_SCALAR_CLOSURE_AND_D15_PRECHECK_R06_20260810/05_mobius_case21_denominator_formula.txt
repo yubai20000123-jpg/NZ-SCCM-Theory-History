@@ -1,0 +1,9 @@
+Delta_M = 1-I1+I2 = A0 + A1*zeta + A2*zeta^2
+
+A0 = -D**2*nu - D*M*nu*s*t + D*M*nu*s + D*M*s*t - D*M*t - D*nu + D + 2*M*s*t - M*s - M*t + 1
+
+A1 = B*D*nu*r - B*D*r - B*M*r*s - B*M*r*t + 2*B*M*r - 2*B*r
+
+A2 = B**2*s + B**2*t - B**2
+
+with r=sqrt(s*t), s=sin^2 X, t=sin^2 Y.

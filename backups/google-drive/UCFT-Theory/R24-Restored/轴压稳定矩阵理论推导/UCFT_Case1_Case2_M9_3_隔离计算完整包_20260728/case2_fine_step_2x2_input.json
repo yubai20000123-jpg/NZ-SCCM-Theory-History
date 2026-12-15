@@ -1,0 +1,158 @@
+{
+  "schema_version": "3.0",
+  "units": {
+    "length": "mm",
+    "stress": "MPa",
+    "force": "N"
+  },
+  "materials": {
+    "uhpc_core": {
+      "material_model_id": "uhpc_spectral_uniaxial_v1",
+      "parameters": {
+        "elastic_modulus": 43400.0,
+        "poisson_ratio": 0.2,
+        "compressive_strength": 141.1,
+        "compressive_peak_strain": 0.0035,
+        "tensile_strength": 4.513133983249735,
+        "tensile_peak_strain": 0.001,
+        "tensile_shape": 0.4418
+      }
+    },
+    "steel_shell": {
+      "material_model_id": "steel_ideal_plastic_v1",
+      "parameters": {
+        "elastic_modulus": 206000.0,
+        "yield_strength": 355.0,
+        "poisson_ratio": 0.3
+      }
+    }
+  },
+  "basis": {
+    "inplane_ritz_level": 1,
+    "global_modes": [
+      [
+        1,
+        1
+      ]
+    ]
+  },
+  "integration": {
+    "inplane_order": 2,
+    "through_thickness_order": 2
+  },
+  "continuation": {
+    "initial_step": 7.5e-05,
+    "minimum_step": 1e-07,
+    "maximum_step": 0.000125,
+    "residual_tolerance": 1e-07,
+    "newton_max_iterations": 25,
+    "postpeak_minimum_points": 0,
+    "maximum_load_parameter": 0.0035,
+    "maximum_steps": 50,
+    "arc_length_lambda_scale": 7.5e-05,
+    "arc_length_initial_radius": 0.05,
+    "peak_slope_fraction": 0.001,
+    "jacobian_mode": "analytic",
+    "peak_refinement_tolerance": 2e-07,
+    "peak_force_relative_tolerance": 1e-09,
+    "peak_refinement_max_iterations": 5,
+    "force_energy_relative_tolerance": 1e-09,
+    "force_energy_absolute_tolerance": 1e-06
+  },
+  "layer1": {
+    "enabled": false
+  },
+  "geometry": {
+    "axial_length": 1600.0,
+    "width": 1600.0,
+    "core_thickness": 42.0,
+    "core_material_model_id": "uhpc_core",
+    "shells": {
+      "plus": {
+        "partition": {
+          "mode": "subplate_widths",
+          "subplate_widths": [
+            80.0,
+            360.0,
+            360.0,
+            360.0,
+            360.0,
+            80.0
+          ]
+        },
+        "thicknesses": 4.0,
+        "material_model_ids": "steel_shell",
+        "initial_imperfections": [
+          0.2,
+          0.225,
+          0.225,
+          0.225,
+          0.225,
+          0.2
+        ],
+        "half_wave_candidates": [
+          20,
+          4,
+          4,
+          4,
+          4,
+          20
+        ]
+      },
+      "minus": {
+        "partition": {
+          "mode": "subplate_widths",
+          "subplate_widths": [
+            80.0,
+            360.0,
+            360.0,
+            360.0,
+            360.0,
+            80.0
+          ]
+        },
+        "thicknesses": 4.0,
+        "material_model_ids": "steel_shell",
+        "initial_imperfections": [
+          0.2,
+          0.225,
+          0.225,
+          0.225,
+          0.225,
+          0.2
+        ],
+        "half_wave_candidates": [
+          20,
+          4,
+          4,
+          4,
+          4,
+          20
+        ]
+      }
+    }
+  },
+  "imperfections": {
+    "global_mode_amplitudes": [
+      4.0
+    ],
+    "local_mode_half_waves": {
+      "plus": [
+        20,
+        4,
+        4,
+        4,
+        4,
+        20
+      ],
+      "minus": [
+        20,
+        4,
+        4,
+        4,
+        4,
+        20
+      ]
+    }
+  }
+}

@@ -1,0 +1,1 @@
+G19 full-domain certificate. G18 q4/q6 fail due extrapolation. A one-parameter conservative NC current target passes the strength-domain gate; the remaining blocker is only the scalar cracking-axis polynomial surrogate.

@@ -1,0 +1,176 @@
+{
+  "milestone": "M9",
+  "implementation_status": "PASS",
+  "numerical_gate": "PASS_WITH_RECORDED_WARNINGS",
+  "m10_authorized": false,
+  "formal_audit_case": {
+    "Nu_N": 4112611.1774738478,
+    "Nu_MN": 4.112611177473847,
+    "lambda_u": 0.0037998812917471184,
+    "left_slope_N": 1121870.3981270317,
+    "right_slope_N": -1093875.0252441312,
+    "peak_refined": true,
+    "force_energy_all_points_pass": true,
+    "force_energy_max_absolute_error_N": 0.0,
+    "force_energy_max_relative_error": 0.0,
+    "scope_note": "Deterministic M9 audit case only; this is not Case-1 or Case-2 capacity."
+  },
+  "output_contract": {
+    "json_csv": "PASS",
+    "unique_Nu": "PASS",
+    "per_subplate_rho": "PASS_POSTPROCESS_ONLY",
+    "force_energy_pointwise": "PASS",
+    "excel_transparent_audit": "PASS"
+  },
+  "exports": {
+    "summary_json": "results/m9_audit/summary.json",
+    "path_csv": "results/m9_audit/path.csv",
+    "subplates_csv": "results/m9_audit/subplates.csv",
+    "rho_csv": "results/m9_audit/rho.csv",
+    "force_energy_csv": "results/m9_audit/force_energy.csv",
+    "dofs_csv": "results/m9_audit/dofs.csv",
+    "peak_core_states_csv": "results/m9_audit/peak_core_states.csv",
+    "peak_shell_states_csv": "results/m9_audit/peak_shell_states.csv"
+  },
+  "excel_workbook": "results/m9_audit/M9_TRANSPARENT_AUDIT.xlsx",
+  "convergence_csv": "results/m9_audit/convergence.csv",
+  "convergence": {
+    "ritz": {
+      "status": "PASS",
+      "fine_pair_relative_change": 2.264552943192503e-16
+    },
+    "integration": {
+      "status": "PASS_FINE_PAIR_WITH_COARSE_ORDER_WARNING",
+      "z3_to_z4_relative_change": 0.000858585426568962,
+      "z2_to_z3_relative_change": 0.05680927379470776
+    },
+    "step": {
+      "status": "PASS_FINE_PAIR_WITH_COARSE_BRANCH_SENSITIVITY",
+      "scale_095_to_090_relative_change": 4.9317526771764976e-09,
+      "scale_1_to_095_relative_change": 0.038046608572831486
+    },
+    "imperfection_to_zero": {
+      "status": "CHECK_EXECUTED_NOT_YET_ASYMPTOTIC",
+      "scale_1_to_08_relative_change": 0.0040005872562273856,
+      "scale_08_to_06_relative_change": 0.005900388380086264
+    }
+  },
+  "warnings": [
+    "Through-thickness order z2 is not converged relative to z3/z4.",
+    "The coarse step scale 1.0 selects a different branch/path neighborhood than scales 0.95 and 0.90.",
+    "The available imperfection-reduction sequence is not yet asymptotic and is nonmonotonic.",
+    "M10 remains blocked until the open convergence warnings are resolved or explicitly accepted."
+  ],
+  "records": [
+    {
+      "family": "ritz",
+      "level": "Level-1",
+      "Nu_N": "4112611.1774738478",
+      "lambda_u": "0.0037998812917471184",
+      "relative_change": "",
+      "status": "PASS_BASE",
+      "elapsed_seconds": "",
+      "note": "Production audit baseline."
+    },
+    {
+      "family": "ritz",
+      "level": "Level-2",
+      "Nu_N": "4112611.177473847",
+      "lambda_u": "0.0037998812917471184",
+      "relative_change": "2.264552943192503e-16",
+      "status": "PASS",
+      "elapsed_seconds": "2.94",
+      "note": "Level-1 to Level-2 result is numerically unchanged."
+    },
+    {
+      "family": "integration",
+      "level": "Gauss-xy2-z2",
+      "Nu_N": "4112611.1774738478",
+      "lambda_u": "0.0037998812917471184",
+      "relative_change": "",
+      "status": "COARSE_REFERENCE",
+      "elapsed_seconds": "",
+      "note": "Coarse through-thickness quadrature; not accepted as converged reference."
+    },
+    {
+      "family": "integration",
+      "level": "Gauss-xy2-z3",
+      "Nu_N": "3891535.851787718",
+      "lambda_u": "0.002928612524224981",
+      "relative_change": "0.05680927379470776",
+      "status": "INTERMEDIATE",
+      "elapsed_seconds": "10.54",
+      "note": "Large change from z2 exposes coarse z2 bias."
+    },
+    {
+      "family": "integration",
+      "level": "Gauss-xy2-z4",
+      "Nu_N": "3888197.502076813",
+      "lambda_u": "0.0029156509826187456",
+      "relative_change": "0.000858585426568962",
+      "status": "PASS_FINE_PAIR",
+      "elapsed_seconds": "23.1242",
+      "note": "z3 to z4 relative change is 8.586e-4."
+    },
+    {
+      "family": "step",
+      "level": "scale-1",
+      "Nu_N": "4112611.1774738478",
+      "lambda_u": "0.0037998812917471184",
+      "relative_change": "",
+      "status": "COARSE_REFERENCE",
+      "elapsed_seconds": "",
+      "note": "Baseline path step."
+    },
+    {
+      "family": "step",
+      "level": "scale-0.95",
+      "Nu_N": "3961875.260233364",
+      "lambda_u": "0.0030526459729624932",
+      "relative_change": "0.038046608572831486",
+      "status": "FINE_REFERENCE",
+      "elapsed_seconds": "12.43",
+      "note": "Smaller step selected a different equilibrium branch/path neighborhood."
+    },
+    {
+      "family": "step",
+      "level": "scale-0.9",
+      "Nu_N": "3961875.2406943752",
+      "lambda_u": "0.003052625591993746",
+      "relative_change": "4.9317526771764976e-09",
+      "status": "PASS_FINE_PAIR_WITH_COARSE_BRANCH_SENSITIVITY",
+      "elapsed_seconds": "20.73",
+      "note": "0.95 and 0.90 scales agree; scale-1 branch sensitivity remains recorded."
+    },
+    {
+      "family": "imperfection_to_zero",
+      "level": "scale-1",
+      "Nu_N": "4112611.1774738478",
+      "lambda_u": "0.0037998812917471184",
+      "relative_change": "",
+      "status": "REFERENCE",
+      "elapsed_seconds": "",
+      "note": "Original imperfection amplitudes."
+    },
+    {
+      "family": "imperfection_to_zero",
+      "level": "scale-0.8",
+      "Nu_N": "4129130.122822516",
+      "lambda_u": "0.003785099550499537",
+      "relative_change": "0.0040005872562273856",
+      "status": "CHECK_POINT",
+      "elapsed_seconds": "2.27",
+      "note": "Reduced imperfection; path response is not monotonic."
+    },
+    {
+      "family": "imperfection_to_zero",
+      "level": "scale-0.6",
+      "Nu_N": "4104909.562140756",
+      "lambda_u": "0.0032276269410125096",
+      "relative_change": "0.005900388380086264",
+      "status": "CHECK_EXECUTED_NOT_YET_ASYMPTOTIC",
+      "elapsed_seconds": "11.08",
+      "note": "Sequence has not yet demonstrated an asymptotic zero-imperfection limit."
+    }
+  ]
+}

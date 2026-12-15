@@ -1,0 +1,57 @@
+{
+  "stage": "G18",
+  "identity": "LOW_PARAMETER_STRENGTH_ENVELOPE_PLUS_STRUCTURED_CURRENT_MAP_AND_CONSISTENT_TANGENT",
+  "NC": {
+    "CC_conservative_ellipse_alpha": 1.1843158623045873,
+    "CC_control_ratio_minor_over_major": 0.6877859381664605,
+    "CC_min_source_minus_model": 2.220446049250313e-16,
+    "TC_conservative_cubic": "c+tau^3=1",
+    "TC_min_source_minus_model": 1.279964500566777e-05,
+    "TT_conservative_superellipse_power": 8,
+    "interaction_q4_coefficients": 18,
+    "interaction_q4_RMS_fraction_fc": 0.014589831180494837,
+    "interaction_q4_P95_fraction_fc": 0.039587790067522256,
+    "interaction_q4_max_fraction_fc": 0.0515343174330235,
+    "interaction_q6_coefficients": 32,
+    "interaction_q6_RMS_fraction_fc": 0.010200141669861468
+  },
+  "UHPC": {
+    "fc_MPa": 141.1,
+    "Ec_MPa": 43400.0,
+    "eps_c0": 0.0035,
+    "ft_peak_MPa": 10.734818368745715,
+    "CC_conservative_ellipse_alpha": 1.15832000673344,
+    "TC_conservative_cubic": "c+tau^3=1",
+    "TT_conservative_superellipse_power": 8,
+    "known_strength_point_envelope_audit_pass": true,
+    "Diab_TC_current_softening_reference": "beta=(1+2500 eps_t)^(-0.20)",
+    "production_current_interaction_coefficients": "HOLD_SOURCE_REGULARIZATION"
+  },
+  "backbone": {
+    "formula": "B(x;kappa)=kappa*x/[1+(kappa-2)x+x^2]",
+    "direct_derivative": "dB/dx=kappa(1-x^2)/[1+(kappa-2)x+x^2]^2",
+    "derivative_crosscheck_max_scaled_error": 2.1533286403974117e-09
+  },
+  "consistent_tangent": {
+    "q4_structured_map_random_crosscheck_max_scaled_difference": 5.266769086964551e-07,
+    "status": "PASS"
+  },
+  "coefficient_count": {
+    "G17_full_2D": 306,
+    "structured_U54_q4": 73,
+    "structured_U54_q6": 87,
+    "structured_U70_q4": 89,
+    "structured_U70_q6": 103,
+    "note": "Counts are architecture counts, not final production coefficient freezes."
+  },
+  "formal_gates": {
+    "LOW_PARAMETER_STRENGTH_ENVELOPE": "PASS",
+    "EXPLICIT_BACKBONE": "PASS",
+    "CONSISTENT_TANGENT_FROM_SAME_STRESS_MAP": "PASS",
+    "NC_BIAXIAL_INTERACTION_LOW_ORDER": "PASS_DIAGNOSTIC_MATERIAL_ONLY",
+    "STRUCTURED_D15_ARCHITECTURE": "PASS",
+    "NC_PRODUCTION_CURRENT_MAP_COEFFICIENT_FREEZE": "PENDING_FULL_DOMAIN_STRESS_AND_TANGENT_CERTIFICATE",
+    "UHPC_PRODUCTION_CURRENT_MAP_COEFFICIENT_FREEZE": "HOLD_SOURCE_REGULARIZATION",
+    "SWARTZ24_FORMAL_RECALC": "HOLD_UNTIL_NC_PRODUCTION_FREEZE"
+  }
+}

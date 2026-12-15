@@ -1,0 +1,14 @@
+{
+  "mobius_scalar": "chi=lambda/(1-lambda), pole lambda_p=1",
+  "pole_gap_to_material_tension_upper": 0.5001282054602576,
+  "matrix_identity": "chi(E)=E(I-E)^(-1)=(E-J2 I)/(1-J1+J2)",
+  "invariant_denominator": "Delta_M=1-J1+J2=(1-lambda_plus)(1-lambda_minus)",
+  "material_square_denominator_lower_bound": 0.25012822189689765,
+  "material_square_denominator_upper_bound": 121.0,
+  "after_Case21_substitution": "Delta_M=1-I1+I2; polynomial in u,v,zeta,D,q",
+  "thickness_degree": "quadratic in zeta because I1 is linear in W~zeta and I2 contains W and zeta^2",
+  "integer_power_thickness_integral": "for each fixed u,v, integral dzeta/(a+b zeta+c zeta^2)^m reduces recursively to rational terms plus m=1 log/atan/artanh master",
+  "remaining_uv_master": "not proven to reduce generically to Beta/Appell/Carlson; discriminant is a nontrivial polynomial in sin^2X,sin^2Y",
+  "Gate_C": "HOLD_KERNEL_NOT_YET_PRODUCTION",
+  "key_advantage": "no spectral square root and no nested Pi/H radical tower; only rational invariant denominator powers"
+}

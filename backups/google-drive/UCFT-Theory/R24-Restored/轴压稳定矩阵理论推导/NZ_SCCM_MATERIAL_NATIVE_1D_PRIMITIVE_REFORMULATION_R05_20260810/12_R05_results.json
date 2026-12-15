@@ -1,0 +1,172 @@
+{
+  "status": "PASS_DOMAIN_AND_COMPACTIFICATION_SCREEN__HOLD_FINAL_NC_SCALAR",
+  "domain_contract": {
+    "coordinate": "lambda = equivalent-uniaxial strain / eps_peak_compression, compression negative",
+    "symbolic_active_domain": "[-gamma2, alpha1*(rho/kappa)]",
+    "gamma2": 10.0,
+    "alpha1": 10.0,
+    "alpha2_project": 0.3,
+    "rho_ft_over_fc": 0.1,
+    "kappa_E0eps0_over_fc": 2.0005129533678754,
+    "xcr_rho_over_kappa": 0.04998717945397425,
+    "numeric_active_domain_for_Case21_material_instance": [
+      -10.0,
+      0.49987179453974245
+    ],
+    "status": "MATERIAL_SOURCE_NATIVE_ACTIVE_TRANSITION_DOMAIN_FROZEN_FOR_R05",
+    "important_caveat": "This freezes the source-native transition scale, not the final compact NC postpeak scalar coefficients. Plateau/continuation policy remains to be frozen consistently with G21 smooth-conservative treatment.",
+    "structural_domain_role": "verification only after material qualification"
+  },
+  "postpeak_incompatibility": {
+    "lambda": -10.0,
+    "Saenz_continuation_sigma_over_fc": -0.1980605304506671,
+    "source_postcrush_residual_sigma_over_fc": -0.1,
+    "absolute_difference_over_fc": 0.0980605304506671,
+    "Saenz_magnitude_over_source_residual_magnitude": 1.980605304506671,
+    "decision": "A pure Saenz continuation cannot by itself define the final material-native deep-postpeak NC scalar target; a smooth conservative postpeak closure must be frozen explicitly."
+  },
+  "candidate_metrics": [
+    {
+      "candidate": "GLOBAL_CHEB_LAMBDA",
+      "degree": 16,
+      "coefficient_count": 17,
+      "stress_mean_abs_over_fc": 0.006493401747455921,
+      "stress_p95_abs_over_fc": 0.020003648790507825,
+      "stress_max_abs_over_fc": 0.0841549847719022,
+      "tangent_mean_abs_over_initial": 0.026732594160726337,
+      "tangent_p95_abs_over_initial": 0.1349489684781103,
+      "tangent_max_abs_over_initial": 0.5695339759391751,
+      "predicted_min_sigma_over_fc": -1.01133675256585,
+      "predicted_max_sigma_over_fc": 0.1065461250884665
+    },
+    {
+      "candidate": "GLOBAL_CHEB_LAMBDA",
+      "degree": 24,
+      "coefficient_count": 25,
+      "stress_mean_abs_over_fc": 0.002658742223464048,
+      "stress_p95_abs_over_fc": 0.009285801384994907,
+      "stress_max_abs_over_fc": 0.054155185247934584,
+      "tangent_mean_abs_over_initial": 0.017610485727240853,
+      "tangent_p95_abs_over_initial": 0.06904155041769082,
+      "tangent_max_abs_over_initial": 0.7181336773254198,
+      "predicted_min_sigma_over_fc": -0.9971453539623126,
+      "predicted_max_sigma_over_fc": 0.10174565321239026
+    },
+    {
+      "candidate": "GLOBAL_CHEB_LAMBDA",
+      "degree": 32,
+      "coefficient_count": 33,
+      "stress_mean_abs_over_fc": 0.0015738031036789258,
+      "stress_p95_abs_over_fc": 0.006004310007142966,
+      "stress_max_abs_over_fc": 0.04039508984978507,
+      "tangent_mean_abs_over_initial": 0.014113719074407526,
+      "tangent_p95_abs_over_initial": 0.06471799407494801,
+      "tangent_max_abs_over_initial": 0.8458617043335133,
+      "predicted_min_sigma_over_fc": -1.0024860594622824,
+      "predicted_max_sigma_over_fc": 0.10074253769625052
+    },
+    {
+      "candidate": "SOFTSIGN_CHEB_CHI_DELTA1",
+      "degree": 16,
+      "coefficient_count": 17,
+      "stress_mean_abs_over_fc": 0.0020725489968222324,
+      "stress_p95_abs_over_fc": 0.004117532357147735,
+      "stress_max_abs_over_fc": 0.02413430289905874,
+      "tangent_mean_abs_over_initial": 0.008742048499104642,
+      "tangent_p95_abs_over_initial": 0.035922754869953236,
+      "tangent_max_abs_over_initial": 0.45308040052338566,
+      "predicted_min_sigma_over_fc": -1.0019090418155248,
+      "predicted_max_sigma_over_fc": 0.09807148146189426
+    },
+    {
+      "candidate": "SOFTSIGN_CHEB_CHI_DELTA1",
+      "degree": 24,
+      "coefficient_count": 25,
+      "stress_mean_abs_over_fc": 0.0005535294468297228,
+      "stress_p95_abs_over_fc": 0.0012764954701481868,
+      "stress_max_abs_over_fc": 0.015626766460405103,
+      "tangent_mean_abs_over_initial": 0.006170691183040441,
+      "tangent_p95_abs_over_initial": 0.023530630771365274,
+      "tangent_max_abs_over_initial": 1.364619551434169,
+      "predicted_min_sigma_over_fc": -1.0004442179632207,
+      "predicted_max_sigma_over_fc": 0.10048186661056258
+    },
+    {
+      "candidate": "SOFTSIGN_CHEB_CHI_DELTA1",
+      "degree": 32,
+      "coefficient_count": 33,
+      "stress_mean_abs_over_fc": 0.0002581139817803491,
+      "stress_p95_abs_over_fc": 0.0006920794758508986,
+      "stress_max_abs_over_fc": 0.011274229087195747,
+      "tangent_mean_abs_over_initial": 0.004302525378101112,
+      "tangent_p95_abs_over_initial": 0.019273952284580363,
+      "tangent_max_abs_over_initial": 0.7172193791489347,
+      "predicted_min_sigma_over_fc": -1.0003656924440987,
+      "predicted_max_sigma_over_fc": 0.09943404072726708
+    },
+    {
+      "candidate": "LANDMARK_HERMITE_CHI_DEG9",
+      "degree": 9,
+      "coefficient_count": 10,
+      "stress_mean_abs_over_fc": 0.586437072909306,
+      "stress_p95_abs_over_fc": 2.788711787644239,
+      "stress_max_abs_over_fc": 6.376294517409079,
+      "tangent_mean_abs_over_initial": 1.0453857179443655,
+      "tangent_p95_abs_over_initial": 8.394681215916801,
+      "tangent_max_abs_over_initial": 13.002805805794642,
+      "predicted_min_sigma_over_fc": -2.857961157676364,
+      "predicted_max_sigma_over_fc": 5.657605847651861
+    }
+  ],
+  "preferred_candidate_coefficients_n24": [
+    -0.38049750626801876,
+    0.46214650922308365,
+    0.16581119072094055,
+    -0.29885874435694976,
+    0.06595966423250248,
+    -0.007932761229459124,
+    0.04809867363422755,
+    -0.015510262890830547,
+    -0.0009227675022769609,
+    -0.017198305779106214,
+    0.007239746262201731,
+    0.002654531018208474,
+    0.008264778907591685,
+    -0.0038280445595166098,
+    -0.002091827649876472,
+    -0.003822952548261491,
+    0.0030487174840213623,
+    0.0022965627142429892,
+    0.002470546046856801,
+    -0.0017322946952345714,
+    -0.0012636996252178288,
+    -0.0007135708194736261,
+    0.0020709420416114193,
+    0.001625585937042219,
+    0.0015281764663161055
+  ],
+  "preferred_candidate_definition": {
+    "chi": "lambda/sqrt(lambda^2+1)",
+    "z": "affine map from chi-domain to [-1,1]",
+    "U24": "sum_j=0^24 a_j T_j(z)"
+  },
+  "decision": {
+    "R05_status": "PASS_DOMAIN_AND_COMPACTIFICATION_SCREEN__HOLD_FINAL_NC_SCALAR",
+    "material_native_domain_contract": "PASS",
+    "final_NC_scalar_U": "OPEN",
+    "reason_final_U_open": [
+      "The source-native postcrushing scale extends to gamma2=10, while a pure Saenz continuation at lambda=-10 does not reproduce the source 0.1 residual plateau.",
+      "G21 intentionally permits a smooth conservative postpeak replacement, but its final material-native deep-postpeak scalar closure has not yet been uniquely frozen.",
+      "Therefore no coefficient set may yet be promoted from benchmark fit to final NC production material identity."
+    ],
+    "global_lambda_polynomial": "NOT_PREFERRED",
+    "landmark_Hermite": "FAIL_SHAPE_OSCILLATION",
+    "softsign_delta1_n24": "PREFERRED_MATERIAL_SCREEN_CANDIDATE_NOT_PRODUCTION",
+    "softsign_delta1_n32": "DIAGNOSTIC_UPPER_ORDER_ONLY",
+    "softsign_algebraic_advantage": "scalar degree <=2, structural generic degree <=4 versus old source-shaped U structural upper degree <=16",
+    "next_task": "NC_POSTPEAK_SCALAR_CLOSURE_AND_SOFTSIGN_D15_KERNEL_PRECHECK_R06",
+    "case21_Pu_run": false,
+    "swartz24_Pu_run": false,
+    "route_switch": false
+  }
+}

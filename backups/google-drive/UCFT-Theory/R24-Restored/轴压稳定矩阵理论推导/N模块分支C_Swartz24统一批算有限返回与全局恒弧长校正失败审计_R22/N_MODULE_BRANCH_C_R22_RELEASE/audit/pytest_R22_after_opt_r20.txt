@@ -1,0 +1,22 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_ test_unconstrained_multidof_real_material_arc_crosses_event_peak_and_postpeak _
+
+    def test_unconstrained_multidof_real_material_arc_crosses_event_peak_and_postpeak():
+        model, boundary, accepted, rejected = _run_path()
+        free = boundary.free_dofs(model.ndof)
+    
+        # Full global system: no q=aT projection and more than one free unknown.
+        assert isinstance(model, BranchCGlobalModel)
+        assert model.ndof == 24
+        assert free.size == 16
+    
+        assert len(accepted) == 15
+>       assert len(rejected) == 3
+E       AssertionError: assert 2 == 3
+E        +  where 2 = len([SourceArcStep(accepted=False, q=array([ 0.00000000e+00,  0.00000000e+00,  0.00000000e+00, -4.45503915e-07,\n        6....e-19, alpha=0.0),), step_size=0.0125, reason='AUGMENTED_LINE_SEARCH_FAILED', activated_events=0, model_evaluations=22)])
+
+tests/test_r20_unconstrained_multidof_arc.py:152: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_r20_unconstrained_multidof_arc.py::test_unconstrained_multidof_real_material_arc_crosses_event_peak_and_postpeak - AssertionError: assert 2 == 3
+ +  where 2 = len([SourceArcStep(accepted=False, q=array([ 0.00000000e+00,  0.00000000e+00,  0.00000000e+00, -4.45503915e-07,\n        6....e-19, alpha=0.0),), step_size=0.0125, reason='AUGMENTED_LINE_SEARCH_FAILED', activated_events=0, model_evaluations=22)])

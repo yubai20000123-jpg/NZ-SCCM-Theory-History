@@ -1,0 +1,42 @@
+{
+  "R06_status": "PASS_POSTPEAK_C2__HOLD_FINAL_COMPILER",
+  "NC_POSTPEAK_C2_SCALAR_TARGET": "PASS",
+  "C2_bridge_polynomial": "3*tau^5 - 8*tau^4 + 6*tau^3",
+  "C2_delta_s": 0.05,
+  "C2_bridge_width_lambda": 0.45,
+  "C2_max_extra_compression_vs_source_over_fc": 0.00888888879999783,
+  "GLOBAL_LAMBDA_N64": {
+    "material_screen": "PASS_2PCT_STRESS_MAX_AND_5PCT_TANGENT_P95",
+    "stress_max_over_fc": 0.0198197023240438,
+    "tangent_p95_over_initial": 0.0336583139794768,
+    "tangent_max_over_initial": 1.851013858333645,
+    "formal_kernel": "FINITE_POLYNOMIAL_D15_DIRECT",
+    "complexity_warning": "degree64 produces 1088 unique invariant J1/J2 monomial pairs after generic 2x2 Cayley-Hamilton reduction; Gate C not yet passed"
+  },
+  "SOFTSIGN_N48": {
+    "material_screen": "PASS_1PCT_STRESS_MAX_APPROX",
+    "stress_max_over_fc": 0.0098821038900422,
+    "tangent_p95_over_initial": 0.0199129653999401,
+    "formal_kernel": "ALGEBRAIC_DEGREE4_AFTER_MATRIX_SPECTRAL_COMPOSITION__NOT_CLOSED"
+  },
+  "MOBIUS_N24": {
+    "material_screen": "NEAR_2PCT_STRESS_MAX",
+    "stress_max_over_fc": 0.0208105530874105,
+    "tangent_p95_over_initial": 0.0441701317868899,
+    "formal_kernel": "RATIONAL_INVARIANT_DENOMINATOR_DELTA_M_POWERS__HOLD"
+  },
+  "MOBIUS_N48": {
+    "material_screen": "PASS_1PCT_STRESS_MAX_APPROX",
+    "stress_max_over_fc": 0.0098491172020195,
+    "tangent_p95_over_initial": 0.0236970425125294,
+    "formal_kernel": "RATIONAL_INVARIANT_DENOMINATOR_DELTA_M_POWERS__HOLD"
+  },
+  "compiler_decision": "NO_WINNER_FROZEN",
+  "reason": "global polynomial has guaranteed D15 closure but high invariant moment footprint; compactified candidates reduce scalar approximation order but their structural kernels are not yet directly closed",
+  "next_task": "R07_HEAD_TO_HEAD_KERNEL_COMPLEXITY_DECISION_GLOBAL_POLY64_VS_MOBIUS24",
+  "prohibitions": [
+    "no Case21/Swartz Pu calibration",
+    "no PF/ODE rescue",
+    "no blind degree increase above demonstrated screen without R07 decision"
+  ]
+}

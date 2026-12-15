@@ -1,0 +1,28 @@
+{
+  "stage": "G19",
+  "date": "2026-08-08",
+  "task": "full structural-reachable-domain stress+tangent certificate",
+  "G18_q4_q6": {
+    "q4_max_abs_sigma_over_fc": 11042.168174635011,
+    "q6_max_abs_sigma_over_fc": 196534.166628784,
+    "gate": "FAIL_FULL_DOMAIN_EXTRAPOLATION"
+  },
+  "revised_constitutive_target": {
+    "formula": "F1=Uc(x)(1+0.05xy); F2=Uc(y)(1+0.05xy)",
+    "concrete_tension": "zero-stress cracked-concrete conservative branch",
+    "biaxial_interaction_parameters": 1,
+    "max_strength_utilization_guard_box": 0.9998526652894606,
+    "gate": "PASS_LOW_PARAMETER_CONSERVATIVE_TARGET"
+  },
+  "consistent_tangent": {
+    "principle": "differentiate the same stress map; do not fit tangent separately",
+    "degree70_checkpoint_FD_crosscheck": 1.2044051311832504e-09,
+    "gate": "PASS_INTERNAL_CONSISTENCY"
+  },
+  "D15_production_freeze": {
+    "status": "HOLD",
+    "reason": "The low-parameter physical target is closed, but the single global polynomial surrogate still shows a cracking-axis boundary-layer error. G18 q4/q6 cannot be used; degree70 checkpoint is not yet conservative enough on the entire root box.",
+    "next_required_action": "use a one-sided/guarded scalar U compiler or an exact crack-axis treatment before Swartz24 all-root Pu calculation"
+  },
+  "Swartz24_formal_batch": "NOT_STARTED_BY_G19_BECAUSE_MATERIAL_CERTIFICATE_DID_NOT_PASS"
+}

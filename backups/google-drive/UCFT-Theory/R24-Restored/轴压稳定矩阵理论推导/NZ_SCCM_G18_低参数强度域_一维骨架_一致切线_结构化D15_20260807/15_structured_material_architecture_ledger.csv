@@ -1,0 +1,7 @@
+﻿component,formula,role
+Equivalent-strain transform,Eu=((1-nu)E+nu tr(E)I)/(1-nu^2),fixed linear map; no local material solve
+Uniaxial backbone,U(Eu),one-dimensional physics; exact on J2=0 equivalent-uniaxial axes
+Biaxial interaction,"J2[A(J1,J2)I+B(J1,J2)Eu]",vanishes on equivalent-uniaxial axes
+Stress,sigma=U(Eu)+J2[A I+B Eu],single current stress map
+Consistent tangent,D=d sigma/d epsilon,"derived from the same U,A,B; never independently fitted"
+D15,finite invariant polynomial after coefficient freeze,zero formal spatial numerical quadrature

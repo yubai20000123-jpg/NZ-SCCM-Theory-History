@@ -1,0 +1,43 @@
+{
+  "stage": "G17",
+  "date": "2026-08-07",
+  "identity": "COMMON_STRUCTURED_CONSERVATIVE_2D_MATERIAL_SURFACE_TO_NATIVE_D15",
+  "formal_material_interface": "sigma/fc = a(I1,I2) I + b(I1,I2) E",
+  "same_architecture_for_NC_and_UHPC": true,
+  "selected_material_polynomial_degree": 16,
+  "coefficients_per_material": 306,
+  "NC_representation": {
+    "max_error_vs_conservative_target_norm": 0.0416861552027452,
+    "RMS_error_norm": 0.0101887134458876,
+    "P95_error_norm": 0.0201344343008166
+  },
+  "UHPC_representation": {
+    "max_error_vs_conservative_target_norm": 0.0480228257224164,
+    "max_error_vs_conservative_target_MPa": 6.776020709432954,
+    "RMS_error_norm": 0.0083117632975494,
+    "RMS_error_MPa": 1.1727898012842202,
+    "P95_error_norm": 0.0189908147724711,
+    "P95_error_MPa": 2.679603964395672
+  },
+  "important_scope": {
+    "conservative_target_is_not_full_source_surface": true,
+    "UHPC_max_difference_target_vs_raw_selected_sources_MPa": 106.70747814835956,
+    "reason": "CC enhancement is deliberately omitted in the conservative lower-bound branch; path-dependent TC data are not forced into one memoryless surface."
+  },
+  "native_D15": {
+    "NC_total_compile_s": 0.345752,
+    "UHPC_total_compile_s": 0.380096,
+    "formal_spatial_numerical_quadrature": false,
+    "runtime_material_iteration": false,
+    "load_path_iteration": false,
+    "raw_P_delta_A_S_saved": true,
+    "raw_R_A_delta_A_S_saved": true,
+    "substituted_P_R_L_saved_at_a0_0p01_for_G15_regression": true
+  },
+  "low_degree_native_vs_python_crosscheck": {
+    "max_scaled_relative_difference": 1.1833234492438402e-09,
+    "status": "PASS"
+  },
+  "gate": "PASS_G17_CONSERVATIVE_SURFACE_AND_NATIVE_D15_COMPILATION",
+  "production_interpretation": "Conservative lower-bound analytical material branch. It is now algebraically closed for zero-spatial-quadrature D15. It is not claimed to reproduce CC enhancement."
+}

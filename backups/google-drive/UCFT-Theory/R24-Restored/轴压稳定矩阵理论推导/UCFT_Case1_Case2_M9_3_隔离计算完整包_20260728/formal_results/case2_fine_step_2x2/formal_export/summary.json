@@ -1,0 +1,100 @@
+{
+  "milestone": "M9",
+  "status": "PASS",
+  "path_mode": "imperfect_direct",
+  "path_status": "postpeak_complete",
+  "Nu_N": 6632976.845296204,
+  "Nu_MN": 6.632976845296204,
+  "lambda_u": 0.0016826354381999835,
+  "controlling_branch": "imperfect",
+  "peak_refined": true,
+  "peak_bracket_indices": [
+    13,
+    14,
+    15
+  ],
+  "peak_left_slope_N": 11852819.896163732,
+  "peak_right_slope_N": -4533151.188013353,
+  "peak_parameter_interval": 3.606797749978888e-06,
+  "peak_force_interval_N": 3.859749086201191,
+  "peak_slope_evidence": {
+    "lower": {
+      "role": "lower",
+      "load_parameter": 0.0016812577640500383,
+      "force": 6632960.515972629,
+      "residual_norm_inf": 0.0011700026807375252,
+      "iterations": 1,
+      "valid": true
+    },
+    "peak": {
+      "role": "peak",
+      "load_parameter": 0.0016826354381999835,
+      "force": 6632976.845296204,
+      "residual_norm_inf": 0.0020139400148764253,
+      "iterations": 1,
+      "valid": true
+    },
+    "upper": {
+      "role": "upper",
+      "load_parameter": 0.0016834868876500718,
+      "force": 6632972.985547118,
+      "residual_norm_inf": 6.630405550822616e-06,
+      "iterations": 1,
+      "valid": true
+    },
+    "left_delta_lambda": 1.377674149945175e-06,
+    "left_delta_force": 16.329323574900627,
+    "right_delta_lambda": 8.514494500883214e-07,
+    "right_delta_force": -3.859749086201191,
+    "left_slope": 11852819.896163732,
+    "right_slope": -4533151.188013353
+  },
+  "branch_peaks": [
+    {
+      "branch_name": "imperfect",
+      "Nu_N": 6632976.845296204,
+      "lambda_u": 0.0016826354381999835,
+      "left_slope_N": 11852819.896163732,
+      "right_slope_N": -4533151.188013353,
+      "slope_evidence": {
+        "lower": {
+          "role": "lower",
+          "load_parameter": 0.0016812577640500383,
+          "force": 6632960.515972629,
+          "residual_norm_inf": 0.0011700026807375252,
+          "iterations": 1,
+          "valid": true
+        },
+        "peak": {
+          "role": "peak",
+          "load_parameter": 0.0016826354381999835,
+          "force": 6632976.845296204,
+          "residual_norm_inf": 0.0020139400148764253,
+          "iterations": 1,
+          "valid": true
+        },
+        "upper": {
+          "role": "upper",
+          "load_parameter": 0.0016834868876500718,
+          "force": 6632972.985547118,
+          "residual_norm_inf": 6.630405550822616e-06,
+          "iterations": 1,
+          "valid": true
+        },
+        "left_delta_lambda": 1.377674149945175e-06,
+        "left_delta_force": 16.329323574900627,
+        "right_delta_lambda": 8.514494500883214e-07,
+        "right_delta_force": -3.859749086201191,
+        "left_slope": 11852819.896163732,
+        "right_slope": -4533151.188013353
+      }
+    }
+  ],
+  "force_energy_all_points_pass": true,
+  "force_energy_max_absolute_error_N": 9.313225746154785e-10,
+  "force_energy_max_relative_error": 1.4762137175853067e-16,
+  "rho_definition": "average_compression_stress / yield_strength; postprocess only",
+  "rho_feedback_to_layer0": false,
+  "point_count": 16,
+  "subplate_record_count": 204
+}

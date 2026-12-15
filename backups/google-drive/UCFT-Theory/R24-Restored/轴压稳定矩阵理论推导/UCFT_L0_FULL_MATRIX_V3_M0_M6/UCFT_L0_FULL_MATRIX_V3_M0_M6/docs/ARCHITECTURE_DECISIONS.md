@@ -1,0 +1,46 @@
+# Architecture decisions
+
+1. The package namespace is `ucft_l0_v3`; no V2 package is imported.
+2. Geometry, DOF, basis-function, and basis-system definitions are immutable after validation.
+3. Upper and lower shell sides are represented independently.
+4. Subplate counts are produced from input geometry, never from hard-coded case layouts.
+5. DOF layout is produced from counts and mode collections, never from a fixed total.
+6. Constitutive updates return trial responses and must not mutate committed state.
+7. No fake default material behavior exists. M3 adds only the two explicitly locked plugin factories through a strict catalog; the generic registry remains an opt-in extension point.
+8. `solve_path` is deliberately not exposed before the unified residual and continuation system exist.
+9. In-plane Ritz indices use a nested total-degree order with no parity filtering.
+10. In-plane functions are area-RMS normalized because their generalized coordinates are numerical Ritz coefficients.
+11. Global sine modes retain raw peak-amplitude scaling, preserving the meaning of modal imperfection amplitudes.
+12. Local clamped modes retain the Yun raw scaling `max(phi)=4`, preserving the local amplitude and imperfection convention required by the later Galerkin mapping.
+13. Every supplied local half-wave candidate is represented; M2 does not preselect a candidate or classify the controlling mechanism.
+14. Local modes are extended by zero outside their own subplate and satisfy zero value and zero normal slope at the support boundary.
+15. Gauss-Legendre rules are stateless mathematical utilities and contain no physical solver logic.
+16. M3 material-definition keys (for example `uhpc_core`) are case-local references; plugin model IDs (for example `uhpc_spectral_uniaxial_v1`) identify reusable constitutive implementations.
+17. The UHPC plugin follows the complete-matrix lock: scalar UHPC curves are coupled only by the implicit principal plane-stress Poisson closure; no biaxial-strength enhancement, tension-compression reduction, confinement enhancement, or Nguyen ordinary-concrete parameter is introduced.
+18. The UHPC consistent tangent includes both the implicit principal normal tangent and the spectral principal-direction rotation derivative. A diagonal principal tangent followed by a simple coordinate rotation is not accepted as the production tangent.
+19. The repeated-principal-strain tangent uses the continuous spectral limit rather than direct division by the principal-strain gap.
+20. The exact zero-strain UHPC state selects the locked elastic plane-stress tangent. Centered finite differences are not interpreted as a differentiability test at that scalar tension/compression junction when the supplied one-sided slopes differ.
+21. The steel plugin is a total-strain ideal elastic-perfectly-plastic law. It is not a Ramberg-Osgood model and contains no S0/S1/S2 state machine or yield/buckling preclassification.
+22. Material plugins return physical stress and physical consistent tangent. Optional tangent floors for later global Newton regularization must be applied explicitly outside the material law and must never alter physical stress or energy.
+23. Material responses and states are immutable. A material point evaluates every trial from its committed state; only a converged valid trial may be committed, and rollback discards the trial without changing the committed state.
+24. Constitutive energy is part of the plugin contract and is independently checked by verifying that its strain gradient equals the returned stress at smooth states.
+25. Initial global and local imperfections are immutable geometry inputs. They do not occupy generalized solution DOFs and cannot be overwritten by loading increments.
+26. M4 uses one common global-z coordinate while defining positive local amplitude as outward from the UHPC core. The side sign is therefore applied once at the local-field mapping boundary.
+27. The local half-wave selection object identifies a kinematic/Galerkin candidate configuration only. It neither classifies the governing mechanism nor removes any supplied candidate; an implicit default exists only when every subplate has exactly one candidate.
+28. Relative-reference von Karman strain is evaluated from `w0` and `Delta w` directly. No global/local cross term, initial/local term, or quadratic increment term is pre-deleted.
+29. Incremental curvature is derived from `Delta w` only. M4 exposes total mathematical shell curvature but does not decide later residual-energy bookkeeping.
+30. Exact kinematic linearizations are returned in the full dynamic DOF order. They are not mislabeled as the complete equilibrium Jacobian.
+31. M4 verifies zero pointwise strain and constitutive stress at `q=0, lambda=0`; the assembled residual identity is intentionally deferred until the physical residual exists in M6.
+32. M5 uses the algebraically undivided Yun equation as the production local residual. The divided average-stress formula is exposed only away from `A+A0=0`; no singular quotient is evaluated at the perfect origin.
+33. The current averaged shell stress enters M5 as a compression-positive scalar supplied by the later global assembly. M5 does not approximate or fabricate that stress from a case label.
+34. Every real local DOF has one and only one active continuous equation for an explicit half-wave candidate. The candidate catalog retains all alternatives for later candidate studies.
+35. Steel Poisson ratio is a required elastic plate property in the material definition. Adding it does not change the scalar ideal-plastic stress law.
+36. Yield strength does not switch or replace the M5 equation. Yielding, amplitude extrema, and controlling mechanisms are later path events.
+37. M6 global rows are assembled by direct internal virtual work. UHPC uses the complete 2D stress vector through the core thickness; Layer-0 steel remains the locked longitudinal scalar material.
+38. Shell scalar strain contains the complete local/global von Kármán membrane field but receives only global incremental curvature through `z_mid`; local plate bending is already condensed in the Yun-Galerkin row and is not counted twice.
+39. Each local Galerkin row receives the actual compression-positive area-average of its own shell stress field. No guessed critical stress, `rho`, or case classification enters the residual.
+40. Direct axial force is compression-positive and recovered by stress integration divided by axial length. The same value is independently available as the material-energy reaction because `d epsilon_x/d lambda=-1`.
+41. M6 material states are bundled in deterministic quadrature order. Every residual and finite-difference perturbation starts from one committed bundle; only an explicitly accepted trial bundle may be committed.
+42. The M6 finite-difference Jacobian retains all 25 block combinations. It is the development baseline, not the M8 production analytic Jacobian.
+43. The M6 fixed-load Newton routine is a verification-only stable low-load tool. It is not named or exposed as `solve_path`, has no branch switching, adaptive continuation, arc length, peak search, `Nu`, or `rho`.
+44. Nguyen Chapter-6 behavior is tested as the small-load tangent degeneration of the same unified imperfect residual, never as a separate case-specific solver.

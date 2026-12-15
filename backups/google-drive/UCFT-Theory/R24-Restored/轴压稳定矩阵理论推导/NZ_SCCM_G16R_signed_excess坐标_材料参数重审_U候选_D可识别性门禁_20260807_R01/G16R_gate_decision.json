@@ -1,0 +1,48 @@
+{
+  "stage": "G16R",
+  "date": "2026-08-07",
+  "user_parameter_rule_applied": true,
+  "only_immutable_material_scalar": {
+    "fc_MPa": 141.1
+  },
+  "material_parameter_reaudit": {
+    "Ec_MPa": 43400.0,
+    "eps_c0": 0.0035,
+    "nu": 0.2,
+    "old_ft_7p3_status": "RETIRED",
+    "updated_project_tensile_peak_MPa": 10.734818368745715
+  },
+  "signed_excess_transverse_coordinate": {
+    "definition": "eps_j_excess = eps_j + nu*eps_i = (1-nu^2)*eps_c0*(other equivalent-uniaxial coordinate)",
+    "zero_on_exact_uniaxial_stress_axis": true,
+    "identity_max_abs_error": 8.673617379884035e-19,
+    "gate": "PASS"
+  },
+  "global_U_candidate": {
+    "degree": 70,
+    "domain": [
+      -3.0,
+      2.1685714285714286
+    ],
+    "source_anchor_equalities": "PASS",
+    "max_reference_stress_error_MPa": 1.2887092746577213,
+    "RMS_reference_stress_error_MPa": 0.6846476558930499,
+    "max_derivative_sign_violation": 1.2087055058174201e-05,
+    "status": "NUMERIC_SOURCE_ANCHOR_CANDIDATE_PASS_NOT_WHOLE_MATERIAL_FREEZE"
+  },
+  "D_interaction": {
+    "grammar": "F(x,y)=U(x)+x*y*D(x,y)",
+    "compression_TC_current_oracle": "AVAILABLE",
+    "CC_TT_peak_qualification": "AVAILABLE_SPARSE",
+    "opposite_TC_tension_sector_current_oracle": "MISSING",
+    "degree10_Diab_holdout_max_error_MPa": 3.751127456277744,
+    "degree10_CC_TT_fit_max_error_MPa": 0.16999392875564467,
+    "degree10_path_holdout_max_error_MPa": 246.81665177668455,
+    "production_coefficients_frozen": false,
+    "status": "FAIL_IDENTIFIABILITY_UNSEEN_TC_TENSION_SECTOR"
+  },
+  "actual_P_R_A_L_compilation_authorized": false,
+  "new_Pcr_Pu_authorized": false,
+  "gate_decision": "G16R_PARTIAL_PASS_COORDINATE_AND_U / FAIL_D_IDENTIFIABILITY_PASS_TO_G16R2",
+  "next_unique_task": "Close x>0,y<0 current-value TC tensile-response sector without plate results. Either adopt a path-independent material source for both simultaneous TC stress components, or explicitly re-role one measured TC path (most naturally proportional TC) as canonical current-map closure."
+}

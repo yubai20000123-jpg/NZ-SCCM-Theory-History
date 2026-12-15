@@ -1,0 +1,17 @@
+{
+  "coordinate": "lambda = equivalent-uniaxial strain / eps_peak_compression, compression negative",
+  "symbolic_active_domain": "[-gamma2, alpha1*(rho/kappa)]",
+  "gamma2": 10.0,
+  "alpha1": 10.0,
+  "alpha2_project": 0.3,
+  "rho_ft_over_fc": 0.1,
+  "kappa_E0eps0_over_fc": 2.0005129533678754,
+  "xcr_rho_over_kappa": 0.04998717945397425,
+  "numeric_active_domain_for_Case21_material_instance": [
+    -10.0,
+    0.49987179453974245
+  ],
+  "status": "MATERIAL_SOURCE_NATIVE_ACTIVE_TRANSITION_DOMAIN_FROZEN_FOR_R05",
+  "important_caveat": "This freezes the source-native transition scale, not the final compact NC postpeak scalar coefficients. Plateau/continuation policy remains to be frozen consistently with G21 smooth-conservative treatment.",
+  "structural_domain_role": "verification only after material qualification"
+}

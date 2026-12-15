@@ -1,0 +1,12 @@
+﻿source_or_contract_item,program_variable,code_function,test_or_audit,status
+Nguyen Ch.3/4/6 production equations,materials/layers/residual/global_model and source tangent,all production modules except source_path globalization guard,R20 regression retained; no material/residual/tangent formula changed,PASS_UNCHANGED
+Complete Branch-C equilibrium,"R(q,lambda)=Rint(q)-lambda*fref",BranchCGlobalModel.evaluate,all accepted R22 path points use original residual and source tangent,PASS_UNCHANGED
+Constant arc-length constraint,g=dq^T W dq+(dlambda/slambda)^2-ds^2,solve_source_active_arc_step,R20 exact path regression passes under R22 code,PASS_UNCHANGED
+Finite return of every attempted step,max_model_evaluations=400; model_evaluations,solve_source_active_arc_step::_eval/_result,test_evaluation_budget_rejects_and_rolls_back_without_committing,PASS_CONTROL_IMPLEMENTED
+Streaming exact failure evidence,trace_callback event stream,solve_source_active_arc_step and run_r22_swartz24_unified_batch.py,attempt_trace.jsonl records attempt/Newton/phase/alpha/load/evaluation count,PASS_DIAGNOSTIC_IMPLEMENTED
+Transaction rollback on rejected budgeted attempt,returned q_start/lambda_start/committed_state,solve_source_active_arc_step::_result,R22 rollback test,PASS
+Finite Anderson fallback work without equation change,anderson_backtracking_turn_detected,solve_source_active_arc_step Anderson backtracking guard,R20 exact regression and R22 cap regression,PASS_NUMERICAL_ORGANIZATION
+Unified all-24 submission before result consumption,24 futures; identical BATCH_CONFIG,run_r22_swartz24_unified_batch.py::main,raw batch audit confirms all_24_submitted_before_result_consumption=true,PASS_SUBMISSION
+No partial result publication,swartz24_results absent; failure evidence only,run_r22_swartz24_unified_batch.py failure branch,batch_status=FAILED_NO_PARTIAL_PUBLICATION,PASS_NO_PARTIAL_PUBLICATION
+Full 4x8 Swartz production-path finite convergence,case 3 attempt 36; case 2 attempt 45,solve_source_active_arc_step,both reached uniform 400-evaluation cap while all 1440 concrete points remained U,FAIL_GLOBAL_CORRECTOR
+Exact deterministic failure replay checkpoint,"q_start, committed state, previous increment serialization",not implemented in R22,R22 preserves traces but not full q/state checkpoint,OPEN_DIAGNOSTIC_REPLAY_GAP

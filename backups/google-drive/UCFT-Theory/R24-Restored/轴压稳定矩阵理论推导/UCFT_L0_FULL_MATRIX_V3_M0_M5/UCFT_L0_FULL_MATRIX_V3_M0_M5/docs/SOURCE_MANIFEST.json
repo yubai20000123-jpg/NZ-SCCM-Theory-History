@@ -1,0 +1,36 @@
+{
+  "status": "V3_M0_M5_FOUNDATION",
+  "formal_project": "C:\\03SCI\\UCFT_L0_FULL_MATRIX_V3",
+  "authoritative_files": [
+    {
+      "path": "THEORY_LOCK.md",
+      "sha256": "49919229b2aff6e4219f3f265a651caa7b6c25646b36794bbeaea20ddce9e82c"
+    },
+    {
+      "path": "THEORY_LOCK.machine.json",
+      "sha256": "ab38a400586b67a9fb737f85f297537c3d8976fe1b96bb6a1f2a07f5a0f2b0df"
+    }
+  ],
+  "m2_basis_source": "clean-room implementation from the authoritative V3 theory lock and the production in-plane Ritz supplemental lock",
+  "runtime_dependency_on_v2": false,
+  "copied_runtime_files_from_v2": [],
+  "fake_path_or_peak_outputs": false,
+  "m3_material_source": "clean-room implementation from the authoritative V3 theory lock and the current complete-matrix UHPC/steel material lock",
+  "current_material_plugins": [
+    "uhpc_spectral_uniaxial_v1",
+    "steel_ideal_plastic_v1"
+  ],
+  "material_tangent_fd_verified": true,
+  "transactional_material_state_verified": true,
+  "m4_kinematics_source": "clean-room implementation from the authoritative V3 initial-reference configuration lock",
+  "reference_increment_separation_verified": true,
+  "zero_load_pointwise_strain_and_stress_verified": true,
+  "full_residual_zero_identity_deferred_to": "M6",
+  "path_peak_nu_or_rho_created": false,
+  "m5_local_galerkin_source": "clean-room division-free mapping of the authoritative V3 continuous local residual and Yun large-deflection Galerkin coefficients",
+  "m5_candidate_count_preserved": 17,
+  "m5_unique_active_residual_per_local_dof": true,
+  "m5_perfect_and_imperfect_limits_verified": true,
+  "m5_legacy_local_equation_switch_present": false,
+  "full_residual_assembly_deferred_to": "M6"
+}

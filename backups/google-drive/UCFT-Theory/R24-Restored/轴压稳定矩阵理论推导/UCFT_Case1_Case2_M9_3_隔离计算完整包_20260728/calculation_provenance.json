@@ -1,0 +1,111 @@
+{
+  "source_commit": "145e39bca068bdf23e8bc8533e47ef9a03b5be44",
+  "source_archive_sha256": "d6cc6cc53b033535aa5d0844493b51ecf16be3fda61c47c1b60b9d3333eeed77",
+  "execution_mode": "fresh isolated extraction under /mnt/data; direct API call; no formal project modification",
+  "historical_result_files_used_as_solver_input": false,
+  "historical_peak_values_used_as_solver_target": false,
+  "case_input_basis": "project fixed geometry/material/imperfection/partition definitions only",
+  "common_model": {
+    "axial_length_mm": 1600.0,
+    "width_mm": 1600.0,
+    "core_thickness_mm": 42.0,
+    "shell_thickness_mm": 4.0,
+    "global_initial_imperfection_mm": 4.0,
+    "inplane_ritz_level": 1,
+    "global_modes": [
+      [
+        1,
+        1
+      ]
+    ],
+    "materials": {
+      "UHPC": {
+        "E_MPa": 43400.0,
+        "fc_MPa": 141.1,
+        "peak_strain": 0.0035
+      },
+      "steel": {
+        "E_MPa": 206000.0,
+        "fy_MPa": 355.0
+      }
+    }
+  },
+  "case1": {
+    "partition_mm": [
+      80.0,
+      120.0,
+      120.0,
+      120.0,
+      120.0,
+      120.0,
+      120.0,
+      120.0,
+      120.0,
+      120.0,
+      120.0,
+      120.0,
+      120.0,
+      80.0
+    ],
+    "initial_local_imperfections_mm": [
+      0.2,
+      0.3,
+      0.3,
+      0.3,
+      0.3,
+      0.3,
+      0.3,
+      0.3,
+      0.3,
+      0.3,
+      0.3,
+      0.3,
+      0.3,
+      0.2
+    ],
+    "local_half_waves": [
+      20,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      20
+    ],
+    "dof_count": 34
+  },
+  "case2": {
+    "partition_mm": [
+      80.0,
+      360.0,
+      360.0,
+      360.0,
+      360.0,
+      80.0
+    ],
+    "initial_local_imperfections_mm": [
+      0.2,
+      0.225,
+      0.225,
+      0.225,
+      0.225,
+      0.2
+    ],
+    "local_half_waves": [
+      20,
+      4,
+      4,
+      4,
+      4,
+      20
+    ],
+    "dof_count": 18
+  }
+}

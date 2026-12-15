@@ -1,0 +1,16 @@
+{
+  "model": "NC-M2",
+  "compression_formula": "C(c)=2c/(1+c^2)",
+  "tension_formula": "T(t)=t/(1-t+t^2)",
+  "TC_softening_formula": "beta(t)=1/(1+0.15t^2)",
+  "CC_factor_formula": "eta=1+0.16*C(c1)*C(c2)",
+  "compression_prepeak_area_ratio_M2_over_reference": 0.9999547367926623,
+  "TC_beta_area_ratio_0_3_M2_over_reference": 0.9452500813593493,
+  "CC_enhancement_area_ratio_0_1_M2_over_reference": 0.9219214459248695,
+  "special_properties": {
+    "compression": "C(0)=0, C'(0)=2, C(1)=1, C'(1)=0, C->0",
+    "tension": "T(0)=0, T'(0)=1, T(1)=1, T'(1)=0, T->0",
+    "TC": "beta(0)=1, beta'(0)=0, beta decreases smoothly",
+    "CC": "eta=1 if either compression component is zero; eta(1,1)=1.16"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "stage": "G17",
+  "model_identity": "COMMON_STRUCTURED_CONSERVATIVE_INVARIANT_SURFACE",
+  "selected_degree": {
+    "NC": 16,
+    "UHPC": 16
+  },
+  "principal_strain_domain": [
+    -2.7,
+    2.2
+  ],
+  "production_form": "sigma/fc = a(I1,I2) I + b(I1,I2) E_norm",
+  "runtime_quadrant_switches": false,
+  "runtime_material_iteration": false,
+  "NC_policy": "Madrid-type compression; no CC enhancement; zero concrete tension; smooth excess-strain TC softening",
+  "UHPC_policy": "source uniaxial compression+tension; no CC enhancement; Diab excess-strain compression softening; current tensile interaction tends to 0.65"
+}

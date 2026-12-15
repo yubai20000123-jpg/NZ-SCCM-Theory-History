@@ -1,0 +1,25 @@
+{
+  "conversion": {
+    "NC": {
+      "file": "/mnt/data/NZ_SCCM_G17_NATIVE_D15_20260807/NC_degree16_invariant_power_coefficients.csv",
+      "max_abs_conversion_error": 3.476027018223249e-06
+    },
+    "UHPC": {
+      "file": "/mnt/data/NZ_SCCM_G17_NATIVE_D15_20260807/UHPC_degree16_invariant_power_coefficients.csv",
+      "max_abs_conversion_error": 9.770227027416922e-07
+    }
+  },
+  "runs": {
+    "NC": {
+      "stdout": "D=16 contract_time=0.312845 substitute_time=0.0213648 L_time=0.0115426 total_time=0.345752 P3=2835 R3=5670 P=756 R=774 L=2353 degP=50 degR=51 degL=91 maxField=30858 a0=0.01",
+      "stderr_tail": "i=11 P3=2791 R3=5600 maxField=30858\ni=12 P3=2809 R3=5630 maxField=30858\ni=13 P3=2821 R3=5650 maxField=30858\ni=14 P3=2829 R3=5662 maxField=30858\ni=15 P3=2833 R3=5668 maxField=30858\ni=16 P3=2835 R3=5670 maxField=30858",
+      "wall_time_s": 0.35588669776916504
+    },
+    "UHPC": {
+      "stdout": "D=16 contract_time=0.347246 substitute_time=0.0216599 L_time=0.0111901 total_time=0.380096 P3=2835 R3=5670 P=756 R=774 L=2233 degP=50 degR=51 degL=88 maxField=30858 a0=0.01",
+      "stderr_tail": "i=11 P3=2791 R3=5600 maxField=30858\ni=12 P3=2809 R3=5630 maxField=30858\ni=13 P3=2821 R3=5650 maxField=30858\ni=14 P3=2829 R3=5662 maxField=30858\ni=15 P3=2833 R3=5668 maxField=30858\ni=16 P3=2835 R3=5670 maxField=30858",
+      "wall_time_s": 0.39098286628723145
+    }
+  },
+  "note": "Raw P(delta,A,S), R_A(delta,A,S) and substituted P/R_A/L are all generated. No load stepping or material-point iteration is used."
+}

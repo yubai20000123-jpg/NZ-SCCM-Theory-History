@@ -1,0 +1,30 @@
+{
+  "identity": "NZ-SCCM general rectangular concrete plate — fully expanded, exactly integrated branch ledgers",
+  "date": "2026-08-20",
+  "domain": "x in [0,b], y in [0,ell], z in [-t/2,t/2]",
+  "structural_unknowns": [
+    "Delta",
+    "A",
+    "eps_m"
+  ],
+  "expansion_note": "Q=A^2-A0^2 and R=A-A0 were internally eliminated before export. CSV monomials use only Delta,A,A0,eps_m,nu,b,ell,eps0,pi,t.",
+  "TC": {
+    "operator": "theta-free P6/H5 candidate currently under audit",
+    "files": [
+      "TC_P_over_fc_full_integrated.csv",
+      "TC_RA_over_fc_full_integrated.csv",
+      "TC_Rm_over_fc_full_integrated.csv"
+    ],
+    "reconstruction": "quantity/fc = sum(decimal_or_exact_rational_coefficient * Delta^eD * A^eA * A0^eA0 * eps_m^em * nu^enu * b^eb * ell^eell * eps0^ee0 * pi^epi * t^et)"
+  },
+  "CC": {
+    "operator": "cubic compression backbone times (1+13/80*c1*c2), fully theta-free",
+    "files": [
+      "CC_P_over_fc_full_integrated.csv",
+      "CC_RA_over_fc_full_integrated.csv",
+      "CC_Rm_over_fc_full_integrated.csv"
+    ],
+    "reconstruction": "quantity/fc = sum(coefficient * kappa^k * Delta^eD * A^eA * A0^eA0 * eps_m^em * nu^enu * b^eb * ell^eell * eps0^ee0 * pi^epi * t^et), kappa=E0*eps0/fc"
+  },
+  "status": "All listed CSVs contain no spatial variables and no integral signs. They are the exact full-domain branch integrals for the stated polynomial material branch."
+}

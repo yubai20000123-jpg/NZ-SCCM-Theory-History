@@ -1,0 +1,238 @@
+{
+  "case": 3,
+  "status": "FAILED",
+  "elapsed_s": 1848.9330370426178,
+  "exception_type": "RuntimeError",
+  "exception_message": "MODEL_EVALUATION_BUDGET_EXHAUSTED:attempt=36:limit=400",
+  "traceback": "Traceback (most recent call last):\n  File \"/mnt/data/N_MODULE_BRANCH_C_R22_WORK/audit/run_r22_swartz24_unified_batch.py\", line 368, in run_panel\n    raise RuntimeError(\n    ...<2 lines>...\n    )\nRuntimeError: MODEL_EVALUATION_BUDGET_EXHAUSTED:attempt=36:limit=400\n",
+  "accepted_steps_before_failure": 25,
+  "rejected_attempts": [
+    {
+      "attempt": 20,
+      "accepted_steps_before": 19,
+      "load_factor_start_kn": 138.33161351186064,
+      "requested_step_size": 0.09765625,
+      "reason": "AUGMENTED_LINE_SEARCH_FAILED",
+      "activated_events_in_failed_attempt": 0,
+      "model_evaluations_in_failed_attempt": 201,
+      "last_iteration": {
+        "iteration": 11,
+        "residual_norm": 1347.5568640533286,
+        "residual_relative": 0.412076470254436,
+        "constraint": 3.224243687142969e-07,
+        "alpha": 0.0
+      },
+      "diagnostic_failure": null,
+      "trace_file": "attempt_trace.jsonl"
+    },
+    {
+      "attempt": 22,
+      "accepted_steps_before": 20,
+      "load_factor_start_kn": 141.9530011095763,
+      "requested_step_size": 0.048828125,
+      "reason": "AUGMENTED_LINE_SEARCH_FAILED",
+      "activated_events_in_failed_attempt": 0,
+      "model_evaluations_in_failed_attempt": 127,
+      "last_iteration": {
+        "iteration": 8,
+        "residual_norm": 1354.430779454974,
+        "residual_relative": 0.4185662705556599,
+        "constraint": 3.72884570668669e-08,
+        "alpha": 0.0
+      },
+      "diagnostic_failure": null,
+      "trace_file": "attempt_trace.jsonl"
+    },
+    {
+      "attempt": 24,
+      "accepted_steps_before": 21,
+      "load_factor_start_kn": 143.75815662051482,
+      "requested_step_size": 0.0244140625,
+      "reason": "AUGMENTED_LINE_SEARCH_FAILED",
+      "activated_events_in_failed_attempt": 0,
+      "model_evaluations_in_failed_attempt": 113,
+      "last_iteration": {
+        "iteration": 7,
+        "residual_norm": 1358.3984755968395,
+        "residual_relative": 0.4189348387703659,
+        "constraint": 1.4220455334871922e-08,
+        "alpha": 0.0
+      },
+      "diagnostic_failure": null,
+      "trace_file": "attempt_trace.jsonl"
+    },
+    {
+      "attempt": 26,
+      "accepted_steps_before": 22,
+      "load_factor_start_kn": 144.65933838197284,
+      "requested_step_size": 0.01220703125,
+      "reason": "AUGMENTED_LINE_SEARCH_FAILED",
+      "activated_events_in_failed_attempt": 0,
+      "model_evaluations_in_failed_attempt": 150,
+      "last_iteration": {
+        "iteration": 10,
+        "residual_norm": 1348.4082456270307,
+        "residual_relative": 0.41428197998994787,
+        "constraint": 1.177157084558244e-08,
+        "alpha": 0.0
+      },
+      "diagnostic_failure": null,
+      "trace_file": "attempt_trace.jsonl"
+    },
+    {
+      "attempt": 28,
+      "accepted_steps_before": 23,
+      "load_factor_start_kn": 145.1095787585681,
+      "requested_step_size": 0.006103515625,
+      "reason": "AUGMENTED_LINE_SEARCH_FAILED",
+      "activated_events_in_failed_attempt": 0,
+      "model_evaluations_in_failed_attempt": 162,
+      "last_iteration": {
+        "iteration": 9,
+        "residual_norm": 1357.919729526585,
+        "residual_relative": 0.4160695453289806,
+        "constraint": 1.4223909241269735e-08,
+        "alpha": 0.0
+      },
+      "diagnostic_failure": null,
+      "trace_file": "attempt_trace.jsonl"
+    },
+    {
+      "attempt": 29,
+      "accepted_steps_before": 23,
+      "load_factor_start_kn": 145.1095787585681,
+      "requested_step_size": 0.0030517578125,
+      "reason": "AUGMENTED_LINE_SEARCH_FAILED",
+      "activated_events_in_failed_attempt": 0,
+      "model_evaluations_in_failed_attempt": 81,
+      "last_iteration": {
+        "iteration": 7,
+        "residual_norm": 774.6278694649051,
+        "residual_relative": 0.24112468112387478,
+        "constraint": 3.599954384456288e-09,
+        "alpha": 0.0
+      },
+      "diagnostic_failure": null,
+      "trace_file": "attempt_trace.jsonl"
+    },
+    {
+      "attempt": 30,
+      "accepted_steps_before": 23,
+      "load_factor_start_kn": 145.1095787585681,
+      "requested_step_size": 0.00152587890625,
+      "reason": "AUGMENTED_LINE_SEARCH_FAILED",
+      "activated_events_in_failed_attempt": 0,
+      "model_evaluations_in_failed_attempt": 99,
+      "last_iteration": {
+        "iteration": 9,
+        "residual_norm": 173.26401755656434,
+        "residual_relative": 0.054365925655847955,
+        "constraint": 7.430671111767804e-10,
+        "alpha": 0.0
+      },
+      "diagnostic_failure": null,
+      "trace_file": "attempt_trace.jsonl"
+    },
+    {
+      "attempt": 32,
+      "accepted_steps_before": 24,
+      "load_factor_start_kn": 145.1658423429031,
+      "requested_step_size": 0.000762939453125,
+      "reason": "AUGMENTED_LINE_SEARCH_FAILED",
+      "activated_events_in_failed_attempt": 0,
+      "model_evaluations_in_failed_attempt": 72,
+      "last_iteration": {
+        "iteration": 6,
+        "residual_norm": 224.43254617889025,
+        "residual_relative": 0.07039361661718395,
+        "constraint": 2.5353629368248243e-09,
+        "alpha": 0.0
+      },
+      "diagnostic_failure": null,
+      "trace_file": "attempt_trace.jsonl"
+    },
+    {
+      "attempt": 33,
+      "accepted_steps_before": 24,
+      "load_factor_start_kn": 145.1658423429031,
+      "requested_step_size": 0.0003814697265625,
+      "reason": "AUGMENTED_LINE_SEARCH_FAILED",
+      "activated_events_in_failed_attempt": 0,
+      "model_evaluations_in_failed_attempt": 220,
+      "last_iteration": {
+        "iteration": 15,
+        "residual_norm": 75.18953974155998,
+        "residual_relative": 0.0236306838084105,
+        "constraint": 9.58217798436676e-10,
+        "alpha": 0.0
+      },
+      "diagnostic_failure": null,
+      "trace_file": "attempt_trace.jsonl"
+    },
+    {
+      "attempt": 34,
+      "accepted_steps_before": 24,
+      "load_factor_start_kn": 145.1658423429031,
+      "requested_step_size": 0.00019073486328125,
+      "reason": "AUGMENTED_LINE_SEARCH_FAILED",
+      "activated_events_in_failed_attempt": 0,
+      "model_evaluations_in_failed_attempt": 139,
+      "last_iteration": {
+        "iteration": 8,
+        "residual_norm": 0.7098937171072904,
+        "residual_relative": 0.0002216990726886705,
+        "constraint": 6.511348048624922e-13,
+        "alpha": 0.0
+      },
+      "diagnostic_failure": null,
+      "trace_file": "attempt_trace.jsonl"
+    },
+    {
+      "attempt": 36,
+      "accepted_steps_before": 25,
+      "load_factor_start_kn": 145.17287503357642,
+      "requested_step_size": 4.76837158203125e-05,
+      "reason": "MODEL_EVALUATION_BUDGET_EXHAUSTED",
+      "activated_events_in_failed_attempt": 0,
+      "model_evaluations_in_failed_attempt": 400,
+      "last_iteration": {
+        "iteration": 31,
+        "residual_norm": 0.047632836828979584,
+        "residual_relative": 1.4879400289062823e-05,
+        "constraint": 7.359795455304487e-15,
+        "alpha": 0.0001220703125
+      },
+      "diagnostic_failure": null,
+      "trace_file": "attempt_trace.jsonl"
+    }
+  ],
+  "last_accepted_row": {
+    "accepted_step": 25,
+    "attempt": 35,
+    "load_factor_kn": 145.17287503357642,
+    "requested_step_size": 9.5367431640625e-05,
+    "newton_iteration_records": 21,
+    "model_evaluations": 147,
+    "activated_event_batches": 0,
+    "source_state_counts": "{\"U\": 1440}",
+    "residual_norm_N": 1.757119804866944e-06,
+    "normalized_residual": 2.5878664792113114e-11,
+    "arc_constraint": 6.856830969697068e-20,
+    "max_total_w_mm": 3.6333659585251263,
+    "observation_x_mm": 575.6259920593262,
+    "observation_y_mm": 1185.625992059326,
+    "loading_strain_face_1": -0.0002457102891510495,
+    "loading_strain_face_2": -0.00022131880598463133,
+    "tension_face_loading_strain": -0.00022131880598463133,
+    "compression_face_loading_strain": -0.0002457102891510495
+  },
+  "diagnostic_failure": null,
+  "current_load_factor_kn": 145.17287503357642,
+  "current_requested_step_size": 4.76837158203125e-05,
+  "current_attempt": 36,
+  "attempt_trace_file": "/mnt/data/N_MODULE_BRANCH_C_R22_WORK/batch_staging/panel_03/attempt_trace.jsonl",
+  "current_committed_source_states": {
+    "U": 1440
+  },
+  "call_chain": "unified_batch -> solve_source_active_arc_step -> BranchCGlobalModel.evaluate -> element/layer/material"
+}
