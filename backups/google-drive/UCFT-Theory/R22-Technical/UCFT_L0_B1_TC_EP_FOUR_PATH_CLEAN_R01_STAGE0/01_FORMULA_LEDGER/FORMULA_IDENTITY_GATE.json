@@ -1,0 +1,19 @@
+{
+  "project": "UCFT_L0_B1_TC_EP_FOUR_PATH_CLEAN_R01",
+  "stage": 0,
+  "status": "HARD_BLOCK_FORMULA_MISSING",
+  "FORMULA_IDENTITY_GATE": "FAIL",
+  "code_generation_allowed": false,
+  "numerical_results_allowed": false,
+  "missing": [
+    "U1 exact formula and normalization",
+    "U2 exact formula and normalization",
+    "V1 exact formula and normalization",
+    "V2 exact formula and normalization",
+    "five global residual integral equations",
+    "historical S1p fiber elastoplastic residual and tangent",
+    "local-to-global derivative/condensation chain"
+  ],
+  "conflict": "allowed current B1 locked document is a four-variable model, while the user contract requires the historical five-variable model",
+  "next_required_artifact": "original five-variable B1 derivation/code/conversation export containing exact basis and residuals"
+}

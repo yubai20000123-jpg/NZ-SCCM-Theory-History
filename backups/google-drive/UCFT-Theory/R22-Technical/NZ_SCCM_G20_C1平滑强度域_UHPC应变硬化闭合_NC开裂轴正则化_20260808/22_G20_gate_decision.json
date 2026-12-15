@@ -1,0 +1,91 @@
+{
+  "stage": "G20",
+  "identity": "SMOOTH_C1_STRENGTH_ENVELOPE_PLUS_UHPC_STRAIN_HARDENING_SOURCE_CLOSURE_PLUS_NC_CRACK_AXIS_REGULARIZATION",
+  "UHPC": {
+    "strain_hardening_source_closure": "PASS",
+    "strain_hardening_already_present_in_G16R": "PASS",
+    "project_crack_to_peak_delta_microstrain": 3380.0,
+    "project_crack_to_peak_delta_stress_MPa": 0.9671007539410557,
+    "project_hardening_secant_modulus_MPa": 286.1244834145135,
+    "TT_superellipse_p": 8,
+    "TT_p8_all_known_Liu_points_conservative": true,
+    "TC_C1_degree": 12,
+    "TC_all_source_points_conservative": true,
+    "CC_alpha_retained": 1.15832000673344
+  },
+  "NC": {
+    "G19_origin_zero_tension_artifact": "RETIRED",
+    "source_regularization": "Nguyen/Foster alpha1=10, conservative alpha2=0.3; C2 bridge only around source kinks",
+    "precracking_elastic_slope_normalized": 2.0,
+    "cracking_strain_over_eps_c0": 0.05,
+    "TC_C1_degree": 12,
+    "TT_superellipse_p": 8,
+    "CC_alpha_retained": 1.1843158623045873,
+    "scalar_degree70_candidate": "PASS_AS_UNIAXIAL_CANDIDATE_NOT_PRODUCTION",
+    "scalar_degree70_metrics": {
+      "degree": 70.0,
+      "coefficients": 71.0,
+      "fit_domain_min": -2.7,
+      "fit_domain_max": 1.7,
+      "sobolev_lambda": 0.01,
+      "RMS_error": 0.002357139444215115,
+      "P95_abs_error": 0.004973640515903488,
+      "max_abs_error": 0.020082339824016318,
+      "tangent_RMS_error": 0.09957501981873323,
+      "tangent_P95_abs_error": 0.1461958041452429,
+      "tangent_max_abs_error": 1.0474423065420455,
+      "U0": 2.7755575615628914e-17,
+      "dU0": 1.9999999999999993,
+      "U_minus1": -0.9999999999999998,
+      "dU_minus1": 5.551115123125783e-17,
+      "max_tension_stress_over_fc": 0.09989908890262597,
+      "min_compression_stress_over_fc": -0.999999999891361
+    },
+    "G19_to_G20_scalar_improvement": {
+      "G19_d70_RMS": 0.0095088006742615,
+      "G20_d70_RMS": 0.002357139444215115,
+      "RMS_reduction_percent": 75.21097007958701,
+      "G19_d70_P95": 0.0198570841086848,
+      "G20_d70_P95": 0.004973640515903488,
+      "P95_reduction_percent": 74.95281538477147,
+      "G19_d70_max": 0.0481311100387188,
+      "G20_d70_max": 0.020082339824016318,
+      "max_reduction_percent": 58.275760089760674
+    },
+    "legacy_2D_interaction_1_plus_0p05xy": "FAIL_ON_RESTORED_TENSION__REIDENTIFICATION_REQUIRED",
+    "legacy_reachable_domain_summary": [
+      {
+        "quadrant": "CC",
+        "n": 9358,
+        "pass_count": 9358,
+        "pass_fraction": 1.0,
+        "worst_margin": 0.0001420793041014834,
+        "max_utilization_like": 0.9998579206958985
+      },
+      {
+        "quadrant": "TC",
+        "n": 9004,
+        "pass_count": 5702,
+        "pass_fraction": 0.6332741003998223,
+        "worst_margin": -0.9225349485438225,
+        "max_utilization_like": 23.297106529573906
+      },
+      {
+        "quadrant": "TT",
+        "n": 1766,
+        "pass_count": 1682,
+        "pass_fraction": 0.9524348810872028,
+        "worst_margin": -0.7597024932996632,
+        "max_utilization_like": 1.7597024932996632
+      }
+    ]
+  },
+  "formal_locks": {
+    "strength_envelope_tangent_is_not_material_tangent": "LOCKED",
+    "material_tangent": "DIRECT_DERIVATIVE_OF_CURRENT_STRESS_MAP",
+    "physical_unknowns": "delta,A only",
+    "formal_spatial_numerical_quadrature": "NO",
+    "new_Pcr_Pu": "NOT_COMPUTED",
+    "Swartz24": "HOLD_UNTIL_NC_2D_CURRENT_INTERACTION_REIDENTIFIED_AND_CERTIFIED"
+  }
+}
