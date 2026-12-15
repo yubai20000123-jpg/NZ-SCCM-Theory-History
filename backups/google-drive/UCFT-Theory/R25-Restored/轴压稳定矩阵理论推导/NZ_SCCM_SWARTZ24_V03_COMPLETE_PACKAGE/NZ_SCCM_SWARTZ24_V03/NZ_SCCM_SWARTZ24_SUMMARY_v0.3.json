@@ -1,0 +1,109 @@
+{
+  "project": "NZ-SCCM-U v0.3",
+  "verdict": "NZ_SCCM_V03_POPULATION_VALIDATION = FAIL",
+  "matrix_family": {
+    "M0": "PASS",
+    "M1": "PASS",
+    "M2": "PASS",
+    "M3": "PASS",
+    "M4": "PASS",
+    "M5": "PASS_MATHEMATICAL_FIXTURES",
+    "M6": "PASS_ABSTRACT_COVERAGE",
+    "M7": "PASS_FROZEN",
+    "material_states_covered": [
+      "U",
+      "TC",
+      "TT",
+      "CC",
+      "TCX"
+    ],
+    "abstract_thickness_combinations": 56,
+    "abstract_surface_signatures": 20,
+    "abstract_block_samples": 47,
+    "max_block_closure_relative": 1.1051135984172898e-23,
+    "max_abs_D16": 251.34570697182193,
+    "max_abs_D26": 221.83785205754089
+  },
+  "population_execution": {
+    "panels_executed": 24,
+    "panel_status_raw": {
+      "COMPLETED_MATERIAL_PEAK_ONLY": 24
+    },
+    "panel_status_audited": {
+      "NUMERICAL_ROOT_FAILURE_WITH_MATERIAL_PEAK_CANDIDATE": 24
+    },
+    "bifurcation_roots": 72,
+    "accepted_direct_limit_roots": 0,
+    "rejected_direct_limit_attempts": 576,
+    "material_peak_candidates": 24,
+    "state_jump_candidates": 24,
+    "total_panel_runtime_s": 416.52620602500065,
+    "mean_panel_runtime_s": 17.355258584375026
+  },
+  "rejection_reasons": {
+    "too many function evaluations required": 555,
+    "POST_EVAL_FAIL:RuntimeError:U_LOCAL_FIXED_POINT_FAILED:route=TC:res=0.6812279663747035:status=3": 1,
+    "POST_EVAL_FAIL:RuntimeError:U_LOCAL_FIXED_POINT_FAILED:route=TC:res=1.6531415016311992:status=3": 1,
+    "POST_EVAL_FAIL:RuntimeError:U_LOCAL_FIXED_POINT_FAILED:route=TC:res=0.43029024384066056:status=3": 1,
+    "POST_EVAL_FAIL:RuntimeError:U_LOCAL_FIXED_POINT_FAILED:route=TC:res=1.6762787081945019:status=3": 1,
+    "POST_EVAL_FAIL:RuntimeError:U_LOCAL_FIXED_POINT_FAILED:route=TC:res=1.7869509560471069:status=3": 1,
+    "POST_EVAL_FAIL:RuntimeError:U_LOCAL_FIXED_POINT_FAILED:route=TC:res=0.9054603631826551:status=3": 1,
+    "POST_EVAL_FAIL:RuntimeError:U_LOCAL_FIXED_POINT_FAILED:route=TC:res=2.314162177347094:status=3": 1,
+    "POST_EVAL_FAIL:RuntimeError:U_LOCAL_FIXED_POINT_FAILED:route=TC:res=1.3791169992530408:status=3": 1,
+    "POST_EVAL_FAIL:RuntimeError:U_LOCAL_FIXED_POINT_FAILED:route=CC:res=1.5100401689476874:status=2": 1,
+    "POST_EVAL_FAIL:RuntimeError:U_LOCAL_FIXED_POINT_FAILED:route=CC:res=1.4889597555618002:status=2": 1,
+    "POST_EVAL_FAIL:RuntimeError:U_LOCAL_FIXED_POINT_FAILED:route=CC:res=1.7366194471847274:status=2": 1,
+    "POST_EVAL_FAIL:RuntimeError:U_LOCAL_FIXED_POINT_FAILED:route=TC:res=0.8928649278130988:status=3": 1,
+    "POST_EVAL_FAIL:RuntimeError:U_LOCAL_FIXED_POINT_FAILED:route=CC:res=2.2649666706882927:status=2": 1,
+    "POST_EVAL_FAIL:RuntimeError:U_LOCAL_FIXED_POINT_FAILED:route=TC:res=1.4492906973807707:status=3": 1,
+    "POST_EVAL_FAIL:RuntimeError:U_LOCAL_FIXED_POINT_FAILED:route=CC:res=2.1060976019379054:status=2": 1,
+    "POST_EVAL_FAIL:RuntimeError:U_LOCAL_FIXED_POINT_FAILED:route=TC:res=0.3423984335744671:status=3": 1,
+    "POST_EVAL_FAIL:RuntimeError:U_LOCAL_FIXED_POINT_FAILED:route=TC:res=0.658513219343573:status=3": 1,
+    "POST_EVAL_FAIL:RuntimeError:U_LOCAL_FIXED_POINT_FAILED:route=CC:res=2.0475051106312745:status=2": 1,
+    "POST_EVAL_FAIL:RuntimeError:U_LOCAL_FIXED_POINT_FAILED:route=TC:res=0.056620739661949526:status=3": 1,
+    "POST_EVAL_FAIL:RuntimeError:U_LOCAL_FIXED_POINT_FAILED:route=TC:res=1.129895480403632:status=3": 1,
+    "POST_EVAL_FAIL:RuntimeError:U_LOCAL_FIXED_POINT_FAILED:route=CC:res=0.26822013788716487:status=2": 1
+  },
+  "metrics": {
+    "bifurcation_vs_experimental_pcr": {
+      "n": 24,
+      "mean_ratio": 1.0075946508099853,
+      "bias_pct": 0.7594650809985126,
+      "mape_pct": 9.017689390415713,
+      "rmse_kn": 52.86690221295882,
+      "r2": 0.7817132267784472
+    },
+    "bifurcation_vs_nguyen_fe": {
+      "n": 24,
+      "mean_ratio": 1.0421730141940426,
+      "bias_pct": 4.217301419404254,
+      "mape_pct": 6.28833170302689,
+      "rmse_kn": 37.16758245489341,
+      "r2": 0.9021513927326472
+    },
+    "diagnostic_material_peak_vs_experimental_pf": {
+      "n": 24,
+      "mean_ratio": 1.458345513910161,
+      "bias_pct": 45.834551391016106,
+      "mape_pct": 45.834551391016106,
+      "rmse_kn": 232.73549998880907,
+      "r2": -2.0041713295689676
+    }
+  },
+  "mode_audit": {
+    "bifurcation_control_mode_counts": {
+      "2": 24
+    },
+    "matches_nguyen_group_level": 8,
+    "total": 24,
+    "formal_limit_modes_available": 0
+  },
+  "interpretation": [
+    "The frozen population batch completed all 24 panels without comparison data in the production solver.",
+    "No admissible perfect or imperfect direct limit root was obtained in 576 frozen attempts.",
+    "555 attempts exhausted the function-evaluation limit; 21 failed post-evaluation in Nguyen local TC/CC compatibility.",
+    "Therefore the batch does not establish mathematical nonexistence of limit roots; it establishes failure of the frozen direct-root realization.",
+    "Uniform-base material peaks overpredict experimental failure load and are diagnostic candidates only, not accepted Pu.",
+    "The bifurcation results reproduce the earlier load accuracy but retain m=2 for all panels and match Nguyen group-level mode evidence in 8/24."
+  ]
+}

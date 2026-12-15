@@ -1,0 +1,34 @@
+{
+  "identity": "NZ-SCCM-G14-PROJECT-REFERENCE-UHPC",
+  "status": "REFERENCE_FROZEN / PRODUCTION_COEFFICIENTS_NOT_FROZEN",
+  "material_dimension": "2D plane stress, current-value only",
+  "production_state_switches": "NONE",
+  "project_material_parameters": {
+    "Ec_MPa": 43400.0,
+    "fc_MPa": 141.1,
+    "eps_c0": 0.0035,
+    "ft_reference_MPa": 7.3,
+    "nu_reference": 0.2,
+    "steel_fibre_volume_fraction": 0.02
+  },
+  "normalized_material_coordinates": {
+    "definition": "x=e1/eps_c0, y=e2/eps_c0 in equivalent-uniaxial principal-strain coordinates",
+    "certification_box": [
+      -3.0,
+      2.1485714285714286
+    ]
+  },
+  "source_roles": {
+    "uniaxial_compression": "Wu-type smooth UHPC compression oracle retained as project material reference",
+    "uniaxial_tension": "Hiew 2024 2%-fibre direct-tension shape/strain qualification; stress amplitude is explicitly project-scaled",
+    "TC_current_interaction": "Diab/Ferche smooth beta(eps_t) synthesis",
+    "CC_TT_peak_qualification": "Liu 2024 recovered peak stress-strain coordinates",
+    "TC_path_dependent_validation": "Liu 2024 sequential/proportional paths",
+    "independent_TC_validation": "Leutbecher 2020/Data S1 + Lee 2017",
+    "TT_external_validation": "Shen 2020",
+    "design_boundary_check": "FHWA HRT-23-077"
+  },
+  "front_free_candidate_grammar": "F(x,y)=U(x)+x*y*D(x,y)",
+  "exact_uniaxial_reduction": "F(x,0)=U(x), F(0,y)=0 if U(0)=0",
+  "note": "This freezes the material-reference identity and qualification set, not a final production polynomial coefficient set."
+}

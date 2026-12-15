@@ -1,0 +1,7 @@
+﻿source_or_contract_item,program_variable,code_function,test_or_audit,status
+Nguyen Ch.3/4/6 production equations,unchanged R20 production objects,n_branch_c materials/layers/residual/global_model/source_path,R20 75/75 regression inherited; SHA-256 identical in R21,PASS_UNCHANGED
+Unified all-24 submission; no single-panel preview,panel payloads 1..24 and ProcessPool futures,audit/run_r21_swartz24_unified_batch.py::main,all 24 futures submitted before as_completed result consumption,PASS_SUBMISSION
+Identical temporary ft and imperfection inputs,BATCH_CONFIG; ft=0.10 fc_analysis; q0=b/400 one bulge,run_panel -> build_swartz_model,frozen r21_batch_config.json; no experimental load passed to solver,PASS_INPUT_FREEZE
+Complete Branch-C arc path before Pcr/Pu publication,accepted_rows; peak/postpeak gate,run_panel/_peak_confirmed/_detect_pcr,no panel returned a complete path; no Pcr/Pu file created,FAIL_NO_COMPLETE_PATH
+Exact failure evidence requirement,attempt/Newton/model-evaluation streaming,R20 solve_source_active_arc_step,step records only returned after step exit; four workers did not return,FAIL_DIAGNOSTIC_GAP
+No partial publication,swartz24_results absent; completed_panels=0,R21 termination cleanup,only progress snapshots retained in batch_failure_evidence,PASS_NO_PARTIAL_PUBLICATION

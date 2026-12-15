@@ -1,0 +1,51 @@
+{
+  "run_id": "N_MODULE_BRANCH_C_SWARTZ_R15",
+  "scope": "Temporary source-consistent closure of ft and q0; formal full-Branch-C Case-1 path",
+  "temporary_inputs": {
+    "ft_rule": "ft = 0.10 * fc_analysis",
+    "fc_analysis_rule": "fc_analysis = 0.85 * fcylinder (Nguyen Table 5.1 analysis strength)",
+    "case1_ft_mpa": 2.281,
+    "q0_field": "w0(x,y)=(b/400) sin(pi*x/b) sin(pi*y/a)",
+    "q0_amplitude_mm": 3.05,
+    "calibration_to_test": false
+  },
+  "case1": {
+    "status": "PEAK_CONFIRMED",
+    "accepted_points": 55,
+    "rejected_attempts": 1,
+    "layers": 3,
+    "first_cracking_load_kN": 434.3571223332477,
+    "first_cracking_states": {
+      "U": 856,
+      "TC": 8
+    },
+    "discrete_peak_kN": 439.23811740353807,
+    "refined_peak_kN": 439.34945299547655,
+    "peak_refinement_coordinate": -0.011379848367603737,
+    "postpeak_points": [
+      {
+        "i": 54,
+        "load_kN": 437.787065884001
+      },
+      {
+        "i": 55,
+        "load_kN": 438.4972969693377
+      }
+    ],
+    "strain_turn_before_peak_kN": null,
+    "strain_turn_status": "NOT_SEPARATELY_DETECTED_BEFORE_PEAK",
+    "experimental_buckling_kN": 556.4725240690885,
+    "experimental_buckling_method": "Southwell (Case 1; reported above failure load)",
+    "experimental_failure_kN": 490.1940220017071,
+    "Pu_over_Pf": 0.8962766440957262,
+    "Pu_error_pct": -10.372335590427383,
+    "max_relative_equilibrium": 0.00046821785843971845,
+    "peak_total_deflection_mm": 6.285770402199638,
+    "peak_states": {
+      "U": 848,
+      "TC": 16
+    }
+  },
+  "formal_24_panel_status": "NOT_RUN_IN_R15",
+  "reason_for_staged_stop": "Case-1 exposed and resolved two source-numericalization defects before batch release: premature strain-based cracking trigger and non-idempotent treatment of local equivalent-uniaxial secants."
+}

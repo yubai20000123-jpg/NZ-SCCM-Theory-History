@@ -1,0 +1,80 @@
+{
+  "release": "R21",
+  "highest_principle": "NO_SCOPE_EXPANSION",
+  "system_identity": "N-Y = Nguyen N-module overall plate framework + Yun Y-module local steel-shell response",
+  "active_module": "Nguyen N-module complete Branch C",
+  "Y_module": "OFF",
+  "batch_submission": "ALL_24_FUTURES_SUBMITTED_BEFORE_ANY_RESULT_CONSUMPTION",
+  "worker_count": 4,
+  "active_cases_at_termination": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "queued_cases_not_started_at_termination": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24
+  ],
+  "completed_panels": 0,
+  "formal_partial_results_published": false,
+  "formal_pcr_or_pu_values_created": false,
+  "batch_status": "ABORTED_NO_PARTIAL_PUBLICATION_GLOBAL_ARC_CORRECTOR_NONRETURN",
+  "termination_basis": "After more than 66 minutes, no active panel returned an accepted complete path or a formal failed step; the source-active global arc corrector remained inside repeated model evaluations. Continuing would be an unbounded run without auditable step/iteration return.",
+  "progress_at_termination": [
+    {
+      "evaluation_calls": 4650,
+      "last_requested_load_factor_kn": 320.97373934018293,
+      "q_norm": 6.996657122927692,
+      "timestamp": 1785652977.8233192,
+      "panel_case": 1
+    },
+    {
+      "evaluation_calls": 4700,
+      "last_requested_load_factor_kn": 259.751768069803,
+      "q_norm": 4.923144159494016,
+      "timestamp": 1785652987.5200312,
+      "panel_case": 2
+    },
+    {
+      "evaluation_calls": 5000,
+      "last_requested_load_factor_kn": 145.18013127389236,
+      "q_norm": 2.864315714921455,
+      "timestamp": 1785652987.945456,
+      "panel_case": 3
+    },
+    {
+      "evaluation_calls": 4500,
+      "last_requested_load_factor_kn": 375.404573483354,
+      "q_norm": 7.604908878468194,
+      "timestamp": 1785652984.8598273,
+      "panel_case": 4
+    }
+  ],
+  "material_point_exception_observed": false,
+  "single_failing_integration_point": "NOT_APPLICABLE_OR_NOT_IDENTIFIED; all observed evaluations continued to return and no material exception was emitted before termination",
+  "exact_arc_step_and_newton_iteration": "NOT_RECORDED_BY_R20_SOURCE_PATH_STREAMING; current solver only returns iteration records after an attempted step exits",
+  "diagnostic_contract_gap": "The formal batch contract requires exact step/Newton/integration-point evidence on failure, but the frozen R20 source-active arc step has no streaming record and no per-step evaluation budget. This gap prevents honest attribution beyond global corrector non-return.",
+  "frozen_r20_core_identical": true,
+  "next_unique_task": "Without changing Nguyen equations, add streaming attempt/iteration/evaluation diagnostics and a uniform per-attempt evaluation guard to the same source-active arc solver; rerun the unified all-24 submission. Do not calculate or publish any single-panel result.",
+  "observed_elapsed_seconds": 3970.5753467082977,
+  "elapsed_time_source": "batch PID file creation time to latest worker progress snapshot"
+}

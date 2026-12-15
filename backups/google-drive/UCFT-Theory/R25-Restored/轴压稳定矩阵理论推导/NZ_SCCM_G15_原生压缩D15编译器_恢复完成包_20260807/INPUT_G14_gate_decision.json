@@ -1,0 +1,22 @@
+{
+  "date": "2026-08-07",
+  "G14_material_reference_identity": "FROZEN_AS_PROJECT_REFERENCE",
+  "production_material_coefficients": "NOT_FROZEN",
+  "direct_full_spatial_expansion_compiler": "FAIL_SCALING",
+  "reason": "The costly stage is substitution/collection of the high-degree material polynomial into the continuous trigonometric-thickness strain field, not formation of a new structural matrix.",
+  "measured_total_time_degree10_s": 20.35481,
+  "measured_preintegration_terms_degree10": 112498,
+  "measured_power20_intermediate_terms": 1635403,
+  "measured_power20_runtime_s": 32.5516,
+  "naive_degree54_direct_expansion": "NOT_EXECUTED_BY_STOP_RULE",
+  "why_not_executed": "Measured support growth already demonstrates nonproductive combinatorial expansion; continuing to degree54 would violate the project's automatic stop/no-wasted-loop rule.",
+  "D15_moment_table": "SCALAR_LOOKUP_CACHE_NOT_MATRIX",
+  "physical_unknown_dimension": 2,
+  "new_structural_matrix_created": false,
+  "Pcr_Pu_computed": false,
+  "global_RK_authorized": false,
+  "G14_decision": "PASS_REFERENCE_FREEZE / FAIL_NAIVE_COMPILER / PASS_TO_COMPRESSED_D15_COMPILER",
+  "benchmark_spatial_integration_backend": "EXACT_FOURIER_EQUIVALENT_DIAGNOSTIC",
+  "formal_D15_Jpq_Zh_backend_benchmarked": "NO",
+  "next_backend_requirement": "COMPRESSED_NATIVE_D15_Jpq_Zh_WITH_LOW_ORDER_CROSSCHECK"
+}

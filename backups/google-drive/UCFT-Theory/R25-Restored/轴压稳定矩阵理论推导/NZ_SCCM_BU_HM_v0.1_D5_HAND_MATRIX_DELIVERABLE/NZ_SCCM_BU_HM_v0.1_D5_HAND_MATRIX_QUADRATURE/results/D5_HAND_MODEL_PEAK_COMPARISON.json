@@ -1,0 +1,79 @@
+[
+  {
+    "model": "D4-13x13x5基准",
+    "independent_concrete_points": 845,
+    "peak_kN": 417.84802134584197,
+    "peak_factor": 1.3187659590596728,
+    "A_peak_mm": 29.88751767,
+    "error_vs_D4_percent": 0.0,
+    "error_vs_test_percent": 13.449164527410648,
+    "identity": "数值基准",
+    "gate_5pct": "BASELINE"
+  },
+  {
+    "model": "HM18",
+    "independent_concrete_points": 18,
+    "peak_kN": 467.30719659281266,
+    "peak_factor": 1.38,
+    "A_peak_mm": 24.6506460129526,
+    "error_vs_D4_percent": 11.836642204902192,
+    "error_vs_test_percent": 26.877736216971073,
+    "identity": "候选手算矩阵",
+    "gate_5pct": "FAIL"
+  },
+  {
+    "model": "HM36",
+    "independent_concrete_points": 36,
+    "peak_kN": 467.30719659281255,
+    "peak_factor": 1.38,
+    "A_peak_mm": 24.6506460129526,
+    "error_vs_D4_percent": 11.83664220490217,
+    "error_vs_test_percent": 26.877736216971048,
+    "identity": "候选手算矩阵",
+    "gate_5pct": "FAIL"
+  },
+  {
+    "model": "HM30-Y5",
+    "independent_concrete_points": 30,
+    "peak_kN": 439.1970661919458,
+    "peak_factor": 1.2688281250000009,
+    "A_peak_mm": 26.42125234042039,
+    "error_vs_D4_percent": 5.1092846574553485,
+    "error_vs_test_percent": 19.245605284620915,
+    "identity": "积分阶次诊断",
+    "gate_5pct": "FAIL"
+  },
+  {
+    "model": "HM45-coarse",
+    "independent_concrete_points": 45,
+    "peak_kN": 411.4876928880308,
+    "peak_factor": 1.398828125000001,
+    "A_peak_mm": 32.166934785200375,
+    "error_vs_D4_percent": -1.522163115030506,
+    "error_vs_test_percent": 11.722283190664129,
+    "identity": "积分阶次诊断",
+    "gate_5pct": "PASS"
+  },
+  {
+    "model": "HM45-selected",
+    "independent_concrete_points": 45,
+    "peak_kN": 411.4287829439161,
+    "peak_factor": 1.3144485299563213,
+    "A_peak_mm": 30.808277943220848,
+    "error_vs_D4_percent": -1.5362615290722803,
+    "error_vs_test_percent": 11.70628865772212,
+    "identity": "选定手算矩阵",
+    "gate_5pct": "PASS"
+  },
+  {
+    "model": "Case21试验破坏",
+    "independent_concrete_points": null,
+    "peak_kN": 368.313,
+    "peak_factor": null,
+    "A_peak_mm": null,
+    "error_vs_D4_percent": -11.854793804286833,
+    "error_vs_test_percent": 0.0,
+    "identity": "试验基准",
+    "gate_5pct": "REFERENCE"
+  }
+]

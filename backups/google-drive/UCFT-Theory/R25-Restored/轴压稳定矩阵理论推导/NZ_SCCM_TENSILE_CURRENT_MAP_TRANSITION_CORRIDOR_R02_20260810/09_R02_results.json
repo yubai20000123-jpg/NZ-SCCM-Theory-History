@@ -1,0 +1,35 @@
+{
+  "R02_status": "PASS_DIAGNOSTIC_WITH_REFRAME",
+  "baseline": {
+    "xcr": 0.04998717945397425,
+    "eta_pi0": 0.0024993589726987125,
+    "eta_r0": 0.05,
+    "ft_ref_over_fc": 0.09884559885573499,
+    "ft_ref_lambda": 0.054152,
+    "curvature_peaks": [
+      11582.934730380706,
+      4330.018635319083,
+      311.2814103705186
+    ]
+  },
+  "main_findings": {
+    "k_1p25_mean_curvature_reduction_percent": 19.77289442073221,
+    "k_1p25_TC_stress_p95_over_fc": 0.002103136367394204,
+    "k_1p25_TC_tangent_p95_over_kappa": 0.043840107928893535,
+    "k_1p5_mean_curvature_reduction_percent": 32.96191323912967,
+    "k_1p5_TC_tangent_p95_over_kappa": 0.0973384399252142,
+    "full_domain_degree32_T_error": 0.31806370052085836,
+    "lambda_plus_degree32_T_error": 0.022834069879683703,
+    "lambda_minus_degree6_T_abs_error": 5.192383171646539e-12
+  },
+  "decision": {
+    "pure_width_widening": "INSUFFICIENT_AS_SOLE_SOLUTION",
+    "k_1p25": "RETAIN_MODERATE_MATERIAL_CANDIDATE",
+    "k_1p5": "RETAIN_STRONGER_DIAGNOSTIC",
+    "k_ge_1p75": "HOLD_DUE_TANGENT_DISTURBANCE",
+    "spectral_reachable_domain_reduction": "PROMOTE_TO_NEXT_MAIN_ACTION",
+    "route_switch": false,
+    "case21_Pu_run": false,
+    "swartz24_run": false
+  }
+}

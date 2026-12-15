@@ -1,0 +1,20 @@
+{
+  "stage": "G26",
+  "date": "2026-08-08",
+  "formal_material": "G22 FINAL continuous K180*U70*M90 + H180",
+  "formal_material_point_cloud": false,
+  "formal_spatial_numerical_quadrature": false,
+  "diagnostic_quadrature_used_only_for_program_crosscheck": true,
+  "new_stable_spatial_basis": {
+    "s": "sin^2(X), shifted Chebyshev under arcsine D15 measure",
+    "t": "sin^2(Y), shifted Chebyshev under arcsine D15 measure",
+    "eta": "zeta^2, shifted Jacobi P_n^(0,-1/2)",
+    "odd_generator": "chi=sin(X)sin(Y)zeta; chi^2=s*t*eta"
+  },
+  "moment_first_dual_Clenshaw": "PASS_THROUGH_DEGREE_20_CONTINUOUS_CROSSCHECK",
+  "old_expand_then_integrate": "REJECTED_NUMERICAL_CANCELLATION",
+  "full_G22_fixed_state_performance": "TIMEOUT_20S_CONTROLLED_BENCHMARK",
+  "material_physics_reopened": false,
+  "new_Pcr_Pu": false,
+  "next_formal_task": "Optimize the same parity-orthogonal dual-moment contraction data structure; do not fit a material-state surrogate."
+}

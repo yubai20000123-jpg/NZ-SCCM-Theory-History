@@ -1,0 +1,30 @@
+{
+  "identity": "NZ_SCCM_BU_v0.2_D1_B200_IMPERFECT_TANGENT_FEASIBILITY",
+  "case": 21,
+  "A0_rule": "b/200",
+  "A0_mm": 6.1,
+  "imperfection_mode": 2,
+  "active_mode": 2,
+  "primary_quadrature": "13x13 area, 5-point thickness",
+  "preliminary_local_peak": {
+    "factor_eps_c0": 0.47,
+    "P_kN_approx": 309.374,
+    "A_increment_mm_approx": 11.6394,
+    "total_amplitude_mm_approx": 17.7394,
+    "Q_N_approx": -0.793,
+    "KAA_N_per_mm_approx": 2226.71
+  },
+  "first_postpeak_point": {
+    "factor_eps_c0": 0.48,
+    "P_kN_approx": 308.887,
+    "A_increment_mm_approx": 11.8511,
+    "total_amplitude_mm_approx": 17.9511,
+    "Q_N_approx": -4.271,
+    "KAA_N_per_mm_approx": 2278.79
+  },
+  "visited_concrete_states": "U and TC; TT/CC/TCX not reached in complete saved records",
+  "direct_tangent_relative_difference": "about 1.0% in U and 2.0% in U+TC for h=1e-3 to 1e-4 mm (7x7 audit)",
+  "verdict": "PASS_LIMITED_FEASIBILITY_ONLY",
+  "formal_ultimate_capacity_authorized": false,
+  "termination": "13x13 extension stopped by tool execution timeout after factor 0.48; not a Newton failure at 0.48"
+}

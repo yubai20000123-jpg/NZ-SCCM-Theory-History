@@ -1,0 +1,7 @@
+﻿material,sector,low_parameter_target,parameter_value,reason,status
+NC,CC,c_i*=c_i[1+a_cc*c1*c2],0.10723292493624159,equal-biaxial point touches conservative CC ellipse; axes remain uniaxial,FROZEN_AS_PHYSICAL_TARGET
+NC,TC/CT,c*=c(1-tau); tensile component not amplified,1.0,deliberately conservative relative to G20 C1 TC envelope,FROZEN_AS_PHYSICAL_TARGET
+NC,TT,tau_i*=tau_i[1-a_t*tau_j^8],0.08299595679532878,axes unchanged; equal biaxial gives 2^(-1/8) ft,FROZEN_AS_PHYSICAL_TARGET
+UHPC,CC,same CC algebra with UHPC alpha_cc,0.09000000000000008,UHPC biaxial compression enhancement retained,TRANSFERABLE_FORM
+UHPC,TC/CT,do not copy NC c(1-tau) as production law,,Liu shows strong loading-path effects,SEPARATE_UHPC_IDENTIFICATION
+UHPC,TT,same p=8 envelope + Hiew tensile backbone,0.08299595679532878,envelope shape transfers; interior response remains fibre-bridged strain hardening,TRANSFERABLE_FORM_WITH_UHPC_BACKBONE

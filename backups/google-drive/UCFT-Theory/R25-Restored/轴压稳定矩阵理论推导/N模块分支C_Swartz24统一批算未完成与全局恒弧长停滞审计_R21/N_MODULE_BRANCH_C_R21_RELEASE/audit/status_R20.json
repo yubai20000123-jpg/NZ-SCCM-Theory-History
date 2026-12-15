@@ -1,0 +1,37 @@
+{
+  "release": "R20",
+  "highest_principle": "NO_SCOPE_EXPANSION",
+  "system_identity": "N-Y = Nguyen N-module overall plate framework + Yun Y-module local steel-shell response",
+  "N_module": "Nguyen complete Branch C",
+  "Y_module": "OFF",
+  "nguyen_chapter_3_material_changed_from_R19": false,
+  "nguyen_chapter_4_discretization_changed_from_R19": false,
+  "nguyen_chapter_6_residual_or_source_tangent_changed_from_R19": false,
+  "only_production_file_changed_from_R19": "n_branch_c/source_path.py",
+  "allowed_numerical_changes": [
+    "dimensionless column scaling based on the existing arc-length metric",
+    "row equilibration of the same predictor and augmented Newton linear systems",
+    "limited multisecant globalization of unchanged source-Newton corrections"
+  ],
+  "local_material_gate": "PASS",
+  "source_handoff_gate": "PASS_SOURCE_EXACT_WITH_RECORDED_SOURCE_DISCONTINUITIES",
+  "natural_global_paths_gate": "PASS",
+  "full_unconstrained_multidof_source_arc_gate": "PASS_AUDIT_ONLY",
+  "source_event_peak_postpeak_gate": "PASS",
+  "transaction_rollback_gate": "PASS_REGRESSION",
+  "P_A_degenerations": "PASS_REGRESSION_ONLY",
+  "regression_tests": "75/75 PASS IN FOUR DETERMINISTIC PARTITIONS",
+  "compileall": "PASS",
+  "pre_swartz_audit_contract": "PASS",
+  "ready_for_swartz_24_panel_calculation": true,
+  "ready_for_swartz_24_panel_unified_batch_attempt": true,
+  "swartz_panels_started": false,
+  "single_or_partial_panel_results": false,
+  "temporary_swartz_inputs": {
+    "imperfection_amplitude": "b/400",
+    "imperfection_field": "(b/400) sin(pi x/b) sin(pi y/a), projected to [w0,w0,x,w0,y,w0,xy]",
+    "concrete_tensile_strength": "ft = 0.10 fc,analysis",
+    "classification": "TEMPORARY_PROJECT_INPUT_NOT_REPORTED_SWARTZ_FACT"
+  },
+  "next_unique_task": "freeze R20 and execute one unified batch attempt for all 24 Swartz panels with identical code, inputs, mesh, boundary conditions and solver controls; no single-panel preview and no per-panel tuning"
+}

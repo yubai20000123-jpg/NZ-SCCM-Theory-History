@@ -1,0 +1,8 @@
+﻿source,original object,program variables,code,test/evidence,status
+Nguyen Ch.3 / Appendix B,ft is an independent concrete input,NguyenConcreteParameters.ft,temporary_swartz_tensile_strength,tests/test_r15_temporary_inputs.py; tests/test_materials.py,PASS; temporary value not source-measured
+Nguyen Sec.3.4.2,Cracking when biaxial strength envelope is breached,"base.stress[0], sig1p",NguyenConcreteMonotonic.update,tests/test_r13_source_event_arc.py,PASS; removed non-source e1>=sig1p/E0 trigger
+Nguyen Ch.3 equivalent-uniaxial TC route,TC source equations with E1=E0 and compressive secant E2,"alpha,E2,eps1u,eps2u",_uncracked_tc_reduced_fallback,tests/test_materials.py::test_nguyen_tc_reduced_source_solver_quadrant_edge_regression,PASS
+Nguyen nonlinear elastic undamaged response,Current strain maps to one current source response,"strain -> stress,tangent",_uncracked_response,tests/test_materials.py::test_nguyen_undamaged_return_is_idempotent_at_identical_strain,PASS
+Nguyen Ch.6 Eq.(6.1)-(6.36),w=w0+wm; full coupled layered residual,"q0,qm,qw,lambda",build_swartz_model; BranchCGlobalModel.evaluate,R12 gates + R15 Case-1 path,PASS
+Nguyen Ch.6 nonlinear solution recommendation,Newton / modified Newton / Constant Arc-Length,"q,lambda,committed state",solve_fixed_load; solve_source_active_arc_step,R10-R12 tests; R15 peak path,PASS
+Swartz experimental buckling identification,Surface-strain turn / deflection / Southwell depending specimen,eps_tension_face,observe_swartz_kinematics,case_01_full_path_R15.csv,No distinct prepeak strain turn in Case-1

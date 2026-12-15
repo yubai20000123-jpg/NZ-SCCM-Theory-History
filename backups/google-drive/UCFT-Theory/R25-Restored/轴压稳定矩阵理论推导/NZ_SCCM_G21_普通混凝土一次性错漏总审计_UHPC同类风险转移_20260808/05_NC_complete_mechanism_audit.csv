@@ -1,0 +1,17 @@
+﻿mechanism,source_identity,current_project_treatment,audit_status,priority,UHPC_transfer_judgment
+Initial elasticity / Poisson coupling,Nguyen equivalent-uniaxial framework,fixed nu=0.18 current transform,PASS_WITH_PROJECT_SIMPLIFICATION,LOW,"same category in UHPC; use UHPC Ec,nu"
+Compression ascending + peak,Saenz / source peak,smooth normalized curve with exact peak,PASS_FOR_SWARTZ_RANGE,LOW,Saenz must not be copied to 141.1 MPa UHPC
+Compression post-peak / crushing,Nguyen bilinear to 0.1 peak at gamma2=10,smoother conservative current continuation,PROJECT_BIAS_EXPLICIT,HIGH,same category in UHPC; use UHPC-specific post-peak law
+Pre-cracking tension elasticity,linear E0 to cracking envelope,restored in G20,PASS,HIGH,UHPC also needs elastic pre-cracking
+Post-cracking tension,Foster alpha1=10; alpha2~0.3-0.7,alpha2=0.3 conservative project lock,CONSERVATIVE_PROJECT_LOCK,HIGH,do not transfer; UHPC uses fibre-bridged hardening/softening
+Biaxial CC enhancement,Nguyen/Kupfer-type envelope,smooth conservative CC ellipse,PASS_ENVELOPE,MEDIUM,yes; UHPC has its own CC enhancement
+TC compression softening,Nguyen cracked TC,C1 envelope closed; global current polynomial still known implementation gate,ACTIVE_IMPLEMENTATION_GATE,CRITICAL,yes; UHPC is more path-sensitive
+TT cracking / strength,Nguyen cracked TT,p=8 smooth conservative envelope,PASS_ENVELOPE,MEDIUM,shape can transfer; UHPC response uses Hiew hardening
+Crack shear retention,Nguyen beta law,no independent fixed-crack beta state in memoryless surface,FORMAL_PROJECT_APPROXIMATION,HIGH,same issue; NC beta cannot be copied because fibres bridge cracks
+Dilation removal after cracking,Nguyen cracked-state operator,no independent history switch,FORMAL_PROJECT_APPROXIMATION,MEDIUM,UHPC dilation is material-specific
+Cracked-concrete crushing TCX,Nguyen explicit TC->TCX state,same current post-peak surface; no separate history state,FORMAL_PROJECT_APPROXIMATION,HIGH,same category exists in UHPC; source TCX/history incomplete
+Finite source jumps U->TC/TT/CC,Nguyen source handoff,C1/C2 regularization for analytic production,FORMAL_PROJECT_APPROXIMATION,MEDIUM,UHPC tension smoother; TC path changes remain
+Stress/tangent consistency,tangent derived from same source relation,production tangent always derivative of same stress map,PASS_PRINCIPLE__SOURCE_TANGENT_FIDELITY_OPEN,CRITICAL,same issue already appears in UHPC degree70
+Full-domain boundedness,global D15 requirement,G18 q4/q6 and G20 legacy interaction failed outside anchors,ACTIVE_IMPLEMENTATION_GATE,CRITICAL,same certificate mandatory for UHPC
+Rebar-bond tension stiffening,Foster alpha2 reinforcement dependent,alpha2=0.3 while steel stays explicit,SOURCE_STYLE_RETAINED_CONSERVATIVELY,MEDIUM,"UHPC fibre bridging is material-intrinsic, not bar-bond alpha2"
+Material history / crack orientation,Nguyen fixed states and crack directions,monotonic memoryless current-surface approximation,FORMAL_PROJECT_APPROXIMATION,HIGH,yes; Liu directly shows UHPC TC loading-path dependence

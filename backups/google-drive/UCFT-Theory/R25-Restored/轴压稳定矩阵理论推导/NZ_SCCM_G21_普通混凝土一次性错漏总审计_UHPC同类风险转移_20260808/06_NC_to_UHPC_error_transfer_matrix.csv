@@ -1,0 +1,12 @@
+﻿issue,ordinary_concrete,UHPC_occurrence,required_action
+Zero-tension-at-origin cliff,old NC G19,NO,never import; Hiew is elastic -> strain-hardening -> strain-softening
+Stress-good but tangent-poor certificate,YES,YES,joint stress+tangent qualification is mandatory; UHPC is smoother/easier
+CC enhancement omitted by over-conservative model,YES risk,YES risk,retain material-specific CC enhancement
+TC interaction unbounded outside anchors,YES,YES risk,UHPC full-domain gate mandatory; respect Liu path effects
+TT envelope overshoot,YES risk,YES risk,p=8 envelope can transfer; UHPC interior tensile law cannot
+Crack shear-transfer omission,YES,"YES, potentially more important",do not copy NC beta; fibres alter crack transfer
+Post-crushing continuation mismatch,YES,YES category,use material-specific compression post-peak law
+History removed by memoryless surface,YES,YES,lock as explicit approximation; Liu TC path effects remain
+Saenz validity range,acceptable for Swartz fc<70 MPa,NOT transferable,do not use as UHPC production compression at fc=141.1 MPa
+Foster alpha2 uncertainty,NC-specific,NO direct transfer,UHPC uses fibre-bridged tensile material law
+Third-principal-stress/confinement omission,minor in 2D Swartz benchmark,EXTRA UHPC boundary,retain triaxial DP/W-W as separate UHPC qualification boundary

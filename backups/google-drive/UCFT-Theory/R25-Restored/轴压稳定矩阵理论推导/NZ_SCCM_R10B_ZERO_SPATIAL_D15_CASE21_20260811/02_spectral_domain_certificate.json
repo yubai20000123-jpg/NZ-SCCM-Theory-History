@@ -1,0 +1,40 @@
+{
+  "search_box": {
+    "D": [
+      0.78,
+      0.9
+    ],
+    "q": [
+      0.0015,
+      0.0021
+    ]
+  },
+  "M_max": 0.035204737229723046,
+  "B_max": 0.07844047893484817,
+  "certified_diagonal_gap_lower": 0.7501654769239635,
+  "X12_abs_upper": 0.07393361291718553,
+  "eigenvalue_correction_upper": 0.007286631132909724,
+  "lambda_plus_certified": [
+    -0.09565912065225385,
+    0.10294575178516358
+  ],
+  "lambda_minus_certified": [
+    -1.0029457517851634,
+    -0.6843408793477461
+  ],
+  "compiler_intervals_with_margin": {
+    "lambda_plus": [
+      -0.1,
+      0.105
+    ],
+    "lambda_minus": [
+      -1.01,
+      -0.68
+    ],
+    "single_polynomial_hull": [
+      -1.01,
+      0.105
+    ]
+  },
+  "proof_note": "For r=ell/b=1, X11-X22 >= D-M/(1+nu). Using 0<=u^2,v^2<=1 and C=B/(1-nu)>=2 M/(1-nu^2), the diagonal correction is bounded by |X11|<=C and |X22+D|<=C. The eigenvalue off-diagonal correction is <= |X12|^2/gap."
+}

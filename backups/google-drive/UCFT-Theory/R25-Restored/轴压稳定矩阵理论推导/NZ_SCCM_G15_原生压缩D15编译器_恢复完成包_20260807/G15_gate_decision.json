@@ -1,0 +1,41 @@
+{
+  "stage": "G15",
+  "identity": "NZ-SCCM native compressed D15 compiler",
+  "date": "2026-08-07",
+  "forensic_resume": "PASS",
+  "formal_moment_grammar": "J_pq * J_rs * Z_h",
+  "physical_unknowns": ["delta", "A"],
+  "new_structural_matrix": false,
+  "spatial_numerical_quadrature": false,
+  "load_stepping": false,
+  "panel_load_calibration": false,
+  "compiler_architecture": [
+    "canonical trigonometric reduction",
+    "Cayley-Hamilton/Newton H_n recurrence",
+    "dependent common factor S(A)=a0*A+A^2/2 retained until post-integration",
+    "D15 scalar moment contraction",
+    "final dependent-factor substitution",
+    "output-level P/R_A/L algebra"
+  ],
+  "crosschecks": {
+    "compressed_D15_vs_raw_exact_Fourier": "PASS",
+    "dependent_S_factor_vs_fully_expanded_A": "PASS",
+    "native_cpp_vs_python_reference": "PASS",
+    "nonzero_D4_principal_invariantization": "PASS",
+    "G14_slot_degree_regression": "PASS"
+  },
+  "degree54_reference_compile": {
+    "status": "PASS",
+    "P_nonzero_coefficients": 3024,
+    "R_A_nonzero_coefficients": 3079,
+    "L_nonzero_coefficients": 11664,
+    "deg_P": 108,
+    "deg_R_A": 109,
+    "deg_L": 214
+  },
+  "production_material_coefficients": "NOT_FROZEN",
+  "Pcr_Pu_computed": false,
+  "Swartz24_computed": false,
+  "decision": "PASS_COMPRESSED_D15_COMPILER",
+  "next_task_not_executed": "Freeze/certify actual production U,D coefficients under the G14 source-reference contract, compile actual P/R_A/L with G15, then return to G13 bounded all-real-root certification."
+}

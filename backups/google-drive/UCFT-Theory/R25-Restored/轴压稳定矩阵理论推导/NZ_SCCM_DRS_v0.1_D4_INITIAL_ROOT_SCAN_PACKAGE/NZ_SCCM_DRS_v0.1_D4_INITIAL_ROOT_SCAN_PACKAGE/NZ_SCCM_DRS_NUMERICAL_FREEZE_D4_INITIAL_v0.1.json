@@ -1,0 +1,52 @@
+{
+  "stage": "D4_INITIAL_SIGN_CHANGE_ROOT_SCAN",
+  "scope": "all 24 cases; m=1,2,3; perfect and fixed b/400 imperfection",
+  "area_gauss_order": 3,
+  "thickness_gauss_order": 5,
+  "delta_factor_times_eps_c0": [
+    0.0,
+    0.25,
+    0.5,
+    0.75,
+    1.0,
+    1.25,
+    1.5
+  ],
+  "amplitude_over_h_grid": [
+    -1.0,
+    -0.5,
+    -0.25,
+    -0.1,
+    0.0,
+    0.1,
+    0.25,
+    0.5,
+    1.0
+  ],
+  "D4A_grid_zero_tolerance_N": 5.0,
+  "D4B_coarse_bisection_tolerance_N": 100.0,
+  "D4B_bisection_limit": 10,
+  "D4B_early_discontinuity_check_after_evaluations": 4,
+  "D4B_early_discontinuity_residual_contraction_rule": "reject if best |Q| > max(10*q_tol, 0.45*initial endpoint minimum |Q|)",
+  "allowed_algorithms": [
+    "direct evaluation",
+    "sign-change detection",
+    "bisection",
+    "residual-based discontinuity rejection"
+  ],
+  "forbidden_algorithms": [
+    "global Jacobian",
+    "Newton",
+    "arc length",
+    "Schur condensation",
+    "augmented limit-point system"
+  ],
+  "not_executed_yet": [
+    "tangent-root local |Q| minimization",
+    "amplitude-range adaptive expansion",
+    "delta-range adaptive expansion",
+    "full multi-history branch propagation",
+    "peak and post-peak refinement"
+  ],
+  "interpretation": "D4 initial root map only; accepted roots are not ultimate loads."
+}
