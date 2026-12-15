@@ -1,0 +1,99 @@
+{
+  "stage": "R19",
+  "scope": "N-module Nguyen complete Branch C only; no Swartz specimen solved",
+  "natural_global_paths": {
+    "U_TO_TC": {
+      "increments": 20,
+      "initial_state": "U",
+      "final_state": "TC",
+      "transition_steps": [
+        {
+          "step": 10,
+          "state": "TC"
+        }
+      ],
+      "maximum_free_residual_norm": 3.6450773090749405e-11
+    },
+    "U_TO_CC": {
+      "increments": 20,
+      "initial_state": "U",
+      "final_state": "CC",
+      "transition_steps": [
+        {
+          "step": 17,
+          "state": "CC"
+        }
+      ],
+      "maximum_free_residual_norm": 4.1159031748919956e-11
+    },
+    "U_TO_TC_TO_TCX": {
+      "increments": 40,
+      "initial_state": "U",
+      "final_state": "TCX",
+      "transition_steps": [
+        {
+          "step": 8,
+          "state": "TC"
+        },
+        {
+          "step": 21,
+          "state": "TCX"
+        }
+      ],
+      "maximum_free_residual_norm": 1.4896012866446834e-11
+    }
+  },
+  "real_material_source_active_arc": {
+    "accepted_steps": 59,
+    "rejected_attempts": 0,
+    "material_points": 45,
+    "source_events": 2,
+    "first_TC_step": 34,
+    "first_TCX_step": 58,
+    "peak_step": 57,
+    "peak_load_factor": 1.9212440184414898,
+    "peak_amplitude": 0.4950856852500192,
+    "postpeak_step_1_load_factor": 1.915041469719339,
+    "postpeak_step_2_load_factor": 1.9068584828502972,
+    "last_amplitude": 0.5344207940291396,
+    "last_load_factor": 1.9068584828502972,
+    "maximum_converged_residual_norm": 1.9252183847129345e-08,
+    "maximum_converged_arc_constraint_abs": 2.3017854332632592e-11
+  },
+  "rejected_step_transaction": {
+    "accepted": false,
+    "reason": "MAX_ITERATIONS",
+    "returned_q_equals_start": true,
+    "returned_load_equals_start": true,
+    "returned_committed_state_is_start_object": true,
+    "returned_source_states": {
+      "U": 45
+    },
+    "iteration_records": 2
+  },
+  "core_source_byte_identical_to_R18": true,
+  "arc_audit_fixture": {
+    "identity": "exact linear MPC/Galerkin projection of full Branch-C global equations",
+    "equilibrium": "r_a = T^T R_full(q=aT, lambda)",
+    "tangent": "k_a = T^T K_source T",
+    "load_derivative": "r_a,lambda = T^T R_full,lambda",
+    "full_mesh": "1x1 Nguyen concrete rectangle",
+    "thickness_layers": 5,
+    "material_points": 45,
+    "production_substitution": false
+  },
+  "gates": {
+    "U_TO_TC_GLOBAL": "PASS",
+    "U_TO_TT_GLOBAL": "PASS_INHERITED_R18",
+    "U_TO_CC_GLOBAL": "PASS",
+    "TC_TO_TCX_GLOBAL": "PASS",
+    "REAL_MATERIAL_ARC_SOURCE_EVENTS": "PASS",
+    "REAL_MATERIAL_ARC_PEAK_POSTPEAK": "PASS",
+    "REJECT_ROLLBACK": "PASS",
+    "BRANCH_P_A_REGRESSION": "PASS_BY_FULL_TEST_SUITE",
+    "FULL_UNCONSTRAINED_MULTIDOF_SOURCE_ARC": "OPEN",
+    "PRE_SWARTZ_AUDIT_CONTRACT": "PARTIAL_PASS",
+    "READY_FOR_SWARTZ_24_PANEL_UNIFIED_BATCH_ATTEMPT": false,
+    "SWARTZ_PANEL_RESULTS_CREATED": false
+  }
+}

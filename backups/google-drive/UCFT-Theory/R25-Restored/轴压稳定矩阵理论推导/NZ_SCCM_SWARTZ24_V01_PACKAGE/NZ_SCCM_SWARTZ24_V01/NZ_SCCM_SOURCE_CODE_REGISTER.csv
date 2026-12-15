@@ -1,0 +1,9 @@
+index,source,source_object,program_variables,code_object,verification,status,notes
+0,Nguyen Ch.3; Appendix B,U/TC/TT/CC/TCX stress and tangent,"strain, state, stress, tangent",nguyen_source_kernel.NguyenConcreteMonotonic,tests/test_nz_sccm.py; inherited R34 tests,PASS_REUSED_SOURCE_KERNEL,No new constitutive state added.
+1,Nguyen Appendix-B emod4,source tangent in U,"scalar_tangent, scalar_secant, nu",nz_sccm_core.source_tangent_for_response,test_source_tangent_u_is_finite,PASS,Source tangent reconstructed; analytical Branch-C audit derivative not substituted.
+2,Nguyen Eqs.3.81–3.83; Appendix-B stab_bar2,bilinear reinforcement,"steel strain, stress, tangent",nguyen_source_kernel.BilinearSteel,test_steel_yield_branch,PASS,Elastic/yield candidate states retained.
+3,Nguyen Table 5.1,Swartz 24 inputs,"t, fcyl, fc_analysis, p, z, eps_c0, E0",NZ_SCCM_SWARTZ24_INPUTS.csv,24-row input audit,PASS,Comparison columns sealed out of compute input.
+4,Zhou Ch.5 Eq.5-79,"Dx, Dy, H modal decomposition","D11,D22,D12,D21,D66,m,n",PanelEvaluator.modal_components,test_isotropic_zhou_degeneration_k4_aspect2; contribution closure,PASS_REDUCED_FORM,Uses full modal contraction for nonsymmetric source tangent.
+5,PROJECT_DERIVED_EXTENSION,direct state-consistent root isolation,"eps,m,lambda_min proxy",isolate_roots,test_root_case1_exists_and_crosses,PASS_NUMERICAL,Brent only inside sign-changing same-state interval.
+6,Nguyen Ch.4 boundary mapping,transverse base-state constraint,eps_x=0,PanelEvaluator.evaluate,not independently recovered in this branch,SOURCE_OPEN,Potentially load-bearing implementation hypothesis.
+7,Nguyen Ch.4 full Q4+Hermite16 stability operator,full-matrix equivalence,K+S versus reduced modal scalar,not implemented as equality test,none,OPEN,Required for later full Branch-C/Ch.4 cross-check; not used to overwrite NZ-SCCM.

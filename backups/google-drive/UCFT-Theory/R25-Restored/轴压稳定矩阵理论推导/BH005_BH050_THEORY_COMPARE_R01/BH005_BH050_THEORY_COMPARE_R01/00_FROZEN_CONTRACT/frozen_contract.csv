@@ -1,0 +1,17 @@
+item,value,status
+coordinate_mapping,theory x = transverse T; theory y = longitudinal L; z = thickness,FROZEN_COMPARISON_CONTRACT
+stress_mapping,sigma_T=sigma_x; sigma_L=sigma_y; tau_LT=tau_xy,FROZEN_COMPARISON_CONTRACT
+strain_mapping,eps_T0=eps_x0; eps_L0=eps_y0; kappa_T=kappa_x; kappa_L=kappa_y,FROZEN_COMPARISON_CONTRACT
+structural_front,FULL_2D_MARGUERRE_AIRY,FROZEN_ARCHITECTURE
+airy_stiffness,INITIAL_FULL_COMPOSITE_ABD,FROZEN_ARCHITECTURE
+formal_spatial_quadrature,0,FROZEN_ARCHITECTURE
+formal_thickness_quadrature,0,FROZEN_ARCHITECTURE
+material_points,0,FROZEN_ARCHITECTURE
+load_path_tracking,0,FROZEN_ARCHITECTURE
+history_state_machine,OFF_MAINLINE,FROZEN_ARCHITECTURE
+experiment_in_root_selection,0,FROZEN_ARCHITECTURE
+fem_in_root_selection,0,FROZEN_ARCHITECTURE
+effective_width_area,PROHIBITED_AS_PRODUCTION,FROZEN_ARCHITECTURE
+R06_yield_first,"sigma_cr,s^E >= fy => R06 = R04",FROZEN_R06
+R06_local_buckling_first,"sigma_cr,s^E < fy => radial first-local-yield projection of R02; return whole-width mean resultant",FROZEN_R06
+post_yield_local_U_history,not defined by R06,NA_THEORY_ARCHITECTURE

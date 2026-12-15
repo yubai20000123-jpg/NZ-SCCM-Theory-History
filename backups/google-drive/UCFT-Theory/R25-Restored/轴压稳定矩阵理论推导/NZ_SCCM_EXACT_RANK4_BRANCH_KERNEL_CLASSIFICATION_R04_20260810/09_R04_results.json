@@ -1,0 +1,211 @@
+{
+  "status": "PASS_WITH_NEGATIVE_SPECIAL_FUNCTION_RESULT",
+  "pi_minimal_relation": "4*eta**4*p**2 + 8*eta**2*p**2*z**2 - 4*eta**2*p*z**3 - eta**2*z**4 + 4*p**2*z**4 - 4*p*z**5",
+  "H_relation": "-a*hbar - er/4 + hbar**2",
+  "scalar_tower": [
+    {
+      "object": "lambda",
+      "role": "base scalar coordinate",
+      "generic_algebraic_degree_over_Qlambda": 1,
+      "radical_generators": "none",
+      "comment": "base field"
+    },
+    {
+      "object": "Pi_eta(lambda)",
+      "role": "smooth sign coordinate c/t",
+      "generic_algebraic_degree_over_Qlambda": 2,
+      "radical_generators": "sqrt(lambda^2+eta^2)",
+      "comment": "quadratic algebraic"
+    },
+    {
+      "object": "C(lambda)",
+      "role": "Saenz compression primitive",
+      "generic_algebraic_degree_over_Qlambda": 2,
+      "radical_generators": "same Pi_eta radical",
+      "comment": "rational transform of Pi_eta"
+    },
+    {
+      "object": "H(t/xcr;1)",
+      "role": "first tension transition",
+      "generic_algebraic_degree_over_Qlambda": 4,
+      "radical_generators": "Pi radical + H1 radical",
+      "comment": "quadratic over Pi field"
+    },
+    {
+      "object": "H(t/xcr;10)",
+      "role": "second tension transition",
+      "generic_algebraic_degree_over_Qlambda": 4,
+      "radical_generators": "Pi radical + H10 radical",
+      "comment": "quadratic over Pi field"
+    },
+    {
+      "object": "T(lambda)",
+      "role": "Foster tensile utilization",
+      "generic_algebraic_degree_over_Qlambda": 8,
+      "radical_generators": "Pi + H1 + H10",
+      "comment": "sum in compositum; generic degree <=8"
+    },
+    {
+      "object": "T(lambda)^8",
+      "role": "TT interaction primitive",
+      "generic_algebraic_degree_over_Qlambda": 8,
+      "radical_generators": "same field as T",
+      "comment": "power does not increase field degree"
+    },
+    {
+      "object": "U(lambda)",
+      "role": "uniaxial current master",
+      "generic_algebraic_degree_over_Qlambda": 8,
+      "radical_generators": "Pi + H1 + H10",
+      "comment": "contains C,t,T; generic degree <=8"
+    }
+  ],
+  "rank4_classification": [
+    {
+      "rank4_term": "U(lambda_plus)",
+      "separated_term_index": 1,
+      "generic_extension_degree_upper_bound_over_structural_base": 16,
+      "direct_Appell_F1_class": "NO",
+      "direct_Carlson_elliptic_class": "NO",
+      "classification": "No generic direct Appell/Carlson closure; nested radical tower remains."
+    },
+    {
+      "rank4_term": "C_plus^2 * C_minus",
+      "separated_term_index": 2,
+      "generic_extension_degree_upper_bound_over_structural_base": 8,
+      "direct_Appell_F1_class": "NO_GENERIC",
+      "direct_Carlson_elliptic_class": "POSSIBLE_ONLY_AFTER_FURTHER_REDUCTION",
+      "classification": "Only Pi radicals; simplest nonlinear interaction, but not automatically elliptic."
+    },
+    {
+      "rank4_term": "C_plus * T_minus",
+      "separated_term_index": 3,
+      "generic_extension_degree_upper_bound_over_structural_base": 32,
+      "direct_Appell_F1_class": "NO",
+      "direct_Carlson_elliptic_class": "NO_GENERIC",
+      "classification": "T carries two additional H radicals."
+    },
+    {
+      "rank4_term": "T_plus * T_minus^8",
+      "separated_term_index": 4,
+      "generic_extension_degree_upper_bound_over_structural_base": 128,
+      "direct_Appell_F1_class": "NO",
+      "direct_Carlson_elliptic_class": "NO",
+      "classification": "Highest generic radical compositum; T^8 does not raise scalar field degree but the two spectral branches combine."
+    }
+  ],
+  "named_function_gate": [
+    {
+      "integrand_class": "finite polynomial in I1,I2 / lambda",
+      "candidate_kernel": "finite Beta/D15 moments",
+      "R04_gate": "PASS_DIRECT",
+      "reason": "preferred if material accuracy/complexity permits"
+    },
+    {
+      "integrand_class": "1/(a+b s+c t+d s t)",
+      "candidate_kernel": "Appell F1 master kernel",
+      "R04_gate": "PASS_DIRECT",
+      "reason": "exact whole-domain formula exists"
+    },
+    {
+      "integrand_class": "rational numerator / same bilinear denominator^m",
+      "candidate_kernel": "parameter derivatives of Appell F1",
+      "R04_gate": "PASS_CONDITIONAL",
+      "reason": "small derivative family only"
+    },
+    {
+      "integrand_class": "single quartic/cubic square-root elliptic kernel",
+      "candidate_kernel": "Carlson RF/RD/RJ",
+      "R04_gate": "PASS_CONDITIONAL",
+      "reason": "stable named elliptic backend"
+    },
+    {
+      "integrand_class": "nested Pi + H1 + H10 radical tower",
+      "candidate_kernel": "Appell F1",
+      "R04_gate": "FAIL_GENERIC",
+      "reason": "not an Appell F1 kernel without additional approximation/reduction"
+    },
+    {
+      "integrand_class": "nested Pi + H1 + H10 radical tower",
+      "candidate_kernel": "Carlson RF/RD/RJ",
+      "R04_gate": "FAIL_GENERIC",
+      "reason": "generic algebraic degree exceeds genus-1 elliptic class"
+    },
+    {
+      "integrand_class": "large PF/Gauss-Manin connection",
+      "candidate_kernel": "auxiliary ODE/master system",
+      "R04_gate": "FAIL_PRODUCTION",
+      "reason": "retained audit only under Gate C"
+    }
+  ],
+  "domain_governance": {
+    "identity": "MATERIAL_NATIVE_SPECTRAL_DOMAIN_GOVERNANCE_R04",
+    "primary_domain": "MATERIAL_ADMISSIBLE_SPECTRAL_DOMAIN",
+    "secondary_domain": "STRUCTURAL_REACHABLE_SUBDOMAIN",
+    "rule": [
+      "The production material compiler must be qualified on the spectral domain admitted by the selected constitutive model, not on the Swartz24 reachable cloud.",
+      "Case21/Swartz reachable spectra may only be used as structural verification and optional efficiency diagnostics after the material-domain compiler is frozen.",
+      "The same compiler architecture must accept material-specific domain metadata, so NC and UHPC can use different admissible spectral ranges without changing the structural theory.",
+      "No experimental Pu may define, shrink, tune, or select the material spectral domain."
+    ],
+    "ordinary_concrete_source_facts": {
+      "equivalent_uniaxial_model": "Nguyen Chapter 3 / Darwin-Perknold equivalent strain framework",
+      "Saenz_strength_applicability": "Nguyen states Eq. 3.39 is valid for concrete strengths up to 70 MPa",
+      "tension_nontrivial_transition": "Nguyen/Foster tension stiffening evolves from eps_cr to alpha1*eps_cr, with alpha1=10; thereafter source branch is constant residual tension",
+      "compression_nontrivial_transition": "Nguyen post-crushing branch evolves from peak strain eps_p to gamma2*eps_p and then residual plateau; project G21 records exact source gamma2=10 before smooth conservative replacement",
+      "numeric_final_lambda_bounds": "NOT_FROZEN because final compact NC current operator is not yet frozen"
+    },
+    "UHPC_transfer_rule": {
+      "spectral_domain": "must be derived from the selected UHPC constitutive source/model itself",
+      "reuse_from_NC": "structural invariant machinery, rank/separable compilation logic, D15 kernel library, domain-governance interface",
+      "must_not_reuse_from_NC": "NC numerical lambda bounds or NC-specific tensile/crushing thresholds"
+    }
+  },
+  "decision": [
+    {
+      "item": "EXACT_RANK4_SEPARABILITY",
+      "status": "PASS",
+      "meaning": "retain; exact material-coordinate dimensional reduction"
+    },
+    {
+      "item": "MATERIAL_NATIVE_DOMAIN_GOVERNANCE",
+      "status": "PASS",
+      "meaning": "promoted; replaces any Swartz-defined production spectral domain"
+    },
+    {
+      "item": "SWARTZ24_AS_PRODUCTION_SPECTRAL_DOMAIN",
+      "status": "REJECT",
+      "meaning": "Swartz spectra are structural verification only"
+    },
+    {
+      "item": "FULL_SOURCE_EXACT_APPELL_CLOSURE",
+      "status": "FAIL_GENERIC",
+      "meaning": "nested radical tower does not match Appell class directly"
+    },
+    {
+      "item": "FULL_SOURCE_EXACT_CARLSON_CLOSURE",
+      "status": "FAIL_GENERIC",
+      "meaning": "full tower is generically beyond elliptic genus-1 form"
+    },
+    {
+      "item": "CC_ONLY_KERNEL",
+      "status": "HOLD_PROMISING",
+      "meaning": "lowest radical degree; inspect after final material target is frozen"
+    },
+    {
+      "item": "TENSION_TOWER_AS_EXACT_PRODUCTION_KERNEL",
+      "status": "FAIL_COMPLEXITY",
+      "meaning": "U/T carry Pi+H1+H10 tower; direct exact structural closure not small"
+    },
+    {
+      "item": "MATRIX_FUNCTION_DIVIDED_DIFFERENCE",
+      "status": "PASS_SUPPORT",
+      "meaning": "stable spectral reconstruction; does not itself integrate space"
+    },
+    {
+      "item": "NEXT_TASK",
+      "status": "MATERIAL_NATIVE_1D_PRIMITIVE_REFORMULATION_R05",
+      "meaning": "build compact scalar laws on material-native domains before D15"
+    }
+  ]
+}

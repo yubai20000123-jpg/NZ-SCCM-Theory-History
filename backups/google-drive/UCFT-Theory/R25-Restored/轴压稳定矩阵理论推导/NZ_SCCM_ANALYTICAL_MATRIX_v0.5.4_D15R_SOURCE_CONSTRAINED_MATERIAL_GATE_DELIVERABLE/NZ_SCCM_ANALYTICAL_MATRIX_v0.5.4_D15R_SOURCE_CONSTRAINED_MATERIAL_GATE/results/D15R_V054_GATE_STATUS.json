@@ -1,0 +1,59 @@
+{
+  "D15_INDEPENDENT_REBUILD": "PASS",
+  "D15_CURRENT_NONZERO_MAPPING_COUNT": 155,
+  "D15_HISTORICAL_156_COUNT": "OPEN_HISTORY_COUNT_ONLY",
+  "FROZEN_MATERIAL_SOURCE_MODIFIED": false,
+  "NEW_MATERIAL_MECHANISM": false,
+  "ZERO_SPATIAL_NUMERICAL_INTEGRATION": "PASS_BY_CONSTRUCTION",
+  "COMMON_GRAMMAR_AND_ORDER": "PASS",
+  "CERTIFICATION_DOMAIN": [
+    -1.6,
+    0.35
+  ],
+  "SCREENING_THRESHOLDS": {
+    "stress_scaled_rms_max": 0.05,
+    "stress_scaled_max_abs_max": 0.15,
+    "tangent_scaled_rms_event_clear_max": 0.15,
+    "tangent_scaled_max_abs_event_clear_max": 0.5
+  },
+  "MATERIAL_DECISIONS": {
+    "NSC": {
+      "stress_scaled_rms_max": false,
+      "stress_scaled_max_abs_max": false,
+      "tangent_scaled_rms_event_clear_max": false,
+      "tangent_scaled_max_abs_event_clear_max": false,
+      "all": false
+    },
+    "UHPC": {
+      "stress_scaled_rms_max": true,
+      "stress_scaled_max_abs_max": true,
+      "tangent_scaled_rms_event_clear_max": false,
+      "tangent_scaled_max_abs_event_clear_max": false,
+      "all": false
+    }
+  },
+  "COMMON_MATERIAL_RELEASE": "FAIL",
+  "SWARTZ24": "NOT_AUTHORIZED",
+  "YUNLU_COUPLING": "NOT_STARTED",
+  "CANDIDATE_COEFFICIENT_STATUS": "NOT_FROZEN",
+  "D15_EXACT_ENGINE_DIRECT_USE": "PASS_MATH_ENGINE_ONLY",
+  "RAW_MONOMIAL_COEFFICIENT_CONDITIONING": "FAIL",
+  "MONOMIAL_ROUNDTRIP_AUDIT": {
+    "NSC": {
+      "a_terms": 144,
+      "b_terms": 156,
+      "max_abs_coefficient": 532957857860.17065,
+      "roundtrip_abs_rms": 108.45444672218474,
+      "roundtrip_abs_max": 3343.3584611503647,
+      "reference_max": 1.9331564515624349
+    },
+    "UHPC": {
+      "a_terms": 144,
+      "b_terms": 156,
+      "max_abs_coefficient": 29054619955.00732,
+      "roundtrip_abs_rms": 13.4162870490225,
+      "roundtrip_abs_max": 531.2293426453533,
+      "reference_max": 1.0041692189240068
+    }
+  }
+}

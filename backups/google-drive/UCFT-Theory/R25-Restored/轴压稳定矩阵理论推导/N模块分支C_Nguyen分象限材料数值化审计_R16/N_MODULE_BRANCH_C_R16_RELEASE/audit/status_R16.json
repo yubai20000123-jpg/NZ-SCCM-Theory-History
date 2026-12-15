@@ -1,0 +1,63 @@
+{
+  "release": "N_MODULE_BRANCH_C_R16",
+  "scope": "N-Y system, N-module Nguyen complete Branch C only",
+  "boundary_expansion": false,
+  "y_module": "OFF",
+  "branch_p": "DEGENERATION_CHECK_ONLY",
+  "branch_a": "DEGENERATION_CHECK_ONLY",
+  "lfem": "DATA_ORGANIZATION_ONLY_NOT_USED_AS_THEORY",
+  "swartz_structural_calculation": "NOT_STARTED",
+  "single_panel_precalculation": "PROHIBITED_AND_NOT_PRESENT_IN_RELEASE",
+  "temporary_swartz_inputs": {
+    "imperfection_amplitude": "b/400",
+    "imperfection_field": "(b/400) sin(pi x/b) sin(pi y/a)",
+    "tensile_strength": "ft=0.10*fc_analysis",
+    "classification": "TEMPORARY_PROJECT_INPUT_NOT_SOURCE_FACT"
+  },
+  "r16_changes": {
+    "tt_route": "EXPLICIT_SOURCE_CALCULATION_0_UNKNOWNS",
+    "tc_route": "SOURCE_SPECIFIC_1_UNKNOWN_SECANT_MODULUS_SOLVE",
+    "cc_route": "SOURCE_SPECIFIC_2_UNKNOWN_SECANT_MODULI_SOLVE",
+    "generic_four_variable_root": "REMOVED_FROM_PRODUCTION",
+    "continuation": "PREVIOUS_ACCEPTED_SOURCE_STATE",
+    "strain_substepping": "ENABLED_SAME_SOURCE_EQUATIONS",
+    "event_localization": "ENABLED_NO_SMOOTHING",
+    "cracking_trigger": "BIAXIAL_ENVELOPE_STRESS_BREACH_ONLY"
+  },
+  "audit": {
+    "tests": 67,
+    "pytest": "PASS",
+    "compileall": "PASS",
+    "swartz_material_parameter_sets": 24,
+    "principal_strain_scan_points": 1056,
+    "scan_failures": 0,
+    "source_state_counts": {
+      "U": 312,
+      "TC": 144,
+      "TT": 312,
+      "CC": 192,
+      "TCX": 96
+    },
+    "max_local_source_stress_residual": 9.897948579966122e-11,
+    "repeat_stress_max_abs": 0.0,
+    "repeat_tangent_max_abs": 0.0,
+    "natural_paths": 96,
+    "max_fine_coarse_stress_relative_difference": 5.240386842854213e-07,
+    "max_fine_coarse_tangent_relative_difference": 5.085396932372473e-07,
+    "transition_continuity_cases": [
+      11,
+      12,
+      23,
+      24
+    ],
+    "max_source_branch_switch_stress_jump_relative": 0.056875127020479664,
+    "transition_note": "Finite U-to-TC/TT/CC source-branch switch jumps were recorded and not smoothed; TC-to-TCX was approximately continuous. Global event-crossing audit remains mandatory."
+  },
+  "material_local_gate": "PARTIAL_PASS_NOT_FULLY_CLOSED",
+  "global_real_material_nested_gate": "NOT_EXECUTED_R16",
+  "full_solver_gate": "NOT_REAUTHORIZED",
+  "ready_for_swartz_24_panel_calculation": false,
+  "next_unique_task": "Appendix-B source transition-state handoff audit for U->TC/TT/CC; only after closure may real-material global nesting begin",
+  "local_branch_equation_solver_gate": "PASS",
+  "transition_surface_closure_gate": "OPEN_SOURCE_BRANCH_SWITCH_STRESS_JUMPS_RECORDED"
+}

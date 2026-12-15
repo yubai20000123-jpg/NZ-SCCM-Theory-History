@@ -1,0 +1,23 @@
+{
+  "identity": "MATERIAL_NATIVE_SPECTRAL_DOMAIN_GOVERNANCE_R04",
+  "primary_domain": "MATERIAL_ADMISSIBLE_SPECTRAL_DOMAIN",
+  "secondary_domain": "STRUCTURAL_REACHABLE_SUBDOMAIN",
+  "rule": [
+    "The production material compiler must be qualified on the spectral domain admitted by the selected constitutive model, not on the Swartz24 reachable cloud.",
+    "Case21/Swartz reachable spectra may only be used as structural verification and optional efficiency diagnostics after the material-domain compiler is frozen.",
+    "The same compiler architecture must accept material-specific domain metadata, so NC and UHPC can use different admissible spectral ranges without changing the structural theory.",
+    "No experimental Pu may define, shrink, tune, or select the material spectral domain."
+  ],
+  "ordinary_concrete_source_facts": {
+    "equivalent_uniaxial_model": "Nguyen Chapter 3 / Darwin-Perknold equivalent strain framework",
+    "Saenz_strength_applicability": "Nguyen states Eq. 3.39 is valid for concrete strengths up to 70 MPa",
+    "tension_nontrivial_transition": "Nguyen/Foster tension stiffening evolves from eps_cr to alpha1*eps_cr, with alpha1=10; thereafter source branch is constant residual tension",
+    "compression_nontrivial_transition": "Nguyen post-crushing branch evolves from peak strain eps_p to gamma2*eps_p and then residual plateau; project G21 records exact source gamma2=10 before smooth conservative replacement",
+    "numeric_final_lambda_bounds": "NOT_FROZEN because final compact NC current operator is not yet frozen"
+  },
+  "UHPC_transfer_rule": {
+    "spectral_domain": "must be derived from the selected UHPC constitutive source/model itself",
+    "reuse_from_NC": "structural invariant machinery, rank/separable compilation logic, D15 kernel library, domain-governance interface",
+    "must_not_reuse_from_NC": "NC numerical lambda bounds or NC-specific tensile/crushing thresholds"
+  }
+}

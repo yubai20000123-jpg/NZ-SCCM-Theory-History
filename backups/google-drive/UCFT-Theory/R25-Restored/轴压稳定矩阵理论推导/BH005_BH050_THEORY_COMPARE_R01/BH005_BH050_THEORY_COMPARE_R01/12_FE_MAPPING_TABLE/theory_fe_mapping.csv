@@ -1,0 +1,24 @@
+comparison_object,theory_quantity,FE_quantity,comparison_type,theory_status
+ultimate_load,Pu_R06,FE reaction peak,DIRECT,FROZEN_R06
+global_amplitude,b*q,FE global displacement after matched imperfection definition,REQUIRES_MATCHED_DEFINITION,FROZEN_R06 where archived
+transverse_midplane_strain,eps_T0,UHPC through-thickness fit intercept,DIRECT,FROZEN_R06 where archived
+longitudinal_midplane_strain,eps_L0,UHPC through-thickness fit intercept,DIRECT,FROZEN_R06 where archived
+transverse_curvature,kappa_T,UHPC through-thickness fit slope,DIRECT,FROZEN_R06 where archived
+longitudinal_curvature,kappa_L,UHPC through-thickness fit slope,DIRECT,FROZEN_R06 where archived
+local_wave,"R02 U and w_l(u,v)",FE local bulge w_l,STATE_LABEL_REQUIRED,R06 does not define post-yield U(P)
+local_longitudinal_stress,"sigma_L(u,v)",shell membrane longitudinal stress,FIELD_SHAPE/POINTWISE,requires explicit R02 field evaluation
+local_transverse_stress,"sigma_T(u,v)",shell membrane transverse stress,FIELD_SHAPE/POINTWISE,requires explicit R02 field evaluation
+local_inplane_shear,"tau_LT(u,v)",shell membrane shear,FIELD_SHAPE/POINTWISE,requires explicit R02 field evaluation
+steel_mean_stress,mean sigma_L/T,area/full-width FE mean,DIRECT,do not compare FE SPOS/SNEG extreme to theory mean
+steel_resultant,"N_T,N_L",integrated shell force,DIRECT,FROZEN_R06
+UHPC_resultant,"N_T^U,N_L^U",integrated solid force,DIRECT,FROZEN_R06
+web_resultant,N_L^w,integrated web force,DIRECT,FROZEN_R06
+phase_load_share,phase N_L / total,FE phase force fraction,DIRECT,diagnostic
+UHPC_thickness_strain,"eps_T(z),eps_L(z)",ODB LE through thickness,DIRECT,continuous theory kinematics
+UHPC_thickness_stress,"sigma_T(z),sigma_L(z)",ODB S through thickness,DIRECT,requires NC-M6 evaluation
+local_yield_location,R02 algebraic local-Mises maximum location,FE Mises/PEEQ spatial location,MECHANISM,R06 capacity-state location
+terminal_event,frozen active terminal condition,FE peak physical state,MECHANISM,not automatically identical
+PEEQ_history,NA_THEORY_ARCHITECTURE,ODB PEEQ(P),FE_DIAGNOSTIC_ONLY,NA_THEORY_ARCHITECTURE
+damage_history,NA_THEORY_ARCHITECTURE,ODB DAMAGEC/DAMAGET/SDEG,FE_DIAGNOSTIC_ONLY,NA_THEORY_ARCHITECTURE
+energy_history,NA_THEORY_ARCHITECTURE,ODB ALLKE/ALLIE/ALLAE/ALLVD,FE_DIAGNOSTIC_ONLY,NA_THEORY_ARCHITECTURE
+plastic_zone_propagation,NA_THEORY_ARCHITECTURE,ODB plastic-zone evolution,FE_DIAGNOSTIC_ONLY,NA_THEORY_ARCHITECTURE

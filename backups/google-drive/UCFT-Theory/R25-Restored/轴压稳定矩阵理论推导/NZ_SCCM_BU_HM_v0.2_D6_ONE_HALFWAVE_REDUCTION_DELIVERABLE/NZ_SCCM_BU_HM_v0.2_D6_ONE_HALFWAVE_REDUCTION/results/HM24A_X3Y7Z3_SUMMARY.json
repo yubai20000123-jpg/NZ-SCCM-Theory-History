@@ -1,0 +1,126 @@
+{
+  "tag": "HM24A_X3Y7Z3",
+  "orders": [
+    3,
+    7,
+    3
+  ],
+  "independent_points": 24,
+  "n_rows": 201,
+  "last_factor": 1.3148944091796837,
+  "peak_discrete": {
+    "step": 201,
+    "factor": 1.3148944091796837,
+    "delta": 0.002748129315185539,
+    "A_mm": 26.92270389940808,
+    "total_amp_mm": 33.02270389940808,
+    "P_kN": 441.1044026916191,
+    "Q_N": -0.4922972420054066,
+    "K_N_per_mm": 1935.8507001042547,
+    "Kcm": 1292.8944405530908,
+    "Kcg": -587.5912805403136,
+    "Ksm": 996.1889777955502,
+    "Ksg": 234.35856229592736,
+    "states": "CC:1;TC:5;TCX:11;TT:2;U:5",
+    "steel_states": "E:13;Y:3",
+    "accepted_df": 1.52587890625e-05,
+    "iterations": 4,
+    "cuts": 15
+  },
+  "peak_quadratic": null,
+  "three_postpeak": [],
+  "attempts_tail": [
+    {
+      "from": 1.3147265624999962,
+      "try": 1.3148486328124962,
+      "df": 0.0001220703125,
+      "ok": true,
+      "msg": "converged",
+      "it": 2,
+      "cuts": 1
+    },
+    {
+      "from": 1.3148486328124962,
+      "try": 1.3149707031249962,
+      "df": 0.0001220703125,
+      "ok": false,
+      "msg": "line search failed",
+      "it": 10,
+      "cuts": 113
+    },
+    {
+      "from": 1.3148486328124962,
+      "try": 1.3149096679687462,
+      "df": 6.103515625e-05,
+      "ok": false,
+      "msg": "line search failed",
+      "it": 12,
+      "cuts": 137
+    },
+    {
+      "from": 1.3148486328124962,
+      "try": 1.3148791503906212,
+      "df": 3.0517578125e-05,
+      "ok": true,
+      "msg": "converged",
+      "it": 1,
+      "cuts": 1
+    },
+    {
+      "from": 1.3148791503906212,
+      "try": 1.3149096679687462,
+      "df": 3.0517578125e-05,
+      "ok": false,
+      "msg": "line search failed",
+      "it": 9,
+      "cuts": 79
+    },
+    {
+      "from": 1.3148791503906212,
+      "try": 1.3148944091796837,
+      "df": 1.52587890625e-05,
+      "ok": true,
+      "msg": "converged",
+      "it": 4,
+      "cuts": 15
+    },
+    {
+      "from": 1.3148944091796837,
+      "try": 1.3149058532714806,
+      "df": 1.1444091796875e-05,
+      "ok": false,
+      "msg": "line search failed",
+      "it": 7,
+      "cuts": 62
+    },
+    {
+      "from": 1.3148944091796837,
+      "try": 1.3149001312255821,
+      "df": 5.7220458984375e-06,
+      "ok": false,
+      "msg": "line search failed",
+      "it": 4,
+      "cuts": 42
+    },
+    {
+      "from": 1.3148944091796837,
+      "try": 1.314897270202633,
+      "df": 2.86102294921875e-06,
+      "ok": false,
+      "msg": "line search failed",
+      "it": 9,
+      "cuts": 106
+    },
+    {
+      "from": 1.3148944091796837,
+      "try": 1.3148958396911583,
+      "df": 1.430511474609375e-06,
+      "ok": false,
+      "msg": "line search failed",
+      "it": 6,
+      "cuts": 73
+    }
+  ],
+  "elapsed_s": 15.22360634803772,
+  "stopped_below_target": true
+}

@@ -1,0 +1,226 @@
+{
+  "version": "R18",
+  "scope": "Nguyen N-module Branch-C source-Newton globalization and first natural global transition audit",
+  "boundary_expansion": false,
+  "y_module": "OFF",
+  "swartz_structural_calculations_started": false,
+  "material_source_unchanged": {
+    "r17_sha256": "3a8dffd6eeff11f25945af7674fe36fc1432a43cc491d4c6a5ff6fe6f713f97f",
+    "r18_sha256": "3a8dffd6eeff11f25945af7674fe36fc1432a43cc491d4c6a5ff6fe6f713f97f",
+    "identical": true
+  },
+  "cc_source_newton_globalization": {
+    "anderson_disabled": {
+      "converged": false,
+      "reason": "LINE_SEARCH_AND_SOURCE_NEWTON_ANDERSON_FAILED",
+      "iterations": 3,
+      "final_free_residual_norm": 1.0225095075320136,
+      "relative_q_error_to_known_equilibrium": 0.0004304728597173973,
+      "source_states": [
+        "CC"
+      ],
+      "iteration_history": [
+        {
+          "iteration": 0,
+          "residual_norm": 1800.070912241457,
+          "relative_norm": 1.0,
+          "alpha": 1.0
+        },
+        {
+          "iteration": 1,
+          "residual_norm": 3.7692052710529973,
+          "relative_norm": 0.00209392043692299,
+          "alpha": 1.0
+        },
+        {
+          "iteration": 2,
+          "residual_norm": 1.0225095075320136,
+          "relative_norm": 0.0005680384592509079,
+          "alpha": 0.0
+        }
+      ]
+    },
+    "anderson_enabled": {
+      "converged": true,
+      "reason": "CONVERGED",
+      "iterations": 7,
+      "final_free_residual_norm": 2.4061467344242256e-07,
+      "relative_q_error_to_known_equilibrium": 3.7010161362670605e-11,
+      "source_states": [
+        "CC"
+      ],
+      "iteration_history": [
+        {
+          "iteration": 0,
+          "residual_norm": 1800.070912241457,
+          "relative_norm": 1.0,
+          "alpha": 1.0
+        },
+        {
+          "iteration": 1,
+          "residual_norm": 3.7692052710529973,
+          "relative_norm": 0.00209392043692299,
+          "alpha": 1.0
+        },
+        {
+          "iteration": 2,
+          "residual_norm": 1.0225095075320136,
+          "relative_norm": 0.0005680384592509079,
+          "alpha": 1.0
+        },
+        {
+          "iteration": 3,
+          "residual_norm": 0.18314069525074114,
+          "relative_norm": 0.00010174082254498155,
+          "alpha": 1.0
+        },
+        {
+          "iteration": 4,
+          "residual_norm": 0.003633916465854539,
+          "relative_norm": 2.018762950471528e-06,
+          "alpha": 1.0
+        },
+        {
+          "iteration": 5,
+          "residual_norm": 2.9461457059269573e-05,
+          "relative_norm": 1.636683136142899e-08,
+          "alpha": 1.0
+        },
+        {
+          "iteration": 6,
+          "residual_norm": 2.4061467344242256e-07,
+          "relative_norm": 1.3366955257490827e-10,
+          "alpha": 0.0
+        }
+      ]
+    },
+    "gate": "PASS"
+  },
+  "natural_global_U_to_TT": {
+    "sequence": [
+      0.125,
+      0.25,
+      0.375,
+      0.5,
+      0.625,
+      0.75,
+      0.8125,
+      0.875,
+      0.9375,
+      1.0
+    ],
+    "records": [
+      {
+        "t": 0.125,
+        "converged": true,
+        "reason": "CONVERGED",
+        "iterations": 3,
+        "free_residual_norm": 8.198074455012805e-13,
+        "states": [
+          "U"
+        ]
+      },
+      {
+        "t": 0.25,
+        "converged": true,
+        "reason": "CONVERGED",
+        "iterations": 2,
+        "free_residual_norm": 1.8749713606747085e-12,
+        "states": [
+          "U"
+        ]
+      },
+      {
+        "t": 0.375,
+        "converged": true,
+        "reason": "CONVERGED",
+        "iterations": 2,
+        "free_residual_norm": 3.637978807091713e-12,
+        "states": [
+          "U"
+        ]
+      },
+      {
+        "t": 0.5,
+        "converged": true,
+        "reason": "CONVERGED",
+        "iterations": 3,
+        "free_residual_norm": 4.067383956680332e-12,
+        "states": [
+          "U"
+        ]
+      },
+      {
+        "t": 0.625,
+        "converged": true,
+        "reason": "CONVERGED",
+        "iterations": 11,
+        "free_residual_norm": 4.305612555538577e-07,
+        "states": [
+          "TT"
+        ]
+      },
+      {
+        "t": 0.75,
+        "converged": true,
+        "reason": "CONVERGED",
+        "iterations": 14,
+        "free_residual_norm": 3.4174473697518658e-09,
+        "states": [
+          "TT"
+        ]
+      },
+      {
+        "t": 0.8125,
+        "converged": true,
+        "reason": "CONVERGED",
+        "iterations": 20,
+        "free_residual_norm": 9.540963226414551e-08,
+        "states": [
+          "TT"
+        ]
+      },
+      {
+        "t": 0.875,
+        "converged": true,
+        "reason": "CONVERGED",
+        "iterations": 12,
+        "free_residual_norm": 7.632837604486385e-09,
+        "states": [
+          "TT"
+        ]
+      },
+      {
+        "t": 0.9375,
+        "converged": true,
+        "reason": "CONVERGED",
+        "iterations": 11,
+        "free_residual_norm": 4.614930025683902e-08,
+        "states": [
+          "TT"
+        ]
+      },
+      {
+        "t": 1.0,
+        "converged": true,
+        "reason": "CONVERGED",
+        "iterations": 10,
+        "free_residual_norm": 2.938802987129983e-09,
+        "states": [
+          "TT"
+        ]
+      }
+    ],
+    "gate": "PASS"
+  },
+  "not_yet_executed_in_R18": [
+    "natural global U->TC",
+    "natural global U->CC",
+    "natural global TC->TCX",
+    "real-material nonlinear arc-length through source transitions",
+    "full P/A regression after R18 globalization"
+  ],
+  "global_nested_gate": "PARTIAL_PASS",
+  "ready_for_swartz_24_panel": false,
+  "next_unique_task": "Complete the remaining natural global transition paths and real-material arc-length nesting audit with the same frozen material source and source-Newton globalization."
+}

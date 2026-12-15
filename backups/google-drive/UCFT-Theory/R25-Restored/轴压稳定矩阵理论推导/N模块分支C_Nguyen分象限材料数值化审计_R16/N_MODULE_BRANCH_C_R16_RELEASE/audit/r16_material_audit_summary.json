@@ -1,0 +1,35 @@
+{
+  "scope": "Nguyen Chapter-3 material local numerical road only; no Swartz structural panel calculation",
+  "temporary_input": "ft=0.10*fc_analysis used only to span the locked Swartz material parameter sets",
+  "panel_parameter_sets": 24,
+  "scan_point_count": 1056,
+  "state_counts": {
+    "CC": 192,
+    "U": 312,
+    "TT": 312,
+    "TC": 144,
+    "TCX": 96
+  },
+  "max_local_source_stress_residual": 9.897948579966122e-11,
+  "max_repeat_stress_abs": 0.0,
+  "max_repeat_tangent_abs": 0.0,
+  "natural_path_count": 96,
+  "max_fine_coarse_stress_relative_difference": 5.240386842854213e-07,
+  "max_fine_coarse_tangent_relative_difference": 5.085396932372473e-07,
+  "localized_transition_continuity_cases": [
+    11,
+    12,
+    23,
+    24
+  ],
+  "max_localized_event_stress_jump_relative": 0.056875127020479664,
+  "steel_first_yield_fine_coarse_match": true,
+  "failure_count": 0,
+  "path_state_failure_count": 0,
+  "local_branch_equation_solver_gate": "PASS",
+  "transition_surface_closure_gate": "OPEN_SOURCE_BRANCH_SWITCH_STRESS_JUMPS_RECORDED",
+  "material_local_gate": "PARTIAL_PASS_NOT_FULLY_CLOSED",
+  "ready_for_swartz_24_panel": false,
+  "next_unique_task": "Appendix-B source transition-state handoff audit for U->TC/TT/CC before global nesting",
+  "elapsed_seconds": 32.18795680999756
+}

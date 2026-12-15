@@ -1,0 +1,8 @@
+integrand_class,candidate_kernel,R04_gate,reason
+"finite polynomial in I1,I2 / lambda",finite Beta/D15 moments,PASS_DIRECT,preferred if material accuracy/complexity permits
+1/(a+b s+c t+d s t),Appell F1 master kernel,PASS_DIRECT,exact whole-domain formula exists
+rational numerator / same bilinear denominator^m,parameter derivatives of Appell F1,PASS_CONDITIONAL,small derivative family only
+single quartic/cubic square-root elliptic kernel,Carlson RF/RD/RJ,PASS_CONDITIONAL,stable named elliptic backend
+nested Pi + H1 + H10 radical tower,Appell F1,FAIL_GENERIC,not an Appell F1 kernel without additional approximation/reduction
+nested Pi + H1 + H10 radical tower,Carlson RF/RD/RJ,FAIL_GENERIC,generic algebraic degree exceeds genus-1 elliptic class
+large PF/Gauss-Manin connection,auxiliary ODE/master system,FAIL_PRODUCTION,retained audit only under Gate C
