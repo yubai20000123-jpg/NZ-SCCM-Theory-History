@@ -1,0 +1,32 @@
+{
+  "cases": {
+    "BH005": 250,
+    "BH010": 500,
+    "BH020": 1000,
+    "BH032": 1600,
+    "BH050": 2500,
+    "BH060": 3000,
+    "BH070": 3500,
+    "BH085": 4250,
+    "BH100": 5000
+  },
+  "materials": {
+    "Ec": 43400,
+    "nuc": 0.2,
+    "Es": 206000,
+    "nus": 0.3,
+    "tc": 42,
+    "ts": 4
+  },
+  "modes": {
+    "p": 1,
+    "m_plus": 2,
+    "n_plus": 1,
+    "m_minus": 2,
+    "n_minus": 1
+  },
+  "imperfection": "W0=b/400",
+  "PBL": "assumed gamma=1, one centered line each side; NOT actual PBL distribution",
+  "load": "eps uniform from 0 to 0.005, independent FEM and FEM peaks",
+  "branches": "primary from zero upper-only; do not cross KKT loss; alternative positive two-sided root tracked backward from eps=0.005 independently; no arbitrary forced jump"
+}

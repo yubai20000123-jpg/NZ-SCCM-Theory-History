@@ -1,0 +1,104 @@
+{
+  "source": "BH100 R16/R17 actual geometry and linear elastic properties",
+  "quality1_n_internal": 17,
+  "external_n_onlinear": 3,
+  "no_spatial_quadrature": true,
+  "source_recovery_R16_max_abs_error": 3.40421024702664e-11,
+  "events": [
+    {
+      "event_id": "unconstrained_reference",
+      "description": "无单侧方向限制的最低数学特征根",
+      "Delta_mm": 1.2164154052394978,
+      "P_MN": 2.1479531344981737,
+      "C_mm": 0.0,
+      "Aplus_mm": 0.0,
+      "Aminus_mm": 0.0,
+      "note": "R18 投影 Ritz 事件，不等于已证实试件失稳点"
+    },
+    {
+      "event_id": "top_candidate",
+      "description": "上侧向外鼓曲候选临界点",
+      "Delta_mm": 1.2177010660702305,
+      "P_MN": 2.150223361592783,
+      "C_mm": 0.0,
+      "Aplus_mm": 0.0,
+      "Aminus_mm": 0.0,
+      "note": "R18 投影 Ritz 事件，不等于已证实试件失稳点"
+    },
+    {
+      "event_id": "bottom_candidate",
+      "description": "下侧向外鼓曲竞争临界点",
+      "Delta_mm": 1.2177532943950462,
+      "P_MN": 2.150315586661221,
+      "C_mm": 0.0,
+      "Aplus_mm": 0.0,
+      "Aminus_mm": 0.0,
+      "note": "R18 投影 Ritz 事件，不等于已证实试件失稳点"
+    },
+    {
+      "event_id": "energy_exchange_1",
+      "description": "上侧单独分支与下侧单独分支能量交叉",
+      "Delta_mm": 1.2180762178478748,
+      "P_MN": 2.1508614398288906,
+      "C_mm": 0.014049875563140213,
+      "Aplus_mm": 0.02697634327522191,
+      "Aminus_mm": 0.0,
+      "note": "R18 投影 Ritz 事件，不等于已证实试件失稳点"
+    },
+    {
+      "event_id": "mixed_branch_fold",
+      "description": "双侧鼓曲分支内部折点（非主荷载峰值）",
+      "Delta_mm": 1.2211523911575248,
+      "P_MN": 2.1560054873969006,
+      "C_mm": -0.01608873082809541,
+      "Aplus_mm": 0.0500390988076696,
+      "Aminus_mm": -0.07170371054735836,
+      "note": "R18 投影 Ritz 事件，不等于已证实试件失稳点"
+    },
+    {
+      "event_id": "energy_exchange_2",
+      "description": "下侧单独分支与双侧鼓曲分支能量交叉",
+      "Delta_mm": 1.2229771414818629,
+      "P_MN": 2.158934634694582,
+      "C_mm": -0.00935329755861509,
+      "Aplus_mm": 0.08460029947583576,
+      "Aminus_mm": -0.09079109768906841,
+      "note": "R18 投影 Ritz 事件，不等于已证实试件失稳点"
+    }
+  ],
+  "membrane_coefficients": {
+    "alpha": 0.00013026358106674825,
+    "beta_plus": 0.00011870155442587793,
+    "beta_minus": 0.00011764700336016786,
+    "gamma_plus": 0.04966761971594377,
+    "gamma_minus": 0.07637609507471244,
+    "delta_plus": 0.22590303968053,
+    "delta_minus": 0.25756702999145054,
+    "eta_plus": 8.499511639193024,
+    "eta_minus": 11.186573971107336
+  },
+  "base_R16_coefficients": {
+    "alpha": 0.00031381326668452686,
+    "beta_plus": 0.00036029191572925165,
+    "beta_minus": 0.0005994308470319847,
+    "gamma_plus": 0.041962827127195144,
+    "gamma_minus": 0.07704160303959602,
+    "delta_plus": 0.19239431526073159,
+    "delta_minus": 0.19090458566685056,
+    "eta_plus": 13.07076348917038,
+    "eta_minus": 16.355332793534043
+  },
+  "quality2_coefficients": {
+    "alpha": 5.833853438131298e-05,
+    "beta_plus": 2.0782117768223252e-05,
+    "beta_minus": 0.00010703701469597593,
+    "gamma_plus": 0.047890872461874706,
+    "gamma_minus": 0.0749881157526737,
+    "delta_plus": 0.22200388061482115,
+    "delta_minus": 0.2571375537777322,
+    "eta_plus": 8.456796205010662,
+    "eta_minus": 11.160937665949806
+  },
+  "max_equilibrium_residual_reported_on_path_N": 9.036739356815815e-09,
+  "airyness": "not full Airy homogeneous boundary response; weak in-plane equilibrium only"
+}
