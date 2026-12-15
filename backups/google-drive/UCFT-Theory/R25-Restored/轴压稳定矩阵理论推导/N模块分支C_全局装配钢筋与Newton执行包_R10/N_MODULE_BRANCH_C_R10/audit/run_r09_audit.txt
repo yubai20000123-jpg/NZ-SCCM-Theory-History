@@ -1,0 +1,13 @@
+{
+  "run_id": "N_MODULE_BRANCH_C_R09",
+  "scope": "Nguyen Eqs. 6.27-6.36 layered concrete element residual; Y disabled",
+  "zero_load_imperfect_reference_residual_norm": 0.0,
+  "elastic_full_geometric_directional_relative_error": 1.4951853504591508e-13,
+  "nguyen_material_source_tangent_vs_exact_map_relative_error": 0.014178000804518183,
+  "nguyen_element_source_tangent_vs_exact_map_relative_error": 0.006584693147883759,
+  "interpretation": {
+    "elastic_structural_linearization": "PASS",
+    "source_nonlinear_tangent": "Nguyen Eq. 3.25 assumes dilation constants fixed and Eq. 3.30 freezes the principal-coordinate transformation during first variation; therefore the source tangent is not the exact derivative of the fully re-evaluated constitutive map.",
+    "production_decision": "Retain Nguyen source tangent for the faithful Newton/modified-Newton implementation; keep centered differences as audit only, not as a replacement material or production Branch-C path."
+  }
+}

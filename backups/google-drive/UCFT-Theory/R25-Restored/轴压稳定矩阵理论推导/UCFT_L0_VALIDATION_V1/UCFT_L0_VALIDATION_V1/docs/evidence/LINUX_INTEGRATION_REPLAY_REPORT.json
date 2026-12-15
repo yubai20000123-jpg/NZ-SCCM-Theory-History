@@ -1,0 +1,268 @@
+{
+  "status": "PASS",
+  "formal_project": "/mnt/data/_m9_cleanroom/UCFT_L0_FULL_MATRIX_V3_M0_M9",
+  "formal_head": "43465606efccb503a2172cce67a7d06271e7df2e",
+  "expected_head": "4346560",
+  "sandbox_project": "/mnt/data/_validator_sandboxes5/UCFT_L0_V3_REPLAY_20260726_125606",
+  "runner_python": "/opt/pyvenv/bin/python3",
+  "report_json": "/mnt/data/_validator_reports5/UCFT_L0_V3_REPLAY_20260726_125606.json",
+  "report_markdown": "/mnt/data/_validator_reports5/UCFT_L0_V3_REPLAY_20260726_125606.md",
+  "formal_unchanged": true,
+  "theory_lock_hash_passed": true,
+  "pytest_passed": true,
+  "audits_passed": true,
+  "clean_room_passed": true,
+  "compileall_passed": true,
+  "determinism_status": "BYTE_IDENTICAL",
+  "changed_tracked_files": [],
+  "changed_auxiliary_files": [],
+  "untracked_sandbox_files": [],
+  "commands": [
+    {
+      "name": "import_guard",
+      "argv": [
+        "/opt/pyvenv/bin/python3",
+        "-P",
+        "-c",
+        "import pathlib, ucft_l0_v3; p=pathlib.Path(ucft_l0_v3.__file__).resolve(); root=pathlib.Path(r'/mnt/data/_validator_sandboxes5/UCFT_L0_V3_REPLAY_20260726_125606').resolve(); print(p); p.relative_to(root/'src')"
+      ],
+      "cwd": "/mnt/data/_validator_sandboxes5/UCFT_L0_V3_REPLAY_20260726_125606",
+      "returncode": 0,
+      "stdout_path": "/mnt/data/_validator_reports5/UCFT_L0_V3_REPLAY_20260726_125606_logs/import_guard_stdout.txt",
+      "stderr_path": "/mnt/data/_validator_reports5/UCFT_L0_V3_REPLAY_20260726_125606_logs/import_guard_stderr.txt",
+      "elapsed_seconds": 0.5982519699996374,
+      "stdout_excerpt": "/mnt/data/_validator_sandboxes5/UCFT_L0_V3_REPLAY_20260726_125606/src/ucft_l0_v3/__init__.py\n",
+      "stderr_excerpt": ""
+    },
+    {
+      "name": "theory_lock_unit_test",
+      "argv": [
+        "/opt/pyvenv/bin/python3",
+        "-P",
+        "-m",
+        "pytest",
+        "tests/unit/test_theory_lock.py::test_theory_lock_hashes_match_manifest",
+        "-q"
+      ],
+      "cwd": "/mnt/data/_validator_sandboxes5/UCFT_L0_V3_REPLAY_20260726_125606",
+      "returncode": 0,
+      "stdout_path": "/mnt/data/_validator_reports5/UCFT_L0_V3_REPLAY_20260726_125606_logs/theory_lock_unit_test_stdout.txt",
+      "stderr_path": "/mnt/data/_validator_reports5/UCFT_L0_V3_REPLAY_20260726_125606_logs/theory_lock_unit_test_stderr.txt",
+      "elapsed_seconds": 1.3677846880000288,
+      "stdout_excerpt": ".                                                                        [100%]\n1 passed in 0.02s\n",
+      "stderr_excerpt": ""
+    },
+    {
+      "name": "pytest_full",
+      "argv": [
+        "/opt/pyvenv/bin/python3",
+        "-P",
+        "-m",
+        "pytest",
+        "-q"
+      ],
+      "cwd": "/mnt/data/_validator_sandboxes5/UCFT_L0_V3_REPLAY_20260726_125606",
+      "returncode": 0,
+      "stdout_path": "/mnt/data/_validator_reports5/UCFT_L0_V3_REPLAY_20260726_125606_logs/pytest_full_stdout.txt",
+      "stderr_path": "/mnt/data/_validator_reports5/UCFT_L0_V3_REPLAY_20260726_125606_logs/pytest_full_stderr.txt",
+      "elapsed_seconds": 29.612373816999934,
+      "stdout_excerpt": "........................................................................ [ 42%]\n........................................................................ [ 85%]\n........................                                                 [100%]\n168 passed in 27.98s\n",
+      "stderr_excerpt": ""
+    },
+    {
+      "name": "audit_M2",
+      "argv": [
+        "/opt/pyvenv/bin/python3",
+        "-P",
+        "/mnt/data/_validator_sandboxes5/UCFT_L0_V3_REPLAY_20260726_125606/tools/verify_m2_basis.py"
+      ],
+      "cwd": "/mnt/data/_validator_sandboxes5/UCFT_L0_V3_REPLAY_20260726_125606",
+      "returncode": 0,
+      "stdout_path": "/mnt/data/_validator_reports5/UCFT_L0_V3_REPLAY_20260726_125606_logs/audit_M2_stdout.txt",
+      "stderr_path": "/mnt/data/_validator_reports5/UCFT_L0_V3_REPLAY_20260726_125606_logs/audit_M2_stderr.txt",
+      "elapsed_seconds": 0.6072739050000564,
+      "stdout_excerpt": "{\n  \"example_dof_count\": 20,\n  \"global_mode_count\": 2,\n  \"level_5_counts\": {\n    \"u\": 21,\n    \"v\": 20\n  },\n  \"local_half_wave_candidate_count\": 17,\n  \"local_subplate_counts\": {\n    \"minus\": 3,\n    \"plus\": 4\n  },\n  \"material_or_path_outputs_created\": false,\n  \"max_gauss_polynomial_integral_abs_error\": 1.673470251262188e-10,\n  \"max_global_boundary_abs\": 1.133107779529596e-15,\n  \"max_global_raw_rms_squared_error\": 3.3306690738754696e-16,\n  \"max_inplane_gram_identity_error\": 4.9960036108132044e-15,\n  \"max_inplane_rms_squared_error\": 4.9960036108132044e-15,\n  \"max_local_clamped_boundary_abs\": 4.7463507678608286e-17,\n  \"max_local_raw_rms_squared_error\": 8.43769498715119e-15,\n  \"max_u_end_boundary_abs\": 0.0,\n  \"max_v_area_mean_abs\": 9.110803662651098e-16,\n  \"milestone\": \"M2\",\n  \"minimum_inplane_gram_singular_value\": 0.9999999999999972,\n  \"status\": \"PASS\"\n}\n",
+      "stderr_excerpt": ""
+    },
+    {
+      "name": "audit_M3",
+      "argv": [
+        "/opt/pyvenv/bin/python3",
+        "-P",
+        "/mnt/data/_validator_sandboxes5/UCFT_L0_V3_REPLAY_20260726_125606/tools/verify_m3_materials.py"
+      ],
+      "cwd": "/mnt/data/_validator_sandboxes5/UCFT_L0_V3_REPLAY_20260726_125606",
+      "returncode": 0,
+      "stdout_path": "/mnt/data/_validator_reports5/UCFT_L0_V3_REPLAY_20260726_125606_logs/audit_M3_stdout.txt",
+      "stderr_path": "/mnt/data/_validator_reports5/UCFT_L0_V3_REPLAY_20260726_125606_logs/audit_M3_stderr.txt",
+      "elapsed_seconds": 0.6359923489999346,
+      "stdout_excerpt": "84901233e-08,\n        \"valid\": true\n      },\n      \"repeated_compression\": {\n        \"closure_iterations\": 3,\n        \"closure_residual_inf\": 1.5631940186722204e-13,\n        \"energy_gradient_max_abs_error\": 7.977263294378645e-11,\n        \"events\": [\n          \"uhpc_repeated_principal_strain\"\n        ],\n        \"strain\": [\n          -0.0007,\n          -0.0007,\n          0.0\n        ],\n        \"stress\": [\n          -37.89111846708509,\n          -37.89111846708509,\n          -0.0\n        ],\n        \"tangent_fd_pass\": true,\n        \"tangent_max_abs_error\": 5.089350452180952e-05,\n        \"tangent_max_asymmetry\": 0.0,\n        \"tangent_max_rel_error\": 2.7390319181608885e-09,\n        \"valid\": true\n      },\n      \"repeated_tension\": {\n        \"closure_iterations\": 3,\n        \"closure_residual_inf\": 1.3589129821411916e-13,\n        \"energy_gradient_max_abs_error\": 2.835695589453735e-08,\n        \"events\": [\n          \"uhpc_repeated_principal_strain\"\n        ],\n        \"strain\": [\n          0.00025,\n          0.00025,\n          0.0\n        ],\n        \"stress\": [\n          5.3674135568031325,\n          5.3674135568031325,\n          0.0\n        ],\n        \"tangent_fd_pass\": true,\n        \"tangent_max_abs_error\": 8.88526119524613e-06,\n        \"tangent_max_asymmetry\": 0.0,\n        \"tangent_max_rel_error\": 1.570318514194209e-08,\n        \"valid\": true\n      }\n    },\n    \"max_energy_gradient_abs_error\": 2.835695589453735e-08,\n    \"max_plane_stress_closure_residual_inf\": 7.243983191074221e-12,\n    \"max_tangent_asymmetry\": 9.094947017729282e-13,\n    \"max_tangent_fd_abs_error\": 6.30246349828667e-05,\n    \"max_tangent_fd_rel_error\": 2.566000301373691e-06,\n    \"zero_origin_centered_fd_applicable\": false,\n    \"zero_origin_elastic_tangent_abs_error\": 0.0,\n    \"zero_origin_note\": \"The exact origin uses the locked elastic-limit tangent. A centered finite difference is not a valid differentiability test when the supplied tension and compression scalar curves have unequal one-sided slopes.\"\n  }\n}\n",
+      "stderr_excerpt": ""
+    },
+    {
+      "name": "audit_M4",
+      "argv": [
+        "/opt/pyvenv/bin/python3",
+        "-P",
+        "/mnt/data/_validator_sandboxes5/UCFT_L0_V3_REPLAY_20260726_125606/tools/verify_m4_kinematics.py"
+      ],
+      "cwd": "/mnt/data/_validator_sandboxes5/UCFT_L0_V3_REPLAY_20260726_125606",
+      "returncode": 0,
+      "stdout_path": "/mnt/data/_validator_reports5/UCFT_L0_V3_REPLAY_20260726_125606_logs/audit_M4_stdout.txt",
+      "stderr_path": "/mnt/data/_validator_reports5/UCFT_L0_V3_REPLAY_20260726_125606_logs/audit_M4_stderr.txt",
+      "elapsed_seconds": 0.6972895920002884,
+      "stdout_excerpt": "{\n  \"milestone\": \"M4_INITIAL_IMPERFECTION_REFERENCE_CONFIGURATION\",\n  \"status\": \"PASS\",\n  \"metrics\": {\n    \"zero_reference_max_strain\": 0.0,\n    \"zero_reference_max_curvature\": 0.0,\n    \"zero_reference_max_core_stress_mpa\": 0.0,\n    \"zero_reference_max_shell_stress_mpa\": 0.0,\n    \"core_membrane_jacobian_max_absolute\": 4.721969343313148e-13,\n    \"core_membrane_jacobian_max_relative\": 4.721969343313148e-13,\n    \"shell_membrane_jacobian_max_absolute\": 5.032125568018089e-13,\n    \"shell_membrane_jacobian_max_relative\": 5.032125568018089e-13,\n    \"curvature_jacobian_max_absolute\": 7.0666315545508604e-15,\n    \"field_decomposition_identity_max_error\": 1.1102230246251565e-16,\n    \"local_candidate_evaluations\": 17,\n    \"plus_outward_increment\": 0.9999999999999997,\n    \"minus_outward_increment_global_z\": -0.9999999999999997\n  },\n  \"acceptance_limits\": {\n    \"zero_reference_strain\": 1e-13,\n    \"zero_reference_curvature\": 1e-13,\n    \"zero_reference_stress_mpa\": 1e-10,\n    \"kinematic_jacobian_absolute\": 5e-08,\n    \"kinematic_jacobian_relative\": 5e-07,\n    \"curvature_jacobian_absolute\": 5e-08,\n    \"field_decomposition_identity\": 1e-13\n  },\n  \"full_residual_zero_check_deferred_to\": \"M6\",\n  \"path_peak_nu_or_rho_created\": false\n}\n",
+      "stderr_excerpt": ""
+    },
+    {
+      "name": "audit_M5",
+      "argv": [
+        "/opt/pyvenv/bin/python3",
+        "-P",
+        "/mnt/data/_validator_sandboxes5/UCFT_L0_V3_REPLAY_20260726_125606/tools/verify_m5_local_galerkin.py"
+      ],
+      "cwd": "/mnt/data/_validator_sandboxes5/UCFT_L0_V3_REPLAY_20260726_125606",
+      "returncode": 0,
+      "stdout_path": "/mnt/data/_validator_reports5/UCFT_L0_V3_REPLAY_20260726_125606_logs/audit_M5_stdout.txt",
+      "stderr_path": "/mnt/data/_validator_reports5/UCFT_L0_V3_REPLAY_20260726_125606_logs/audit_M5_stderr.txt",
+      "elapsed_seconds": 0.6052005999999892,
+      "stdout_excerpt": "{\n  \"milestone\": \"M5\",\n  \"status\": \"PASS\",\n  \"active_residual_count\": 7,\n  \"dynamic_local_dof_count\": 7,\n  \"candidate_count_preserved\": 17,\n  \"selected_plus_half_waves\": [\n    1,\n    2,\n    1,\n    1\n  ],\n  \"selected_minus_half_waves\": [\n    2,\n    2,\n    2\n  ],\n  \"maximum_rayleigh_kcr_absolute_error\": 4.831690603168681e-13,\n  \"maximum_yun_mapping_residual_mpa_mm\": 5.684341886080802e-14,\n  \"maximum_amplitude_derivative_absolute_error\": 9.453524398850277e-07,\n  \"maximum_stress_derivative_absolute_error\": 1.3289682132544556e-08,\n  \"maximum_perfect_trivial_branch_residual_mpa_mm\": 0.0,\n  \"maximum_critical_tangent_error_mpa\": 0.0,\n  \"maximum_imperfection_forcing_error_mpa_mm\": 0.0,\n  \"equal_wave_kp\": 42.64,\n  \"evaluated_active_models\": 7,\n  \"legacy_state_machine_present\": false,\n  \"local_equation_switch_present\": false,\n  \"path_peak_nu_or_rho_created\": false,\n  \"full_residual_assembly_deferred_to\": \"M6\"\n}\n",
+      "stderr_excerpt": ""
+    },
+    {
+      "name": "audit_M6",
+      "argv": [
+        "/opt/pyvenv/bin/python3",
+        "-P",
+        "/mnt/data/_validator_sandboxes5/UCFT_L0_V3_REPLAY_20260726_125606/tools/verify_m6_residual.py"
+      ],
+      "cwd": "/mnt/data/_validator_sandboxes5/UCFT_L0_V3_REPLAY_20260726_125606",
+      "returncode": 0,
+      "stdout_path": "/mnt/data/_validator_reports5/UCFT_L0_V3_REPLAY_20260726_125606_logs/audit_M6_stdout.txt",
+      "stderr_path": "/mnt/data/_validator_reports5/UCFT_L0_V3_REPLAY_20260726_125606_logs/audit_M6_stderr.txt",
+      "elapsed_seconds": 7.785454316000141,
+      "stdout_excerpt": "{\n  \"milestone\": \"M6\",\n  \"status\": \"PASS\",\n  \"dynamic_dof_count\": 20,\n  \"global_equilibrium_dof_count\": 13,\n  \"local_residual_count\": 7,\n  \"jacobian_block_count\": 25,\n  \"zero_load_max_residual\": 0.0,\n  \"zero_load_force\": 0.0,\n  \"zero_load_energy_reaction\": 0.0,\n  \"force_total\": 73297.62131872811,\n  \"force_core\": 35927.07663042844,\n  \"force_plus\": 15584.03625129587,\n  \"force_minus\": 21786.508437003788,\n  \"direct_vs_energy_reaction_absolute_error\": 0.0,\n  \"energy_derivative_vs_direct_force_absolute_error\": 3.3817195799201727e-07,\n  \"energy_derivative_vs_direct_force_relative_error\": 4.613682571246166e-12,\n  \"jacobian_directional_absolute_error\": 0.0007134675979614258,\n  \"jacobian_directional_relative_error\": 7.934405498654522e-12,\n  \"jacobian_condition_number_at_audit_state\": 586025.0346647444,\n  \"low_load_lambda\": 1e-07,\n  \"low_load_converged\": true,\n  \"low_load_iterations\": 1,\n  \"low_load_scaled_residual_norm\": 1.1612937256620924e-13,\n  \"low_load_global_amplitude\": 1.7685327512562356e-05,\n  \"low_load_local_plus_amplitude\": 1.0121657958541613e-05,\n  \"low_load_local_minus_amplitude\": 6.324420552152094e-06,\n  \"nguyen_chapter6_relative_errors_for_lambda_1e-6_1e-7_1e-8\": [\n    0.003827452991895121,\n    0.0013964125057583578,\n    0.0005063586560601251\n  ],\n  \"nguyen_limit_monotone\": true,\n  \"formal_solve_path_present\": false,\n  \"peak_nu_or_rho_created\": false,\n  \"analytic_jacobian_deferred_to\": \"M8\",\n  \"perfect_bifurcation_deferred_to\": \"M7\"\n}\n",
+      "stderr_excerpt": ""
+    },
+    {
+      "name": "audit_M7",
+      "argv": [
+        "/opt/pyvenv/bin/python3",
+        "-P",
+        "/mnt/data/_validator_sandboxes5/UCFT_L0_V3_REPLAY_20260726_125606/tools/verify_m7_bifurcation.py"
+      ],
+      "cwd": "/mnt/data/_validator_sandboxes5/UCFT_L0_V3_REPLAY_20260726_125606",
+      "returncode": 0,
+      "stdout_path": "/mnt/data/_validator_reports5/UCFT_L0_V3_REPLAY_20260726_125606_logs/audit_M7_stdout.txt",
+      "stderr_path": "/mnt/data/_validator_reports5/UCFT_L0_V3_REPLAY_20260726_125606_logs/audit_M7_stderr.txt",
+      "elapsed_seconds": 15.591125070999624,
+      "stdout_excerpt": "  37.71065167752846,\n    2.0185858653638187\n  ],\n  \"flat_branch_max_out_of_plane_coordinate\": 0.0,\n  \"flat_branch_max_transverse_residual\": 1.2363443602225743e-12,\n  \"noninvariant_asymmetric_flat_branch_rejected\": true,\n  \"asymmetric_flat_transverse_residual\": 595.6514474031273,\n  \"critical_load_parameter\": 0.0004831477880477906,\n  \"critical_force_N\": 854846.6193809629,\n  \"critical_expected_local_lambda\": 0.0004831477757056587,\n  \"critical_relative_error_to_local_formula\": 2.5545252505790685e-08,\n  \"critical_bracket_width\": 5.960464478753369e-11,\n  \"critical_refinement_iterations\": 22,\n  \"critical_signed_indicator\": -2.5424781804054834e-06,\n  \"critical_smallest_singular_value\": 2.5392266910106156e-06,\n  \"critical_full_mode_residual_norm\": 2.5392266920174286e-06,\n  \"critical_condensed_symmetry_error\": 0.22605166948204866,\n  \"critical_mode_labels\": [\n    \"eta[1,1]\",\n    \"A_plus[0]\",\n    \"A_minus[0]\"\n  ],\n  \"critical_full_mode\": [\n    4.0221330646985216e-14,\n    3.1554436208840472e-30,\n    1.9151110873166146e-14,\n    -4.503734839817822e-18,\n    -4.522249968764229e-30,\n    0.05055784903489618,\n    0.9987211342016172,\n    0.0\n  ],\n  \"positive_branch_converged\": true,\n  \"positive_branch_iterations\": 3,\n  \"positive_branch_load_parameter\": 0.0004831532017129928,\n  \"positive_branch_projection\": 0.001,\n  \"positive_branch_scaled_residual\": 2.0131793712371854e-12,\n  \"negative_branch_converged\": true,\n  \"negative_branch_iterations\": 3,\n  \"negative_branch_load_parameter\": 0.0004831425919968598,\n  \"negative_branch_projection\": -0.001,\n  \"negative_branch_scaled_residual\": 1.5447512077237442e-12,\n  \"nguyen_ch4_reference_load_step\": 0.0001,\n  \"nguyen_ch4_predicted_critical_load\": 0.00048314777570566335,\n  \"nguyen_ch4_refined_critical_load\": 0.0004831477880477906,\n  \"nguyen_ch4_relative_error\": 2.5545242203865805e-08,\n  \"nguyen_ch4_modal_correlation\": 0.9986378451269934,\n  \"formal_solve_path_present\": false,\n  \"analytic_jacobian_deferred_to\": \"M8\",\n  \"peak_nu_or_rho_created\": false\n}\n",
+      "stderr_excerpt": ""
+    },
+    {
+      "name": "audit_M8",
+      "argv": [
+        "/opt/pyvenv/bin/python3",
+        "-P",
+        "/mnt/data/_validator_sandboxes5/UCFT_L0_V3_REPLAY_20260726_125606/tools/verify_m8_path.py"
+      ],
+      "cwd": "/mnt/data/_validator_sandboxes5/UCFT_L0_V3_REPLAY_20260726_125606",
+      "returncode": 0,
+      "stdout_path": "/mnt/data/_validator_reports5/UCFT_L0_V3_REPLAY_20260726_125606_logs/audit_M8_stdout.txt",
+      "stderr_path": "/mnt/data/_validator_reports5/UCFT_L0_V3_REPLAY_20260726_125606_logs/audit_M8_stderr.txt",
+      "elapsed_seconds": 5.53791355300018,
+      "stdout_excerpt": "            \"valid\": true\n          }\n        ]\n      },\n      {\n        \"name\": \"negative\",\n        \"status\": \"maximum_steps_reached\",\n        \"point_count\": 4,\n        \"arc_length_used\": true,\n        \"peak_bracket\": null,\n        \"postpeak_point_count\": 0,\n        \"rejected_steps\": 0,\n        \"maximum_scaled_residual_norm\": 2.9469054370234066e-10,\n        \"points\": [\n          {\n            \"index\": 0,\n            \"method\": \"flat_branch\",\n            \"lambda\": 0.0004831477355957031,\n            \"force_N\": 854846.5250592537,\n            \"iterations\": 0,\n            \"step_size\": 0.0,\n            \"scaled_residual_norm\": 2.9469054370234066e-10,\n            \"valid\": true\n          },\n          {\n            \"index\": 1,\n            \"method\": \"bifurcation_launch\",\n            \"lambda\": 0.00048314259083422024,\n            \"force_N\": 854837.4196223393,\n            \"iterations\": 1,\n            \"step_size\": 0.001,\n            \"scaled_residual_norm\": 3.3448705075015265e-11,\n            \"valid\": true\n          },\n          {\n            \"index\": 2,\n            \"method\": \"arc_length\",\n            \"lambda\": 0.0004870351771167224,\n            \"force_N\": 861443.2087496715,\n            \"iterations\": 3,\n            \"step_size\": 0.2,\n            \"scaled_residual_norm\": 1.6479421412656917e-15,\n            \"valid\": true\n          },\n          {\n            \"index\": 3,\n            \"method\": \"arc_length\",\n            \"lambda\": 0.0005062871390225318,\n            \"force_N\": 894327.7496139718,\n            \"iterations\": 3,\n            \"step_size\": 0.29,\n            \"scaled_residual_norm\": 2.653359422430381e-10,\n            \"valid\": true\n          }\n        ]\n      }\n    ]\n  },\n  \"formal_solve_path_present\": true,\n  \"analytic_jacobian_present\": true,\n  \"hybrid_check_present\": true,\n  \"adaptive_load_control_present\": true,\n  \"pseudo_arc_length_present\": true,\n  \"valid_postpeak_points_present\": true,\n  \"formal_peak_refinement_deferred_to\": \"M9\",\n  \"nu_created\": false,\n  \"rho_created\": false\n}\n",
+      "stderr_excerpt": ""
+    },
+    {
+      "name": "audit_M9",
+      "argv": [
+        "/opt/pyvenv/bin/python3",
+        "-P",
+        "/mnt/data/_validator_sandboxes5/UCFT_L0_V3_REPLAY_20260726_125606/tools/verify_m9_outputs.py"
+      ],
+      "cwd": "/mnt/data/_validator_sandboxes5/UCFT_L0_V3_REPLAY_20260726_125606",
+      "returncode": 0,
+      "stdout_path": "/mnt/data/_validator_reports5/UCFT_L0_V3_REPLAY_20260726_125606_logs/audit_M9_stdout.txt",
+      "stderr_path": "/mnt/data/_validator_reports5/UCFT_L0_V3_REPLAY_20260726_125606_logs/audit_M9_stderr.txt",
+      "elapsed_seconds": 2.981602017000114,
+      "stdout_excerpt": "\n      \"level\": \"scale-1\",\n      \"Nu_N\": \"4112611.1774738478\",\n      \"lambda_u\": \"0.0037998812917471184\",\n      \"relative_change\": \"\",\n      \"status\": \"COARSE_REFERENCE\",\n      \"elapsed_seconds\": \"\",\n      \"note\": \"Baseline path step.\"\n    },\n    {\n      \"family\": \"step\",\n      \"level\": \"scale-0.95\",\n      \"Nu_N\": \"3961875.260233364\",\n      \"lambda_u\": \"0.0030526459729624932\",\n      \"relative_change\": \"0.038046608572831486\",\n      \"status\": \"FINE_REFERENCE\",\n      \"elapsed_seconds\": \"12.43\",\n      \"note\": \"Smaller step selected a different equilibrium branch/path neighborhood.\"\n    },\n    {\n      \"family\": \"step\",\n      \"level\": \"scale-0.9\",\n      \"Nu_N\": \"3961875.2406943752\",\n      \"lambda_u\": \"0.003052625591993746\",\n      \"relative_change\": \"4.9317526771764976e-09\",\n      \"status\": \"PASS_FINE_PAIR_WITH_COARSE_BRANCH_SENSITIVITY\",\n      \"elapsed_seconds\": \"20.73\",\n      \"note\": \"0.95 and 0.90 scales agree; scale-1 branch sensitivity remains recorded.\"\n    },\n    {\n      \"family\": \"imperfection_to_zero\",\n      \"level\": \"scale-1\",\n      \"Nu_N\": \"4112611.1774738478\",\n      \"lambda_u\": \"0.0037998812917471184\",\n      \"relative_change\": \"\",\n      \"status\": \"REFERENCE\",\n      \"elapsed_seconds\": \"\",\n      \"note\": \"Original imperfection amplitudes.\"\n    },\n    {\n      \"family\": \"imperfection_to_zero\",\n      \"level\": \"scale-0.8\",\n      \"Nu_N\": \"4129130.122822516\",\n      \"lambda_u\": \"0.003785099550499537\",\n      \"relative_change\": \"0.0040005872562273856\",\n      \"status\": \"CHECK_POINT\",\n      \"elapsed_seconds\": \"2.27\",\n      \"note\": \"Reduced imperfection; path response is not monotonic.\"\n    },\n    {\n      \"family\": \"imperfection_to_zero\",\n      \"level\": \"scale-0.6\",\n      \"Nu_N\": \"4104909.562140756\",\n      \"lambda_u\": \"0.0032276269410125096\",\n      \"relative_change\": \"0.005900388380086264\",\n      \"status\": \"CHECK_EXECUTED_NOT_YET_ASYMPTOTIC\",\n      \"elapsed_seconds\": \"11.08\",\n      \"note\": \"Sequence has not yet demonstrated an asymptotic zero-imperfection limit.\"\n    }\n  ]\n}\n",
+      "stderr_excerpt": ""
+    },
+    {
+      "name": "audit_clean_room",
+      "argv": [
+        "/opt/pyvenv/bin/python3",
+        "-P",
+        "/mnt/data/_validator_sandboxes5/UCFT_L0_V3_REPLAY_20260726_125606/tools/verify_clean_room.py"
+      ],
+      "cwd": "/mnt/data/_validator_sandboxes5/UCFT_L0_V3_REPLAY_20260726_125606",
+      "returncode": 0,
+      "stdout_path": "/mnt/data/_validator_reports5/UCFT_L0_V3_REPLAY_20260726_125606_logs/audit_clean_room_stdout.txt",
+      "stderr_path": "/mnt/data/_validator_reports5/UCFT_L0_V3_REPLAY_20260726_125606_logs/audit_clean_room_stderr.txt",
+      "elapsed_seconds": 0.5597762040001726,
+      "stdout_excerpt": "CLEAN_ROOM_PASS\n",
+      "stderr_excerpt": ""
+    },
+    {
+      "name": "compileall",
+      "argv": [
+        "/opt/pyvenv/bin/python3",
+        "-P",
+        "-m",
+        "compileall",
+        "-q",
+        "/mnt/data/_validator_sandboxes5/UCFT_L0_V3_REPLAY_20260726_125606/src",
+        "/mnt/data/_validator_sandboxes5/UCFT_L0_V3_REPLAY_20260726_125606/tests",
+        "/mnt/data/_validator_sandboxes5/UCFT_L0_V3_REPLAY_20260726_125606/tools"
+      ],
+      "cwd": "/mnt/data/_validator_sandboxes5/UCFT_L0_V3_REPLAY_20260726_125606",
+      "returncode": 0,
+      "stdout_path": "/mnt/data/_validator_reports5/UCFT_L0_V3_REPLAY_20260726_125606_logs/compileall_stdout.txt",
+      "stderr_path": "/mnt/data/_validator_reports5/UCFT_L0_V3_REPLAY_20260726_125606_logs/compileall_stderr.txt",
+      "elapsed_seconds": 0.5674087090001194,
+      "stdout_excerpt": "",
+      "stderr_excerpt": ""
+    }
+  ],
+  "errors": [],
+  "metadata": {
+    "theory_lock": {
+      "THEORY_LOCK.md": {
+        "expected": "49919229b2aff6e4219f3f265a651caa7b6c25646b36794bbeaea20ddce9e82c",
+        "actual": "49919229b2aff6e4219f3f265a651caa7b6c25646b36794bbeaea20ddce9e82c",
+        "matched": true
+      },
+      "THEORY_LOCK.machine.json": {
+        "expected": "ab38a400586b67a9fb737f85f297537c3d8976fe1b96bb6a1f2a07f5a0f2b0df",
+        "actual": "ab38a400586b67a9fb737f85f297537c3d8976fe1b96bb6a1f2a07f5a0f2b0df",
+        "matched": true
+      }
+    },
+    "formal_branch": "main",
+    "formal_protected_sha256": {
+      "THEORY_LOCK.md": "49919229b2aff6e4219f3f265a651caa7b6c25646b36794bbeaea20ddce9e82c",
+      "THEORY_LOCK.machine.json": "ab38a400586b67a9fb737f85f297537c3d8976fe1b96bb6a1f2a07f5a0f2b0df",
+      "THEORY_LOCK.sha256": "49d5ad034243dc5aaf4fcf9267e2089e9713b69f06182516a3c15a92dbac3116",
+      "docs/M4_KINEMATICS_AUDIT.json": "facb3d3b5813453792e7f64a1fb091f2e53e75bbcaaf10b389b1b5ec7737c285",
+      "docs/M5_LOCAL_GALERKIN_AUDIT.json": "7926b2a7df81f6bc14d2226a26b3f77d8fbc48cd510a8d7e9b43937d64149f50",
+      "docs/M6_RESIDUAL_AUDIT.json": "203f27f644bac9d1cdf02db25ef8e560bc870bc07d41c2633171530d48be6d7d",
+      "docs/M7_BIFURCATION_AUDIT.json": "af6270eb7a731f6c2e3a0053f5caed021fd6ed23fd760d3f7cdf913be85b8eac",
+      "docs/M8_PATH_AUDIT.json": "1d1a30d183cc8f0a1625268e115d341e76db3190de5400870eb64a27bbcc02ff",
+      "docs/M9_OUTPUT_AUDIT.json": "6a9e347340340c2d0a2239d12767ed75294eddc0bf907504c810c239c5e114fb",
+      "results/m9_audit/summary.json": "f3c4d34644292bc299c36e3042ac19aa1e37fb578e138f47a3d8933f8d23cb4d",
+      "results/m9_audit/path.csv": "d7c77bee52369e1b5ab3311bedaf1f990b48e12d01e0efbecb48778a0f12c938",
+      "results/m9_audit/rho.csv": "94d271a8e114cb00733961cc4bbd1b3569f420a15ea54f08bcbe17a63a2fa006",
+      "results/m9_audit/M9_TRANSPARENT_AUDIT.xlsx": "8d18c7a1652f7f1f4586a6dc4c0453b297599cbc4af9204f0aa892431ab1325c",
+      "results/m9_audit/convergence.csv": "0666585c9ae8515c6f6426485afc47df7721fa261c6e6f2efae2f8f57f355d56",
+      "results/m9_audit/dofs.csv": "e4317a62404d580d306e665a8f4ad1d1c7ddcef4e027231003a6b87704ce9d29",
+      "results/m9_audit/force_energy.csv": "799a32e6288f93ae031ba2095df1ce632e22c9ab10c8ccbf738cf3b8e133b484",
+      "results/m9_audit/peak_core_states.csv": "09e4dd566454b9e0265d24ffdac67950d4e16406afda0dd52e8f8ae1de7c247a",
+      "results/m9_audit/peak_shell_states.csv": "38011e61963c1c944b54620a0778d38cf1b0ca528d46cb6a98fccec012e9b9fb",
+      "results/m9_audit/subplates.csv": "52aa679ef55d94c0ed6e12dfb276e99412d7389a0d29894f138a83237f6545a3"
+    },
+    "archive_path": "/mnt/data/_validator_sandboxes5/UCFT_L0_V3_REPLAY_20260726_125606.zip",
+    "m10_authorized": false,
+    "import_guard_output": "/mnt/data/_validator_sandboxes5/UCFT_L0_V3_REPLAY_20260726_125606/src/ucft_l0_v3/__init__.py"
+  }
+}

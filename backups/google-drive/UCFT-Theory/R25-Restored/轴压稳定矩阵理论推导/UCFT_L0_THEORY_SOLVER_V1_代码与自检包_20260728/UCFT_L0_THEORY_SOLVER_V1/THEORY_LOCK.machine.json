@@ -1,0 +1,93 @@
+{
+  "document_title": "UCFT完整层0统一理论与Python求解器V3最高优先级锁定清单_新对话迁移版",
+  "status": "V3_HIGHEST_PRIORITY_LONG_TERM_LOCK",
+  "generated_at": "2026-07-26T05:16:07",
+  "authoritative_markdown": "UCFT完整层0统一理论与Python求解器V3最高优先级锁定汇总_新对话迁移版.md",
+  "formal_project": "C:\\03SCI\\UCFT_L0_THEORY_SOLVER_V1",
+  "v3_policy": {
+    "clean_room": true,
+    "independent_git": true,
+    "independent_virtual_environment": true,
+    "independent_package_namespace": true,
+    "runtime_dependency_on_v2": false,
+    "v2_status": "READ_ONLY_HISTORICAL_REFERENCE_AND_AUDITED_DONOR",
+    "default_core_strategy": "REBUILD_FROM_SCRATCH",
+    "whole_directory_copy_from_v2": false,
+    "audited_file_level_copy_allowed": true
+  },
+  "core_equation": "R(q, lambda; q0) = 0",
+  "unknown_vector": [
+    "q_u",
+    "q_v",
+    "eta",
+    "A_plus",
+    "A_minus"
+  ],
+  "dof_formula": "n_q=n_u+n_v+n_eta+n_local_plus+n_local_minus",
+  "perfect_imperfect_unified": true,
+  "perfect_path": [
+    "flat axial branch",
+    "bifurcation detection",
+    "zero-eigenvector perturbation",
+    "same unified nonlinear residual",
+    "postbuckling path",
+    "Nu"
+  ],
+  "imperfect_path": [
+    "stress-free imperfect reference",
+    "direct continuation from zero load",
+    "same unified nonlinear residual",
+    "peak",
+    "postpeak"
+  ],
+  "subplate": {
+    "geometry_parameterized": true,
+    "partition_modes": [
+      "stiffener_positions",
+      "subplate_widths",
+      "equal_internal_stiffeners"
+    ],
+    "fixed_boundary": "CCCC",
+    "theory": "Yun continuous large-deflection/membrane-effect/Galerkin plate analysis",
+    "width_thickness_aspect_imperfection_material_halfwave_variable": true
+  },
+  "material_architecture": {
+    "plugin_based": true,
+    "current_uhpc_plugin": "uhpc_spectral_uniaxial_v1",
+    "current_steel_plugin": "steel_ideal_plastic_v1",
+    "core_interface_outputs": [
+      "stress",
+      "consistent_tangent",
+      "trial_state",
+      "energy_density",
+      "valid",
+      "events"
+    ]
+  },
+  "deprecated_and_forbidden_in_v3": [
+    "S0/S1/S2 state machine",
+    "branch_state",
+    "active_set",
+    "R_A=A active row",
+    "S0_to_S1 transition",
+    "S1_to_S2 transition",
+    "single-sided Jacobian for state switching",
+    "Au-controlled equation switching",
+    "Case-specific solver",
+    "yield/buckling preclassification",
+    "fixed 80/360 mm subplates",
+    "fixed DOF counts",
+    "placeholder material",
+    "placeholder peak",
+    "runtime import from V2"
+  ],
+  "force": {
+    "definition": "N=Nc+Ns_plus+Ns_minus",
+    "ultimate": "Nu=max_lambda N(lambda)",
+    "energy_reaction_if_lambda_is_strain": "N=(1/a_c)*dU/dlambda"
+  },
+  "layer1": {
+    "enabled_during_layer0": false,
+    "classification_after_full_path_only": true
+  }
+}

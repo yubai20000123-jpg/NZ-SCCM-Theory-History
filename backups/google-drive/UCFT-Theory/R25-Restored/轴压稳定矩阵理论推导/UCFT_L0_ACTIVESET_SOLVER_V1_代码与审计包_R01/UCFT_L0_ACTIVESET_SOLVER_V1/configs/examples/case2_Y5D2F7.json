@@ -1,0 +1,219 @@
+{
+  "schema_version": "3.0",
+  "units": {
+    "length": "mm",
+    "stress": "MPa",
+    "force": "N"
+  },
+  "materials": {
+    "uhpc_core": {
+      "material_model_id": "uhpc_spectral_uniaxial_v1",
+      "parameters": {
+        "elastic_modulus": 43400.0,
+        "poisson_ratio": 0.2,
+        "compressive_strength": 141.1,
+        "compressive_peak_strain": 0.0035,
+        "tensile_strength": 4.513133983249735,
+        "tensile_peak_strain": 0.001,
+        "tensile_shape": 0.4418
+      }
+    },
+    "steel_shell": {
+      "material_model_id": "steel_ideal_plastic_v1",
+      "parameters": {
+        "elastic_modulus": 206000.0,
+        "yield_strength": 355.0,
+        "poisson_ratio": 0.3
+      }
+    }
+  },
+  "basis": {
+    "inplane_ritz_level": 2,
+    "global_modes": [
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        2
+      ]
+    ]
+  },
+  "integration": {
+    "inplane_order": 16,
+    "core_order_x": 16,
+    "core_order_y": 16,
+    "through_thickness_order": 7,
+    "shell_order_x_per_half_wave": 8,
+    "shell_order_y": 8,
+    "shell_segments_per_half_wave": 1,
+    "shell_partition_mode": "per_subplate_half_wave"
+  },
+  "continuation": {
+    "initial_step": 5e-05,
+    "minimum_step": 1e-07,
+    "maximum_step": 0.0002,
+    "residual_tolerance": 2e-08,
+    "newton_max_iterations": 40,
+    "postpeak_minimum_points": 4,
+    "maximum_load_parameter": 0.006,
+    "maximum_steps": 180,
+    "line_search_max_iterations": 18,
+    "step_growth": 1.45,
+    "step_reduction": 0.5,
+    "peak_slope_fraction": 0.12,
+    "enable_arc_length": true,
+    "arc_length_lambda_scale": 0.0002,
+    "arc_length_initial_radius": 0.8,
+    "arc_length_minimum_radius": 0.05,
+    "arc_length_maximum_radius": 2.0,
+    "maximum_eta_jump": 1.0,
+    "maximum_local_jump": 1.0,
+    "predictor_distance_limit": 5.0,
+    "linear_solver_rcond": 1e-12,
+    "fd_relative_step": 1e-06,
+    "fd_absolute_step": 1e-08,
+    "active_set_maximum_updates": 20
+  },
+  "layer1": {
+    "enabled": false
+  },
+  "trace": {
+    "enabled": true,
+    "save_matrices": true
+  },
+  "audit_notes": {
+    "tensile_strength": "4.513133983 is retained as the current explicit input; its historical anchor provenance remains to be verified. It does not authorize calibration to a historical capacity.",
+    "purpose": "Layer-0 mechanism-preserving regression configuration, not a target-value calibration."
+  },
+  "case_id": "Y5D2F7_layer0_reference",
+  "geometry": {
+    "axial_length": 1600.0,
+    "width": 1600.0,
+    "core_thickness": 42.0,
+    "core_material_model_id": "uhpc_core",
+    "shells": {
+      "plus": {
+        "partition": {
+          "mode": "subplate_widths",
+          "subplate_widths": [
+            80,
+            360,
+            360,
+            360,
+            360,
+            80
+          ]
+        },
+        "thicknesses": 4.0,
+        "material_model_ids": "steel_shell",
+        "initial_imperfections": [
+          0.0,
+          0.225,
+          0.225,
+          0.225,
+          0.225,
+          0.0
+        ],
+        "half_wave_candidates": [
+          [
+            20
+          ],
+          [
+            4
+          ],
+          [
+            4
+          ],
+          [
+            4
+          ],
+          [
+            4
+          ],
+          [
+            20
+          ]
+        ]
+      },
+      "minus": {
+        "partition": {
+          "mode": "subplate_widths",
+          "subplate_widths": [
+            80,
+            360,
+            360,
+            360,
+            360,
+            80
+          ]
+        },
+        "thicknesses": 4.0,
+        "material_model_ids": "steel_shell",
+        "initial_imperfections": [
+          0.0,
+          0.225,
+          0.225,
+          0.225,
+          0.225,
+          0.0
+        ],
+        "half_wave_candidates": [
+          [
+            20
+          ],
+          [
+            4
+          ],
+          [
+            4
+          ],
+          [
+            4
+          ],
+          [
+            4
+          ],
+          [
+            20
+          ]
+        ]
+      }
+    }
+  },
+  "imperfections": {
+    "global_mode_amplitudes": [
+      4.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "local_mode_half_waves": {
+      "plus": [
+        20,
+        4,
+        4,
+        4,
+        4,
+        20
+      ],
+      "minus": [
+        20,
+        4,
+        4,
+        4,
+        4,
+        20
+      ]
+    }
+  }
+}

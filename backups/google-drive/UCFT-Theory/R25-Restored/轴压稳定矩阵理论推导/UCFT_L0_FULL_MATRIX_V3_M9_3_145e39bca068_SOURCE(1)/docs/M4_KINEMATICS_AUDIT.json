@@ -1,0 +1,30 @@
+{
+  "milestone": "M4_INITIAL_IMPERFECTION_REFERENCE_CONFIGURATION",
+  "status": "PASS",
+  "metrics": {
+    "zero_reference_max_strain": 0.0,
+    "zero_reference_max_curvature": 0.0,
+    "zero_reference_max_core_stress_mpa": 0.0,
+    "zero_reference_max_shell_stress_mpa": 0.0,
+    "core_membrane_jacobian_max_absolute": 4.721969343313148e-13,
+    "core_membrane_jacobian_max_relative": 4.721969343313148e-13,
+    "shell_membrane_jacobian_max_absolute": 5.032125568018089e-13,
+    "shell_membrane_jacobian_max_relative": 5.032125568018089e-13,
+    "curvature_jacobian_max_absolute": 7.0666315545508604e-15,
+    "field_decomposition_identity_max_error": 1.1102230246251565e-16,
+    "local_candidate_evaluations": 17,
+    "plus_outward_increment": 0.9999999999999997,
+    "minus_outward_increment_global_z": -0.9999999999999997
+  },
+  "acceptance_limits": {
+    "zero_reference_strain": 1e-13,
+    "zero_reference_curvature": 1e-13,
+    "zero_reference_stress_mpa": 1e-10,
+    "kinematic_jacobian_absolute": 5e-08,
+    "kinematic_jacobian_relative": 5e-07,
+    "curvature_jacobian_absolute": 5e-08,
+    "field_decomposition_identity": 1e-13
+  },
+  "full_residual_zero_check_deferred_to": "M6",
+  "path_peak_nu_or_rho_created": false
+}

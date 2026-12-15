@@ -1,0 +1,43 @@
+{
+  "project": "N-Y system",
+  "active_scope": "N module, Nguyen complete Branch C; Y module disabled",
+  "stage": "R09-4_UNIFIED_LAYERED_CONCRETE_ELEMENT_RESIDUAL",
+  "decision": "PASS_R09_ELEMENT_CONTINUE_TO_GLOBAL_ASSEMBLY_AND_SOURCE_NEWTON",
+  "tests": {
+    "pytest": "30 passed",
+    "compileall": "PASS",
+    "elastic_directional_relative_error": 1.4951853504591508e-13
+  },
+  "implemented": [
+    "Nguyen Eqs. 6.27-6.36 direct element residual with one 24-DOF vector [Q4 membrane, Hermite16 out-of-plane]",
+    "stress-free initial imperfection q0 entering only nonlinear variation operators",
+    "layered N/M/A/B/D response at 3x3 in-plane Gauss points",
+    "all four element tangent blocks Kmm, Kmw, Kwm, Kww including current-membrane geometric stiffness",
+    "element load vector R0 and exact load-factor derivative",
+    "transactional trial states at every Gauss point and layer",
+    "within-layer linear stress integration correction consistent with Nguyen layer assumption"
+  ],
+  "source_tangent_caveat": {
+    "material_relative_error": 0.014178000804518183,
+    "element_relative_error": 0.006584693147883759,
+    "cause": "Nguyen Eq. 3.25 holds dilation constants fixed and Eq. 3.30 freezes the principal-coordinate transformation in the first variation.",
+    "decision": "Retain the Nguyen source tangent for faithful Newton/modified Newton; numerical differentiation remains audit-only and does not replace the production residual or material law."
+  },
+  "not_implemented": [
+    "global mesh assembly and boundary-condition elimination",
+    "discrete reinforcement residual/tangent linked to concrete nodal fields",
+    "Newton/line search and constant arc-length path solver",
+    "P/A degeneration and source examples",
+    "Swartz 24-panel calculations"
+  ],
+  "next_stage": "R10: global assembly + Nguyen Chapter-4 discrete reinforcement contribution, followed by source-tangent Newton/modified-Newton tests. Do not start Swartz.",
+  "swartz_computation_authorized": false,
+  "forbidden_substitutions": [
+    "Y module",
+    "Branch A production path",
+    "Branch P production path",
+    "LFEM Mindlin kinematics",
+    "non-Nguyen material",
+    "test-result back-fitting"
+  ]
+}

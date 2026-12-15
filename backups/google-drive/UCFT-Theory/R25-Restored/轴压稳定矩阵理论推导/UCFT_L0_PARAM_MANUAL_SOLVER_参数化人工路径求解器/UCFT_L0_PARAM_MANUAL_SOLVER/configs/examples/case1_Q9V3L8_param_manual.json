@@ -1,0 +1,311 @@
+{
+  "case_id": "Q9V3L8_case1_param_manual",
+  "description": "Case-1 parameterized manual L0 path based on Airy-2c locked peak state and 120-mm local stability check.",
+  "geometry": {
+    "ac": 1600.0,
+    "Bc": 1600.0,
+    "tc": 42.0,
+    "ts": 4.0,
+    "z_plus": 23.0,
+    "z_minus": -23.0,
+    "eta0": 4.0
+  },
+  "materials": {
+    "uhpc": {
+      "fc": 141.1,
+      "Ec": 43400.0,
+      "eps_c0": 0.0035
+    },
+    "steel": {
+      "fy": 355.0,
+      "Es": 206000.0,
+      "p_ro": 0.0005,
+      "n_ro": 10.0,
+      "nu": 0.3,
+      "numerical_plastic_tangent_ratio": 1e-05
+    }
+  },
+  "panels_plus": [
+    {
+      "index": 0,
+      "width": 80,
+      "A0": 0.3,
+      "model": "steel_ro",
+      "m_candidates": [
+        20
+      ]
+    },
+    {
+      "index": 1,
+      "width": 120,
+      "A0": 0.3,
+      "model": "steel_ro",
+      "m_candidates": [
+        13
+      ]
+    },
+    {
+      "index": 2,
+      "width": 120,
+      "A0": 0.3,
+      "model": "steel_ro",
+      "m_candidates": [
+        13
+      ]
+    },
+    {
+      "index": 3,
+      "width": 120,
+      "A0": 0.3,
+      "model": "steel_ro",
+      "m_candidates": [
+        13
+      ]
+    },
+    {
+      "index": 4,
+      "width": 120,
+      "A0": 0.3,
+      "model": "steel_ro",
+      "m_candidates": [
+        13
+      ]
+    },
+    {
+      "index": 5,
+      "width": 120,
+      "A0": 0.3,
+      "model": "steel_ro",
+      "m_candidates": [
+        13
+      ]
+    },
+    {
+      "index": 6,
+      "width": 120,
+      "A0": 0.3,
+      "model": "steel_ro",
+      "m_candidates": [
+        13
+      ]
+    },
+    {
+      "index": 7,
+      "width": 120,
+      "A0": 0.3,
+      "model": "steel_ro",
+      "m_candidates": [
+        13
+      ]
+    },
+    {
+      "index": 8,
+      "width": 120,
+      "A0": 0.3,
+      "model": "steel_ro",
+      "m_candidates": [
+        13
+      ]
+    },
+    {
+      "index": 9,
+      "width": 120,
+      "A0": 0.3,
+      "model": "steel_ro",
+      "m_candidates": [
+        13
+      ]
+    },
+    {
+      "index": 10,
+      "width": 120,
+      "A0": 0.3,
+      "model": "steel_ro",
+      "m_candidates": [
+        13
+      ]
+    },
+    {
+      "index": 11,
+      "width": 120,
+      "A0": 0.3,
+      "model": "steel_ro",
+      "m_candidates": [
+        13
+      ]
+    },
+    {
+      "index": 12,
+      "width": 120,
+      "A0": 0.3,
+      "model": "steel_ro",
+      "m_candidates": [
+        13
+      ]
+    },
+    {
+      "index": 13,
+      "width": 80,
+      "A0": 0.3,
+      "model": "steel_ro",
+      "m_candidates": [
+        20
+      ]
+    }
+  ],
+  "panels_minus": [
+    {
+      "index": 0,
+      "width": 80,
+      "A0": 0.3,
+      "model": "steel_ro",
+      "m_candidates": [
+        20
+      ]
+    },
+    {
+      "index": 1,
+      "width": 120,
+      "A0": 0.3,
+      "model": "steel_ro",
+      "m_candidates": [
+        13
+      ]
+    },
+    {
+      "index": 2,
+      "width": 120,
+      "A0": 0.3,
+      "model": "steel_ro",
+      "m_candidates": [
+        13
+      ]
+    },
+    {
+      "index": 3,
+      "width": 120,
+      "A0": 0.3,
+      "model": "steel_ro",
+      "m_candidates": [
+        13
+      ]
+    },
+    {
+      "index": 4,
+      "width": 120,
+      "A0": 0.3,
+      "model": "steel_ro",
+      "m_candidates": [
+        13
+      ]
+    },
+    {
+      "index": 5,
+      "width": 120,
+      "A0": 0.3,
+      "model": "steel_ro",
+      "m_candidates": [
+        13
+      ]
+    },
+    {
+      "index": 6,
+      "width": 120,
+      "A0": 0.3,
+      "model": "steel_ro",
+      "m_candidates": [
+        13
+      ]
+    },
+    {
+      "index": 7,
+      "width": 120,
+      "A0": 0.3,
+      "model": "steel_ro",
+      "m_candidates": [
+        13
+      ]
+    },
+    {
+      "index": 8,
+      "width": 120,
+      "A0": 0.3,
+      "model": "steel_ro",
+      "m_candidates": [
+        13
+      ]
+    },
+    {
+      "index": 9,
+      "width": 120,
+      "A0": 0.3,
+      "model": "steel_ro",
+      "m_candidates": [
+        13
+      ]
+    },
+    {
+      "index": 10,
+      "width": 120,
+      "A0": 0.3,
+      "model": "steel_ro",
+      "m_candidates": [
+        13
+      ]
+    },
+    {
+      "index": 11,
+      "width": 120,
+      "A0": 0.3,
+      "model": "steel_ro",
+      "m_candidates": [
+        13
+      ]
+    },
+    {
+      "index": 12,
+      "width": 120,
+      "A0": 0.3,
+      "model": "steel_ro",
+      "m_candidates": [
+        13
+      ]
+    },
+    {
+      "index": 13,
+      "width": 80,
+      "A0": 0.3,
+      "model": "steel_ro",
+      "m_candidates": [
+        20
+      ]
+    }
+  ],
+  "path_closure": {
+    "lambda_start": 0.0,
+    "lambda_end": 0.0032,
+    "lambda_step": 5e-05,
+    "lambda_refine_step": 5e-06,
+    "eta_model": "linear",
+    "eta_at_lambda0": 4.0,
+    "eta_lambda0": 0.0,
+    "eta_slope": 6665.3801620995755,
+    "core_avg_strain_factor": 0.9933577091414442,
+    "core_peak_strain_factor": 1.350829795445774,
+    "steel_plus_strain_factor": 0.8580860559142364,
+    "steel_minus_strain_factor": 0.6915687785461982,
+    "stop_capacity_at_uhpc_peak": true,
+    "include_uhpc_peak_lambda": true
+  },
+  "metadata": {
+    "source_role": "manual path benchmark closure; not FEM calibration",
+    "locked_reference": {
+      "Nu_MN": 11.77,
+      "eta_u_mm": 21.27,
+      "lambda_u": 0.002591,
+      "Nc_MN": 7.4128,
+      "Ns_plus_MN": 2.272,
+      "Ns_minus_MN": 2.0842
+    }
+  }
+}

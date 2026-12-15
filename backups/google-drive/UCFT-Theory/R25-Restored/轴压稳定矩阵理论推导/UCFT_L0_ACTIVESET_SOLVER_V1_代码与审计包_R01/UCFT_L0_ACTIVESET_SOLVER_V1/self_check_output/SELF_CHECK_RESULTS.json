@@ -1,0 +1,120 @@
+{
+  "pytest": "8 passed",
+  "compileall": "PASS",
+  "smoke": {
+    "status": "maximum_load_reached",
+    "points": 3,
+    "rejected": 0,
+    "peak_force_N": 11799.364475173357
+  },
+  "reference_cases": {
+    "case1": {
+      "dof_count": 43,
+      "zero_residual_inf": 0.0,
+      "zero_force_N": 0.0,
+      "plus_sigma_cr_e_MPa": [
+        4964.929198106001,
+        2208.757303799179,
+        2208.757303799179,
+        2208.757303799179,
+        2208.757303799179,
+        2208.757303799179,
+        2208.757303799179,
+        2208.757303799179,
+        2208.757303799179,
+        2208.757303799179,
+        2208.757303799179,
+        2208.757303799179,
+        2208.757303799179,
+        4964.929198106001
+      ],
+      "plus_has_s1": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "plus_Au_mm": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "plus_sigma_u_avg_MPa": [
+        355.0,
+        355.0,
+        355.0,
+        355.0,
+        355.0,
+        355.0,
+        355.0,
+        355.0,
+        355.0,
+        355.0,
+        355.0,
+        355.0,
+        355.0,
+        355.0
+      ]
+    },
+    "case2": {
+      "dof_count": 27,
+      "zero_residual_inf": 0.0,
+      "zero_force_N": 0.0,
+      "plus_sigma_cr_e_MPa": [
+        4964.929198106001,
+        249.27940127939164,
+        249.27940127939164,
+        249.27940127939164,
+        249.27940127939164,
+        4964.929198106001
+      ],
+      "plus_has_s1": [
+        false,
+        true,
+        true,
+        true,
+        true,
+        false
+      ],
+      "plus_Au_mm": [
+        0.0,
+        1.0911142859552907,
+        1.0911142859552907,
+        1.0911142859552907,
+        1.0911142859552907,
+        0.0
+      ],
+      "plus_sigma_u_avg_MPa": [
+        355.0,
+        301.87133222310524,
+        301.87133222310524,
+        301.87133222310524,
+        301.87133222310524,
+        355.0
+      ]
+    }
+  },
+  "formal_certification": "NOT_ISSUED",
+  "reason": "Historical single-calculation path regression and analytic Jacobian certification have not yet passed."
+}

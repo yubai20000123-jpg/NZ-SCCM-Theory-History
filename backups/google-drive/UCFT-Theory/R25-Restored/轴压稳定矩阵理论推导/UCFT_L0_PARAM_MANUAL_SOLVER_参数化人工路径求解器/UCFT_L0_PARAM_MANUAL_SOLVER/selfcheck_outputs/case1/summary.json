@@ -1,0 +1,23 @@
+{
+  "case_id": "Q9V3L8_case1_param_manual",
+  "description": "Case-1 parameterized manual L0 path based on Airy-2c locked peak state and 120-mm local stability check.",
+  "solver_identity": "parameterized_manual_L0_path_solver",
+  "formal_full_matrix_solver": false,
+  "Nu_N": 11768999.999999996,
+  "Nu_MN": 11.768999999999997,
+  "lambda_u": 0.002591,
+  "eta_u_mm": 21.27,
+  "N_c_MN": 7.412799999999997,
+  "N_s_plus_MN": 2.272,
+  "N_s_minus_MN": 2.0842,
+  "core_max_eps_u": 0.0035000000000000005,
+  "max_steel_sigma_u_MPa": 355.0,
+  "events_u": "uhpc_peak_reached;steel_yield",
+  "valid_path_points": 73,
+  "accepted_path_points": 106,
+  "notes": [
+    "N = Nc + Ns_plus + Ns_minus; no PBL axial term.",
+    "Nu is extracted from valid_path only.",
+    "This is a parameterized manual-path solver, not a formal full-matrix solver."
+  ]
+}

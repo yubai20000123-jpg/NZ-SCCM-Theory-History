@@ -1,0 +1,27 @@
+{
+  "run_id": "N_MODULE_BRANCH_C_R14",
+  "scope": "Swartz source-input closure after R12 solver gate; N module Branch C only; Y off",
+  "solver_gate_R12": "PASS",
+  "q0_closure": {
+    "status": "PASS_PROJECT_LOCK",
+    "field": "w0(x,y)=(b/400) sin(pi x/b) sin(pi y/a)",
+    "reason": "R06 registry and prior N-module path already lock b/400 single-main-bulge; Swartz reports one-panel bulging as the general observed form; Hermite nodal derivatives retained."
+  },
+  "ft_closure": {
+    "status": "BLOCK",
+    "reason": "Nguyen Ch.3/Appendix B requires ft explicitly; Nguyen Table 5.1 and Swartz Table 1 do not provide specimen tensile strength; no locked project relation exists."
+  },
+  "production_calculation_started": false,
+  "source_input_gate_R14": "BLOCKED_ONLY_BY_FT",
+  "next_authorized_action": "obtain or explicitly lock ft input; do not calculate panels before ft closure",
+  "forbidden_substitutions": [
+    "Y module",
+    "Branch A production",
+    "Branch P production",
+    "LFEM Mindlin kinematics",
+    "non-Nguyen material",
+    "test-result back-fitting"
+  ],
+  "tests": "61 passed",
+  "compileall": "PASS"
+}

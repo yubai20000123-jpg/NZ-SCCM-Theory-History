@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "/mnt/data/N_MODULE_BRANCH_C_R13/run_swartz_case.py", line 56, in <module>
+    if __name__=='__main__': main()
+                             ~~~~^^
+  File "/mnt/data/N_MODULE_BRANCH_C_R13/run_swartz_case.py", line 14, in main
+    panel=panel_by_case(a.case); model,bc=build_swartz_model(panel,concrete_layers=a.layers)
+                                          ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/N_MODULE_BRANCH_C_R13/n_branch_c/swartz.py", line 202, in build_swartz_model
+    raise SwartzSourceInputNotClosedError(
+        "Swartz production input is not source-closed: " + "; ".join(missing)
+    )
+n_branch_c.swartz.SwartzSourceInputNotClosedError: Swartz production input is not source-closed: concrete tensile strength ft; spatial initial-imperfection field q0 (amplitude b/400 alone is insufficient)

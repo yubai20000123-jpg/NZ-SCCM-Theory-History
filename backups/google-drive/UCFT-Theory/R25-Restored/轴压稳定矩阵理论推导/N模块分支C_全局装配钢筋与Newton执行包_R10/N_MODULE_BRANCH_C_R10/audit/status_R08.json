@@ -1,0 +1,40 @@
+{
+  "project": "N-Y system",
+  "active_scope": "N module, Nguyen complete Branch C; Y module disabled",
+  "stage": "R08-2_3_SOURCE_MATERIAL_AND_LAYER_INTEGRATION",
+  "decision": "PASS_R08_2_3_CONTINUE_TO_R08_4",
+  "tests": {
+    "pytest": "24 passed",
+    "compileall": "PASS"
+  },
+  "implemented": [
+    "Nguyen Ch3/Appendix-B concrete source states U, TC, TT, CC, TCX",
+    "Nguyen Ch3.5/Appendix-B reinforcement envelope and unloading organization",
+    "transactional trial states without committed-state mutation",
+    "Nguyen Ch6 layered section N, M, A, B, D integration with exact layer moments",
+    "Q4 in-plane kernel, Hermite16 out-of-plane kernel and Ch6 kinematics retained from R07"
+  ],
+  "source_locked_corrections": [
+    "Tension-compression envelope follows Appendix-B stmoduc executable branch while retaining Ch3 equation trace.",
+    "Appendix-B irout stress quadrant is fixed during the local equivalent-uniaxial iteration.",
+    "A previously cracked point dispatches between stmodtt and stmodtc according to the current minor principal strain, matching stab_conc; no external crack-closure model was added.",
+    "Layer A/B/D moments are integrated exactly for layer-constant source tangent."
+  ],
+  "not_implemented": [
+    "Nguyen 6.27-6.36 unified element/global residual",
+    "full Branch-C Jacobian and directional audit",
+    "Newton, line search and constant arc-length path solver",
+    "P/A degeneration and source examples",
+    "Swartz 24-panel calculations"
+  ],
+  "next_stage": "R08-4: map Nguyen Eqs. 6.27-6.36 to one unified element residual using Q4 + Hermite16 + layered section response; no Branch-A substitution.",
+  "swartz_computation_authorized": false,
+  "forbidden_substitutions": [
+    "Y module",
+    "Branch A production path",
+    "Branch P production path",
+    "LFEM Mindlin kinematics",
+    "non-Nguyen material",
+    "test-result back-fitting"
+  ]
+}

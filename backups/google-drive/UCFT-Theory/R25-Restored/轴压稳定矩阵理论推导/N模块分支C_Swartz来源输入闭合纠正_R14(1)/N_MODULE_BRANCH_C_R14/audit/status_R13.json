@@ -1,0 +1,33 @@
+{
+  "run_id": "N_MODULE_BRANCH_C_R13",
+  "scope": "Swartz 24-panel production input closure after R12 full solver gate",
+  "boundary": "N module Nguyen Branch C only; Y off; no new material/model/backfit",
+  "solver_gate_R12": "PASS",
+  "source_input_gate_R13": "BLOCKED_BEFORE_SWARTZ_CALCULATION",
+  "production_calculation_started": false,
+  "invalidated_provisional_pilot_results": true,
+  "blockers": [
+    {
+      "id": "S-01",
+      "item": "concrete tensile strength ft",
+      "reason": "required by Nguyen Ch.3/Appendix B but not specified for Swartz panels in locked sources"
+    },
+    {
+      "id": "S-03",
+      "item": "initial imperfection spatial field q0",
+      "reason": "b/400 closes amplitude only; source/test data do not close shape"
+    }
+  ],
+  "nonblocking_numerical_item": {
+    "id": "S-04",
+    "item": "through-thickness layer count",
+    "resolution": "source-preserving numerical convergence after physical inputs close"
+  },
+  "code_guard": {
+    "exception": "SwartzSourceInputNotClosedError",
+    "case1_runner_exit_code": 1,
+    "log": "/mnt/data/N_MODULE_BRANCH_C_R13/audit/production_guard_R13.txt"
+  },
+  "tests": "58 passed",
+  "next_authorized_action": "recover/lock only the two missing source inputs; do not run panels until closed"
+}

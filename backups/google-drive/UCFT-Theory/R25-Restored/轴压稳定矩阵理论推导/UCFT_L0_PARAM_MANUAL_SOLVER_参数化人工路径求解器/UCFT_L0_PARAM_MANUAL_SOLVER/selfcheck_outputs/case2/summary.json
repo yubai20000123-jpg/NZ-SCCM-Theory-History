@@ -1,0 +1,23 @@
+{
+  "case_id": "Y5D2F7_case2_param_manual",
+  "description": "Case-2 parameterized manual L0 path with [80,360,360,360,360,80] partitions and Yun 360-mm local average constitutive law.",
+  "solver_identity": "parameterized_manual_L0_path_solver",
+  "formal_full_matrix_solver": false,
+  "Nu_N": 8659048.2757711,
+  "Nu_MN": 8.6590482757711,
+  "lambda_u": 0.001746,
+  "eta_u_mm": 28.27,
+  "N_c_MN": 4.77,
+  "N_s_plus_MN": 1.9445241378855505,
+  "N_s_minus_MN": 1.9445241378855505,
+  "core_max_eps_u": 0.0034999999999999996,
+  "max_steel_sigma_u_MPa": 321.4769690875446,
+  "events_u": "uhpc_peak_reached;local_buckling;local_cap",
+  "valid_path_points": 91,
+  "accepted_path_points": 142,
+  "notes": [
+    "N = Nc + Ns_plus + Ns_minus; no PBL axial term.",
+    "Nu is extracted from valid_path only.",
+    "This is a parameterized manual-path solver, not a formal full-matrix solver."
+  ]
+}

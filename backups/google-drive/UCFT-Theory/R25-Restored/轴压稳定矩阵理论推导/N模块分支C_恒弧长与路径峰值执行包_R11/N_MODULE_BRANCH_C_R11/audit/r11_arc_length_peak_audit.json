@@ -1,0 +1,43 @@
+{
+  "scope": "R11 augmented numerical-solver audit only; scalar fold is an algorithm fixture, not a Branch-C physical/material substitute",
+  "fold_fixture": {
+    "accepted_steps": 45,
+    "rejected_attempts": 0,
+    "path_converged": true,
+    "peak_confirmed": true,
+    "converged_peak_load": 0.3847241049291154,
+    "quadratic_peak_load": 0.3849152806755233,
+    "exact_peak_load": 0.3849001794597505,
+    "quadratic_peak_absolute_error": 1.5101215772750365e-05,
+    "post_peak_load": 0.3795433108244513,
+    "max_equilibrium_residual": 7.85722181761983e-12,
+    "max_arc_length_absolute_error": 1.0909270709014152e-10,
+    "minimum_load_increment": -0.04333800298575774
+  },
+  "accepted_rejected_transaction": {
+    "path_converged_after_cutbacks": true,
+    "accepted_steps": 5,
+    "rejected_attempts": 5,
+    "rejection_reasons": [
+      "MAX_ITERATIONS",
+      "MAX_ITERATIONS",
+      "MAX_ITERATIONS",
+      "MAX_ITERATIONS",
+      "MAX_ITERATIONS"
+    ],
+    "first_accepted_requested_step_size": 0.125
+  },
+  "branch_c_low_load": {
+    "converged": true,
+    "accepted_steps": 6,
+    "rejected_attempts": 0,
+    "final_load_factor": 0.4738228254942168,
+    "max_free_residual_norm": 6.920734224091575e-09,
+    "max_arc_length_absolute_error": 7.965336723536609e-12,
+    "source_states": [
+      "U"
+    ]
+  },
+  "swartz_started": false,
+  "Y_module_enabled": false
+}

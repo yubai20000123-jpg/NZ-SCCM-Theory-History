@@ -1,0 +1,10 @@
+{
+  "identity": "Nguyen Branch A approximate tangent-modulus FE with outer section-interaction root",
+  "mesh": "4x8 Hermite16",
+  "route": "GENERAL_DMT uncracked tangent (Eq.6.70 / Appendix kernel)",
+  "inplane_state": "uniform uncracked Saenz Eq.3.39, source-equivalent for uniform compression",
+  "boundary": "source-benchmark nodal w simple support (external id_stab reconstruction)",
+  "imperfection": "w0max=0.05t; 1 half-wave panels 1-16, 2 half-waves panels 17-24",
+  "capacity": "first of section interaction utilization=1 or tangent stability limit",
+  "experimental_results_used_in_solver": false
+}

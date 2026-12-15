@@ -1,0 +1,11 @@
+source,object,code_object,test,status,notes
+Nguyen 6.1,total displacement w=w0+wm,n_branch_c.kinematics.KinematicPoint,test_stress_free_imperfect_reference_has_zero_strain,PASS,w0 is stress-free reference geometry
+Nguyen 6.2,through-thickness displacement assumption,n_branch_c.kinematics.KinematicPoint,test_eq_6_5_variation_matches_finite_difference,PASS,Kirchhoff identity retained
+Nguyen 6.3,strain tensor,n_branch_c.kinematics.strain_tensor,test_engineering_shear_has_required_factor_two;test_eq_6_5_variation_matches_finite_difference,PASS,tensor shear preserved; engineering conversion explicit
+Nguyen 6.5,first variation of strain,n_branch_c.kinematics.strain_variation,test_eq_6_5_variation_matches_finite_difference,PASS,analytic versus finite difference
+Nguyen Ch4 16DOF,bicubic rectangular plate interpolation,n_branch_c.hermite16.Hermite16Rectangle,test_nodal_interpolation_identity,PASS,w wx wy wxy at four nodes
+Nguyen Ch4 in-plane,Q4 membrane interpolation,n_branch_c.q4.rectangular_q4_derivatives,,IMPLEMENTED_TEST_PENDING,used only when residual assembly begins
+Nguyen 3.5,bilinear reinforcement,n_branch_c.materials.BilinearSteel,,IMPLEMENTED_TEST_PENDING,monotonic source law
+Nguyen 3 + App B,concrete material,n_branch_c.materials.NguyenConcreteMonotonic,test_incomplete_concrete_plugin_fails_loudly,NOT_IMPLEMENTED_FAILS_LOUDLY,no substitute law allowed
+Nguyen 6.12-6.25,layer constitutive integration,n_branch_c.layers.integrate_layers,test_symmetric_linear_layers_recover_zero_B_and_h3_over_12_D,AUDIT_IMPLEMENTED,production awaits Nguyen concrete plugin
+Nguyen 6.27-6.36,unified residual and nonlinear solve,planned residual.py/solver.py,,NOT_IMPLEMENTED,next locked stage

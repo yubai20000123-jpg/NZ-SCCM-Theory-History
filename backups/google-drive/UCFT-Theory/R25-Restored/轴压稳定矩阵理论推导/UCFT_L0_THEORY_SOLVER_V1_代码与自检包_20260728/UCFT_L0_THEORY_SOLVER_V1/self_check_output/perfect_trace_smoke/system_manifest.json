@@ -1,0 +1,50 @@
+{
+  "dof_counts": {
+    "eta": 1,
+    "local_minus": 1,
+    "local_plus": 1,
+    "q_u": 3,
+    "q_v": 2
+  },
+  "dof_size": 8,
+  "global_size": 6,
+  "integration": {
+    "core_order_x": 3,
+    "core_order_y": 3,
+    "core_xy_points": 9,
+    "core_z_points": 2,
+    "minus_shell_points": [
+      18
+    ],
+    "plus_shell_points": [
+      18
+    ],
+    "shell_order_x_per_half_wave": 3,
+    "shell_order_y": 3,
+    "shell_partition_mode": "global_max_half_wave",
+    "shell_segments_per_half_wave": 1,
+    "through_thickness_order": 2
+  },
+  "minus_subplates": [
+    {
+      "axial_length": 800.0,
+      "half_wave": 2,
+      "index": 0,
+      "thickness": 4.0,
+      "width": 600.0,
+      "y_end": 600.0,
+      "y_start": 0.0
+    }
+  ],
+  "plus_subplates": [
+    {
+      "axial_length": 800.0,
+      "half_wave": 1,
+      "index": 0,
+      "thickness": 4.0,
+      "width": 600.0,
+      "y_end": 600.0,
+      "y_start": 0.0
+    }
+  ]
+}

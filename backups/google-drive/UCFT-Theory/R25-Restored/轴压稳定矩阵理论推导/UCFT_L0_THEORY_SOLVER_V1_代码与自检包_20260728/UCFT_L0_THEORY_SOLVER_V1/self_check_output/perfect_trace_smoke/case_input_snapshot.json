@@ -1,0 +1,116 @@
+{
+  "basis": {
+    "global_modes": [
+      [
+        1,
+        1
+      ]
+    ],
+    "inplane_ritz_level": 1
+  },
+  "continuation": {
+    "arc_length_initial_radius": 0.2,
+    "arc_length_lambda_scale": 0.0001,
+    "branch_seed_amplitude": 0.001,
+    "initial_step": 0.0001,
+    "maximum_load_parameter": 0.0007,
+    "maximum_step": 0.0002,
+    "maximum_steps": 4,
+    "minimum_step": 1e-08,
+    "newton_max_iterations": 30,
+    "postpeak_minimum_points": 2,
+    "residual_tolerance": 2e-08
+  },
+  "geometry": {
+    "axial_length": 800.0,
+    "core_material_model_id": "uhpc_core",
+    "core_thickness": 30.0,
+    "shells": {
+      "minus": {
+        "half_wave_candidates": [
+          2
+        ],
+        "initial_imperfections": [
+          0.0
+        ],
+        "material_model_ids": "steel_shell",
+        "partition": {
+          "mode": "subplate_widths",
+          "subplate_widths": [
+            600.0
+          ]
+        },
+        "thicknesses": 4.0
+      },
+      "plus": {
+        "half_wave_candidates": [
+          1
+        ],
+        "initial_imperfections": [
+          0.0
+        ],
+        "material_model_ids": "steel_shell",
+        "partition": {
+          "mode": "subplate_widths",
+          "subplate_widths": [
+            600.0
+          ]
+        },
+        "thicknesses": 4.0
+      }
+    },
+    "width": 600.0
+  },
+  "imperfections": {
+    "global_mode_amplitudes": [
+      0.0
+    ],
+    "local_mode_half_waves": {
+      "minus": [
+        2
+      ],
+      "plus": [
+        1
+      ]
+    }
+  },
+  "integration": {
+    "inplane_order": 3,
+    "through_thickness_order": 2
+  },
+  "layer1": {
+    "enabled": false
+  },
+  "materials": {
+    "steel_shell": {
+      "material_model_id": "steel_ideal_plastic_v1",
+      "parameters": {
+        "elastic_modulus": 206000.0,
+        "poisson_ratio": 0.3,
+        "yield_strength": 355.0
+      }
+    },
+    "uhpc_core": {
+      "material_model_id": "uhpc_spectral_uniaxial_v1",
+      "parameters": {
+        "compressive_peak_strain": 0.0035,
+        "compressive_strength": 141.1,
+        "elastic_modulus": 43400.0,
+        "poisson_ratio": 0.2,
+        "tensile_peak_strain": 0.001,
+        "tensile_shape": 0.4418,
+        "tensile_strength": 7.3
+      }
+    }
+  },
+  "schema_version": "3.0",
+  "trace": {
+    "enabled": true,
+    "save_matrices": false
+  },
+  "units": {
+    "force": "N",
+    "length": "mm",
+    "stress": "MPa"
+  }
+}

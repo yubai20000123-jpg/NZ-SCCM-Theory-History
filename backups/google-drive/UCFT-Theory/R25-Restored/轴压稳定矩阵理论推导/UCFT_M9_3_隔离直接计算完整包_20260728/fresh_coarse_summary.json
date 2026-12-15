@@ -1,0 +1,139 @@
+{
+  "run_identity": {
+    "type": "fresh_isolated_direct_execution",
+    "source_commit": "145e39bca068bdf23e8bc8533e47ef9a03b5be44",
+    "source_zip_sha256": "d6cc6cc53b033535aa5d0844493b51ecf16be3fda61c47c1b60b9d3333eeed77",
+    "case_path_inside_source": "configs/examples/m9_audit_case.json",
+    "case_sha256": "6469ad86db8800a7791dd910d78d1eac35d8a020d254ab04235622b849e97b83",
+    "historical_result_files_read": false,
+    "python": "3.13.5 (main, May  5 2026, 21:05:52) [GCC 14.2.0]",
+    "platform": "Linux-6.12.13-x86_64-with-glibc2.41",
+    "numpy": "2.3.5"
+  },
+  "case": {
+    "axial_length_mm": 800.0,
+    "width_mm": 600.0,
+    "core_thickness_mm": 30.0,
+    "shell_plus_thickness_mm": 4.0,
+    "shell_minus_thickness_mm": 4.0,
+    "global_initial_imperfection_mm": [
+      1.2
+    ],
+    "local_initial_plus_mm": [
+      0.05
+    ],
+    "local_initial_minus_mm": [
+      0.03
+    ],
+    "ritz_level": 1,
+    "global_modes": [
+      [
+        1,
+        1
+      ]
+    ],
+    "inplane_order": 2,
+    "through_thickness_order": 2
+  },
+  "dofs": {
+    "total": 8,
+    "counts": {
+      "q_u": 3,
+      "q_v": 2,
+      "eta": 1,
+      "local_plus": 1,
+      "local_minus": 1
+    },
+    "labels": [
+      "q_u[0]",
+      "q_u[1]",
+      "q_u[2]",
+      "q_v[0]",
+      "q_v[1]",
+      "eta[1,1]",
+      "A_plus[0]",
+      "A_minus[0]"
+    ]
+  },
+  "result": {
+    "status": "PASS",
+    "path_mode": "imperfect_direct",
+    "path_status": "postpeak_complete",
+    "branch_count": 1,
+    "branches": [
+      {
+        "name": "imperfect",
+        "status": "postpeak_complete",
+        "termination_reason": null,
+        "point_count": 9,
+        "discrete_peak_index": 6,
+        "discrete_peak_N": 4110302.3927726517,
+        "discrete_peak_lambda": 0.0037657499999999996,
+        "last_index": 8,
+        "last_lambda": 0.004796494399415595,
+        "last_force_N": 3799402.7263481487,
+        "methods": [
+          "zero",
+          "load_control",
+          "load_control",
+          "load_control",
+          "load_control",
+          "load_control",
+          "load_control",
+          "load_control",
+          "arc_length"
+        ]
+      }
+    ],
+    "Nu_N": 4112611.1774738478,
+    "Nu_MN": 4.112611177473847,
+    "lambda_u": 0.0037998812917471184,
+    "axial_shortening_at_peak_mm": 3.039905033397695,
+    "peak_refined": true,
+    "peak_branch": "imperfect",
+    "left_slope_N_per_lambda": 1121870.3981270317,
+    "right_slope_N_per_lambda": -1093875.0252441312,
+    "left_slope_MN_per_mm_shortening": 0.0014023379976587896,
+    "right_slope_MN_per_mm_shortening": -0.001367343781555164,
+    "peak_residual_norm_inf": 6.162470526760444e-06,
+    "peak_valid": true,
+    "peak_force_components_N": {
+      "N_total": 4112611.1774738478,
+      "N_core": 2408611.1774738478,
+      "N_plus": 852000.0,
+      "N_minus": 852000.0,
+      "closure_error": 0.0
+    },
+    "peak_force_components_MN": {
+      "N_total": 4.112611177473847,
+      "N_core": 2.4086111774738477,
+      "N_plus": 0.852,
+      "N_minus": 0.852
+    },
+    "peak_q": {
+      "q_u[0]": 1.2066385857677688e-15,
+      "q_u[1]": -8.609631021991528e-16,
+      "q_u[2]": 1.0791011612716084e-13,
+      "q_v[0]": 0.17859279573688094,
+      "q_v[1]": 8.591936502043158e-16,
+      "eta[1,1]": -6.449267043538897,
+      "A_plus[0]": -0.06947572162499172,
+      "A_minus[0]": -0.041686829506188086
+    },
+    "force_energy_all_points_pass": true,
+    "force_energy_max_absolute_error_N": 0.0,
+    "force_energy_max_relative_error": 0.0,
+    "subplate_records": 20
+  },
+  "files": {
+    "summary_json": "/mnt/data/ucft_m93_fresh_run_v2/formal_export/summary.json",
+    "path_csv": "/mnt/data/ucft_m93_fresh_run_v2/formal_export/path.csv",
+    "subplates_csv": "/mnt/data/ucft_m93_fresh_run_v2/formal_export/subplates.csv",
+    "rho_csv": "/mnt/data/ucft_m93_fresh_run_v2/formal_export/rho.csv",
+    "force_energy_csv": "/mnt/data/ucft_m93_fresh_run_v2/formal_export/force_energy.csv",
+    "dofs_csv": "/mnt/data/ucft_m93_fresh_run_v2/formal_export/dofs.csv",
+    "peak_core_states_csv": "/mnt/data/ucft_m93_fresh_run_v2/formal_export/peak_core_states.csv",
+    "peak_shell_states_csv": "/mnt/data/ucft_m93_fresh_run_v2/formal_export/peak_shell_states.csv",
+    "peak_slope_evidence_csv": "/mnt/data/ucft_m93_fresh_run_v2/formal_export/peak_slope_evidence.csv"
+  }
+}

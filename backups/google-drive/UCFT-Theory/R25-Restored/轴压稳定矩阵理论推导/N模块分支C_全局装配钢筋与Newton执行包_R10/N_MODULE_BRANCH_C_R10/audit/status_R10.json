@@ -1,0 +1,47 @@
+{
+  "project": "N-Y system",
+  "active_scope": "N module, Nguyen complete Branch C; Y module disabled",
+  "stage": "R10_GLOBAL_ASSEMBLY_REINFORCEMENT_SOURCE_NEWTON",
+  "decision": "PASS_R10_CONTINUE_TO_CONSTANT_ARC_LENGTH",
+  "tests": {
+    "pytest": "41 passed",
+    "compileall": "PASS",
+    "chapter4_reinforcement_matrix_relative_error": 7.536385772680833e-17,
+    "global_elastic_directional_relative_error": 9.280841909857294e-15,
+    "source_newton_final_free_residual": 1.2891910921139835e-11,
+    "modified_newton_final_free_residual": 2.3873716606773547e-10,
+    "newton_modified_solution_relative_difference": 6.067185187329415e-19,
+    "reaction_equilibrium_absolute_error_N": 2.4158453015843406e-13
+  },
+  "implemented": [
+    "Nguyen Ch.4 two-node cubic reinforcement interpolation",
+    "complete-Branch-C discrete reinforcement strain, residual and tangent tied to Ch.6 kinematics",
+    "exact recovery of Nguyen Eqs.4.36-4.37 in the small-perturbation limit",
+    "structured global mesh and deterministic 6-DOF node numbering",
+    "global concrete + reinforcement residual/tangent assembly",
+    "global transactional committed/trial states",
+    "constant Dirichlet elimination and reaction recovery",
+    "source-tangent Newton with residual line search",
+    "modified Newton with step-frozen source tangent",
+    "sequential monotonic load-step commit path",
+    "Nguyen/Swartz 8x4 mesh identity: 32 concrete + 76 reinforcement elements"
+  ],
+  "not_implemented": [
+    "constant arc-length augmented system",
+    "limit-point crossing and peak/post-peak confirmation",
+    "Branch-P degeneration",
+    "Branch-A degeneration",
+    "global nonlinear directional audits in all cracked/crushed/yielded mixed states",
+    "Swartz 24-panel calculations"
+  ],
+  "next_stage": "R11: source-compatible constant arc-length augmented solver, accepted/rejected step transaction, limit point and peak audit. Do not start Swartz.",
+  "swartz_computation_authorized": false,
+  "forbidden_substitutions": [
+    "Y module",
+    "Branch A production path",
+    "Branch P production path",
+    "LFEM Mindlin kinematics",
+    "non-Nguyen material",
+    "test-result back-fitting"
+  ]
+}

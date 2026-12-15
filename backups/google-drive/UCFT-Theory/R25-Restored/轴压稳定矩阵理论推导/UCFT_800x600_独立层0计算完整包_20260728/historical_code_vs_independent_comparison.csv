@@ -1,0 +1,4 @@
+﻿calculation,calculation_identity,Nu_N,Nu_MN,lambda_u,shortening_u_mm,difference_vs_independent_Nu_percent,qualification
+Historical M9 transparent audit / fresh code coarse-step reproduction,"official M9.3 code, inplane 2, thickness 2, original coarse path settings",4112611.1774738478,4.112611177473847,0.0037998812917471184,3.039905033397695,2.8495797878693274,code execution PASS; not a converged full Layer-0 result
+Fresh code medium-step run,"official M9.3 code, same physical input, path steps halved",3893143.67939532,3.89314367939532,0.0028846040366265623,2.30768322930125,-2.638938085667275,code execution PASS; path-step sensitive
+Independent Layer-0 reimplementation,"no ucft_l0_v3 import; independent equilibrium solver; inplane 12, thickness 6",3998665.9993713587,3.9986659993713585,0.0031803613934133666,2.5442891147306934,0.0,independent low-order Layer-0 estimate; Ritz/mode convergence still not established

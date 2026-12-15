@@ -1,0 +1,236 @@
+{
+  "case_id": "Y5D2F7_case2_param_manual",
+  "description": "Case-2 parameterized manual L0 path with [80,360,360,360,360,80] partitions and Yun 360-mm local average constitutive law.",
+  "geometry": {
+    "ac": 1600.0,
+    "Bc": 1600.0,
+    "tc": 42.0,
+    "ts": 4.0,
+    "z_plus": 23.0,
+    "z_minus": -23.0,
+    "eta0": 4.0
+  },
+  "uhpc": {
+    "fc": 141.1,
+    "Ec": 43400.0,
+    "eps_c0": 0.0035
+  },
+  "steel": {
+    "fy": 355.0,
+    "Es": 206000.0,
+    "p_ro": 0.0005,
+    "n_ro": 10.0,
+    "nu": 0.3,
+    "numerical_plastic_tangent_ratio": 1e-05
+  },
+  "panels_plus": [
+    {
+      "side": "+",
+      "index": 0,
+      "width": 80.0,
+      "thickness": 4.0,
+      "length": 1600.0,
+      "A0": 0.0,
+      "model": "steel_ro",
+      "m_candidates": [
+        20
+      ],
+      "kcrx": null,
+      "kp": null,
+      "Au": null
+    },
+    {
+      "side": "+",
+      "index": 1,
+      "width": 360.0,
+      "thickness": 4.0,
+      "length": 1600.0,
+      "A0": 0.225,
+      "model": "yun",
+      "m_candidates": [
+        4
+      ],
+      "kcrx": 10.84493827,
+      "kp": 43.31003106,
+      "Au": 1.09111429
+    },
+    {
+      "side": "+",
+      "index": 2,
+      "width": 360.0,
+      "thickness": 4.0,
+      "length": 1600.0,
+      "A0": 0.225,
+      "model": "yun",
+      "m_candidates": [
+        4
+      ],
+      "kcrx": 10.84493827,
+      "kp": 43.31003106,
+      "Au": 1.09111429
+    },
+    {
+      "side": "+",
+      "index": 3,
+      "width": 360.0,
+      "thickness": 4.0,
+      "length": 1600.0,
+      "A0": 0.225,
+      "model": "yun",
+      "m_candidates": [
+        4
+      ],
+      "kcrx": 10.84493827,
+      "kp": 43.31003106,
+      "Au": 1.09111429
+    },
+    {
+      "side": "+",
+      "index": 4,
+      "width": 360.0,
+      "thickness": 4.0,
+      "length": 1600.0,
+      "A0": 0.225,
+      "model": "yun",
+      "m_candidates": [
+        4
+      ],
+      "kcrx": 10.84493827,
+      "kp": 43.31003106,
+      "Au": 1.09111429
+    },
+    {
+      "side": "+",
+      "index": 5,
+      "width": 80.0,
+      "thickness": 4.0,
+      "length": 1600.0,
+      "A0": 0.0,
+      "model": "steel_ro",
+      "m_candidates": [
+        20
+      ],
+      "kcrx": null,
+      "kp": null,
+      "Au": null
+    }
+  ],
+  "panels_minus": [
+    {
+      "side": "-",
+      "index": 0,
+      "width": 80.0,
+      "thickness": 4.0,
+      "length": 1600.0,
+      "A0": 0.0,
+      "model": "steel_ro",
+      "m_candidates": [
+        20
+      ],
+      "kcrx": null,
+      "kp": null,
+      "Au": null
+    },
+    {
+      "side": "-",
+      "index": 1,
+      "width": 360.0,
+      "thickness": 4.0,
+      "length": 1600.0,
+      "A0": 0.225,
+      "model": "yun",
+      "m_candidates": [
+        4
+      ],
+      "kcrx": 10.84493827,
+      "kp": 43.31003106,
+      "Au": 1.09111429
+    },
+    {
+      "side": "-",
+      "index": 2,
+      "width": 360.0,
+      "thickness": 4.0,
+      "length": 1600.0,
+      "A0": 0.225,
+      "model": "yun",
+      "m_candidates": [
+        4
+      ],
+      "kcrx": 10.84493827,
+      "kp": 43.31003106,
+      "Au": 1.09111429
+    },
+    {
+      "side": "-",
+      "index": 3,
+      "width": 360.0,
+      "thickness": 4.0,
+      "length": 1600.0,
+      "A0": 0.225,
+      "model": "yun",
+      "m_candidates": [
+        4
+      ],
+      "kcrx": 10.84493827,
+      "kp": 43.31003106,
+      "Au": 1.09111429
+    },
+    {
+      "side": "-",
+      "index": 4,
+      "width": 360.0,
+      "thickness": 4.0,
+      "length": 1600.0,
+      "A0": 0.225,
+      "model": "yun",
+      "m_candidates": [
+        4
+      ],
+      "kcrx": 10.84493827,
+      "kp": 43.31003106,
+      "Au": 1.09111429
+    },
+    {
+      "side": "-",
+      "index": 5,
+      "width": 80.0,
+      "thickness": 4.0,
+      "length": 1600.0,
+      "A0": 0.0,
+      "model": "steel_ro",
+      "m_candidates": [
+        20
+      ],
+      "kcrx": null,
+      "kp": null,
+      "Au": null
+    }
+  ],
+  "path": {
+    "lambda_start": 0.0,
+    "lambda_end": 0.0025,
+    "lambda_step": 2.5e-05,
+    "lambda_refine_step": 2.5e-06,
+    "eta_model": "linear",
+    "eta_at_lambda0": 4.0,
+    "eta_lambda0": 0.0,
+    "eta_slope": 13900.343642611684,
+    "core_avg_strain_factor": 0.9409746078803345,
+    "core_peak_strain_factor": 2.004581901489118,
+    "steel_plus_strain_factor": 1.0,
+    "steel_minus_strain_factor": 1.0,
+    "stop_capacity_at_uhpc_peak": true,
+    "include_uhpc_peak_lambda": true
+  },
+  "metadata": {
+    "source_role": "manual parametric case2 mechanism closure; 360-mm panels use Yun locked values",
+    "locked_local_360": {
+      "kcrx": 10.84493827,
+      "kp": 43.31003106,
+      "sigma_cr_E_MPa": 249.27940128,
+      "A0_mm": 0.225,
+      "Au_mm": 1.09111429
+    }
+  }
+}

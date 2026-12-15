@@ -1,0 +1,51 @@
+{
+  "project": "N-Y system",
+  "active_scope": "N module, Nguyen complete Branch C; Y module disabled",
+  "stage": "R11_CONSTANT_ARC_LENGTH_LIMIT_POINT_PEAK_AUDIT",
+  "decision": "PASS_R11_CONTINUE_TO_DEGENERATIONS_AND_FINAL_SOLVER_GATE",
+  "tests": {
+    "pytest": "46 passed",
+    "compileall": "PASS",
+    "fold_fixture_exact_peak": 0.3849001794597505,
+    "fold_fixture_quadratic_peak": 0.3849152806755233,
+    "fold_fixture_peak_absolute_error": 1.5101215772750365e-05,
+    "fold_fixture_max_equilibrium_residual": 7.85722181761983e-12,
+    "fold_fixture_max_arc_length_error": 1.0909270709014152e-10,
+    "fold_fixture_minimum_load_increment": -0.04333800298575774,
+    "adaptive_rejected_attempts": 5,
+    "adaptive_accepted_steps_after_cutback": 5,
+    "branch_c_low_load_accepted_steps": 6,
+    "branch_c_low_load_max_free_residual": 6.920734224091575e-09,
+    "branch_c_low_load_max_arc_length_error": 7.965336723536609e-12
+  },
+  "implemented": [
+    "dimensionless metric for mixed Nguyen nodal DOFs",
+    "constant spherical arc-length predictor",
+    "augmented residual and Jacobian corrector",
+    "continuation sign from previous augmented increment",
+    "residual/constraint line search",
+    "accepted/rejected step transaction with cutback",
+    "material evaluation failure handled as rejected trial/cutback",
+    "load limit-point crossing",
+    "peak requires accepted post-peak equilibrium",
+    "low-load production Branch-C arc-length integration"
+  ],
+  "not_implemented": [
+    "Branch-P degeneration",
+    "Branch-A degeneration",
+    "global nonlinear residual/Jacobian audits in cracked/crushed/yielded mixed states",
+    "formal source-model peak-path authorization",
+    "Swartz 24-panel calculations"
+  ],
+  "next_stage": "R12: Branch-P and Branch-A degeneration, nonlinear mixed-state global audits, and final full-solver authorization gate. Do not start Swartz.",
+  "swartz_computation_authorized": false,
+  "Y_module_enabled": false,
+  "forbidden_substitutions": [
+    "Y module",
+    "Branch A production path",
+    "Branch P production path",
+    "LFEM Mindlin kinematics",
+    "non-Nguyen material",
+    "test-result back-fitting"
+  ]
+}

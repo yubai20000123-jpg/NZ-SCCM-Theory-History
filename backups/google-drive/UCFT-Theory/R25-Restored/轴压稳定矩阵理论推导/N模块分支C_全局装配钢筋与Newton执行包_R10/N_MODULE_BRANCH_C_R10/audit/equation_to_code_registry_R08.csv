@@ -1,0 +1,20 @@
+﻿source,object,code_object,test,status,notes
+Nguyen 6.1,w=w0+wm stress-free reference,n_branch_c.kinematics.KinematicPoint,test_stress_free_imperfect_reference_has_zero_strain,PASS,R07 retained
+Nguyen 6.3,layer strain tensor including initial imperfection,n_branch_c.kinematics.strain_tensor,test_engineering_shear_has_required_factor_two; test_eq_6_5_variation_matches_finite_difference,PASS,tensor shear convention retained
+Nguyen 6.5,first strain variation,n_branch_c.kinematics.strain_variation,test_eq_6_5_variation_matches_finite_difference,PASS,analytic variation
+Nguyen Ch4,four-node 16-DOF Hermite plate interpolation,n_branch_c.hermite16.Hermite16Rectangle,test_nodal_interpolation_identity,PASS,"w,wx,wy,wxy at nodes"
+Nguyen Ch4,Q4 in-plane interpolation,n_branch_c.q4.q4_shape; rectangular_q4_derivatives,test_q4_partition_unity_and_zero_derivative_sums,PASS,membrane interpolation kernel
+Nguyen 3.17-3.20 + App.B stmoduc,biaxial peak envelope,n_branch_c.materials._peak_envelope,test_automatic_source_transitions_from_undamaged_state,PASS,Appendix-B executable branch retained; compression-negative internally
+Nguyen 3.21-3.38,"equivalent-uniaxial iteration, secant/tangent matrices, shear modulus",n_branch_c.materials._uncracked_response; _source_matrix_uncracked; _source_tangent_uncracked,test_undamaged_zero_state_and_rotation_covariance,PASS,stress route fixed per Appendix-B irout during local iteration
+Nguyen 3.39-3.40,Saenz compression stress and tangent,n_branch_c.materials.saenz_stress; saenz_tangent,test_eq_3_39_3_40_saenz_peak,PASS,peak stress and zero tangent check
+Nguyen 3.41-3.42,peak compressive strain,n_branch_c.materials.peak_compressive_strain,test_eq_3_41_3_42_peak_strain_uniaxial,PASS,uniaxial peak recovery
+Nguyen 3.43-3.59 + App.B stmodtc,tension-compression cracked branch,n_branch_c.materials.NguyenConcreteMonotonic.update [TC],test_source_tc_state_uses_tension_stiffening_and_compression_softening,PASS,"tension stiffening, compression softening, shear retention"
+Nguyen 3.48-3.53,tension stiffening,n_branch_c.materials.tension_stiffening_stress_tangent,test_eq_3_48_3_53_tension_stiffening_endpoints,PASS,source endpoints
+Nguyen 3.56-3.57,shear retention,n_branch_c.materials.shear_retention,test_eq_3_56_3_57_shear_retention_endpoints,PASS,beta1 to beta2
+Nguyen 3.60-3.68 + App.B stmodtt,biaxial tension cracking,n_branch_c.materials.NguyenConcreteMonotonic.update [TT],test_source_tt_state; test_appendix_b_cracked_state_returns_to_tc_for_negative_minor_strain,PASS,current quadrant dispatch matches stab_conc
+Nguyen 3.69-3.76 + App.B stmodcc,biaxial compression crushing,n_branch_c.materials.post_crushing_stress_tangent; update [CC],test_eq_3_69_3_73_post_crushing_endpoints; test_source_cc_state,PASS,10% residual source branch
+Nguyen 3.77-3.80 + App.B stmodtc,crushing of cracked concrete,n_branch_c.materials.NguyenConcreteMonotonic.update [TCX],test_source_tcx_state,PASS,source cracked-compression crushing
+Nguyen 3.81-3.83 + App.B stab_bar2,bilinear reinforcement and source unloading line,n_branch_c.materials.BilinearSteel.update; NguyenSteelState,test_eq_3_81_3_83_bilinear_steel_and_appendix_b_unloading; test_steel_trial_update_does_not_mutate_committed_state,PASS,transactional trial state
+Nguyen 6.12-6.25,layer stress/resultant integration,n_branch_c.layers.integrate_layers,test_symmetric_linear_layers_recover_zero_B_and_exact_h3_over_12_D,PASS,exact zeroth/first/second layer moments
+Nguyen 6.27-6.36,unified Branch-C residual,planned residual.py,,NOT_STARTED,next locked stage R08-4
+Nguyen 6.36,Jacobian/Newton/constant arc-length,planned residual.py/solver.py,,NOT_STARTED,cannot start Swartz before R08-4 to R08-7 pass

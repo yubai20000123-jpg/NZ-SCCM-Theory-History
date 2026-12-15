@@ -1,0 +1,641 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ucft.local/schemas/v3/case.schema.json",
+  "title": "UCFT complete Layer-0 V3 case input",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "units",
+    "geometry",
+    "materials",
+    "basis",
+    "imperfections",
+    "integration",
+    "continuation",
+    "layer1"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "3.0"
+    },
+    "units": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "length",
+        "stress",
+        "force"
+      ],
+      "properties": {
+        "length": {
+          "const": "mm"
+        },
+        "stress": {
+          "const": "MPa"
+        },
+        "force": {
+          "const": "N"
+        }
+      }
+    },
+    "geometry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "axial_length",
+        "width",
+        "core_thickness",
+        "core_material_model_id",
+        "shells"
+      ],
+      "properties": {
+        "axial_length": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "width": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "core_thickness": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "core_material_model_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "shells": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "plus",
+            "minus"
+          ],
+          "properties": {
+            "plus": {
+              "$ref": "#/$defs/shellSide"
+            },
+            "minus": {
+              "$ref": "#/$defs/shellSide"
+            }
+          }
+        }
+      }
+    },
+    "materials": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "$ref": "#/$defs/materialDefinition"
+      }
+    },
+    "basis": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "inplane_ritz_level",
+        "global_modes"
+      ],
+      "properties": {
+        "inplane_ritz_level": {
+          "type": "integer",
+          "enum": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        "global_modes": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/modePair"
+          }
+        }
+      }
+    },
+    "imperfections": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "global_mode_amplitudes"
+      ],
+      "properties": {
+        "global_mode_amplitudes": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "local_mode_half_waves": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "plus",
+            "minus"
+          ],
+          "properties": {
+            "plus": {
+              "$ref": "#/$defs/positiveIntegerArray"
+            },
+            "minus": {
+              "$ref": "#/$defs/positiveIntegerArray"
+            }
+          }
+        }
+      }
+    },
+    "integration": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "inplane_order",
+        "through_thickness_order"
+      ],
+      "properties": {
+        "inplane_order": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "through_thickness_order": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "core_order_x": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "core_order_y": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "shell_order_x_per_half_wave": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "shell_order_y": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "shell_segments_per_half_wave": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "shell_partition_mode": {
+          "type": "string",
+          "enum": [
+            "global_max_half_wave",
+            "per_subplate_half_wave"
+          ]
+        }
+      }
+    },
+    "continuation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "initial_step",
+        "minimum_step",
+        "maximum_step",
+        "residual_tolerance",
+        "newton_max_iterations",
+        "postpeak_minimum_points"
+      ],
+      "properties": {
+        "initial_step": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "minimum_step": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "maximum_step": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "residual_tolerance": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "newton_max_iterations": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "postpeak_minimum_points": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "maximum_load_parameter": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "maximum_steps": {
+          "type": "integer",
+          "minimum": 2
+        },
+        "line_search_max_iterations": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "step_growth": {
+          "type": "number",
+          "exclusiveMinimum": 1
+        },
+        "step_reduction": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "exclusiveMaximum": 1
+        },
+        "peak_slope_fraction": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "arc_length_lambda_scale": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "arc_length_coordinate_scale": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "arc_length_initial_radius": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "branch_seed_amplitude": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "jacobian_mode": {
+          "type": "string",
+          "enum": [
+            "analytic",
+            "finite_difference",
+            "hybrid_check"
+          ]
+        },
+        "hybrid_check_interval": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "maximum_flat_steps": {
+          "type": "integer",
+          "minimum": 2
+        },
+        "peak_refinement_tolerance": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "peak_force_relative_tolerance": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "peak_refinement_max_iterations": {
+          "type": "integer",
+          "minimum": 3
+        },
+        "force_energy_relative_tolerance": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "force_energy_absolute_tolerance": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        }
+      }
+    },
+    "layer1": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "enabled"
+      ],
+      "properties": {
+        "enabled": {
+          "const": false
+        }
+      }
+    },
+    "trace": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "save_matrices": {
+          "type": "boolean"
+        }
+      }
+    }
+  },
+  "$defs": {
+    "positiveNumber": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "numberOrArray": {
+      "oneOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "number"
+          }
+        }
+      ]
+    },
+    "positiveNumberOrArray": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/positiveNumber"
+        },
+        {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/positiveNumber"
+          }
+        }
+      ]
+    },
+    "stringOrArray": {
+      "oneOf": [
+        {
+          "type": "string",
+          "minLength": 1
+        },
+        {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      ]
+    },
+    "positiveIntegerArray": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "integer",
+        "minimum": 1
+      }
+    },
+    "halfWaveInput": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/positiveIntegerArray"
+        },
+        {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/positiveIntegerArray"
+          }
+        }
+      ]
+    },
+    "modePair": {
+      "type": "array",
+      "prefixItems": [
+        {
+          "type": "integer",
+          "minimum": 1
+        },
+        {
+          "type": "integer",
+          "minimum": 1
+        }
+      ],
+      "items": false,
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "partition": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "mode",
+            "stiffener_positions"
+          ],
+          "properties": {
+            "mode": {
+              "const": "stiffener_positions"
+            },
+            "stiffener_positions": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "mode",
+            "subplate_widths"
+          ],
+          "properties": {
+            "mode": {
+              "const": "subplate_widths"
+            },
+            "subplate_widths": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "$ref": "#/$defs/positiveNumber"
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "mode",
+            "internal_stiffener_count"
+          ],
+          "properties": {
+            "mode": {
+              "const": "equal_internal_stiffeners"
+            },
+            "internal_stiffener_count": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        }
+      ]
+    },
+    "shellSide": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "partition",
+        "thicknesses",
+        "material_model_ids",
+        "initial_imperfections",
+        "half_wave_candidates"
+      ],
+      "properties": {
+        "partition": {
+          "$ref": "#/$defs/partition"
+        },
+        "thicknesses": {
+          "$ref": "#/$defs/positiveNumberOrArray"
+        },
+        "material_model_ids": {
+          "$ref": "#/$defs/stringOrArray"
+        },
+        "initial_imperfections": {
+          "$ref": "#/$defs/numberOrArray"
+        },
+        "half_wave_candidates": {
+          "$ref": "#/$defs/halfWaveInput"
+        },
+        "z_mid": {
+          "$ref": "#/$defs/numberOrArray"
+        }
+      }
+    },
+    "materialDefinition": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "material_model_id",
+            "parameters"
+          ],
+          "properties": {
+            "material_model_id": {
+              "const": "uhpc_spectral_uniaxial_v1"
+            },
+            "parameters": {
+              "$ref": "#/$defs/uhpcSpectralUniaxialV1Parameters"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "material_model_id",
+            "parameters"
+          ],
+          "properties": {
+            "material_model_id": {
+              "const": "steel_ideal_plastic_v1"
+            },
+            "parameters": {
+              "$ref": "#/$defs/steelIdealPlasticV1Parameters"
+            }
+          }
+        }
+      ]
+    },
+    "uhpcSpectralUniaxialV1Parameters": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "elastic_modulus",
+        "poisson_ratio",
+        "compressive_strength",
+        "compressive_peak_strain",
+        "tensile_strength",
+        "tensile_peak_strain",
+        "tensile_shape"
+      ],
+      "properties": {
+        "elastic_modulus": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "poisson_ratio": {
+          "type": "number",
+          "exclusiveMinimum": -1.0,
+          "exclusiveMaximum": 0.5
+        },
+        "compressive_strength": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "compressive_peak_strain": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "tensile_strength": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "tensile_peak_strain": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "tensile_shape": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "closure_absolute_tolerance": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "closure_relative_tolerance": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "closure_max_iterations": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "principal_tolerance": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "tangent_singularity_tolerance": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        }
+      }
+    },
+    "steelIdealPlasticV1Parameters": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "elastic_modulus",
+        "poisson_ratio",
+        "yield_strength"
+      ],
+      "properties": {
+        "elastic_modulus": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "yield_strength": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "poisson_ratio": {
+          "type": "number",
+          "exclusiveMinimum": -1.0,
+          "exclusiveMaximum": 0.5
+        }
+      }
+    }
+  }
+}

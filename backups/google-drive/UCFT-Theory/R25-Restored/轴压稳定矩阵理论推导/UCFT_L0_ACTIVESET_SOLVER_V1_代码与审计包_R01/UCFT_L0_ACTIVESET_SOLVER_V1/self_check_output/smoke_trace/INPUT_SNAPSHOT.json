@@ -1,0 +1,130 @@
+{
+  "schema_version": "3.0",
+  "units": {
+    "length": "mm",
+    "stress": "MPa",
+    "force": "N"
+  },
+  "geometry": {
+    "axial_length": 200.0,
+    "width": 200.0,
+    "core_thickness": 30.0,
+    "core_material_model_id": "uhpc_core",
+    "shells": {
+      "plus": {
+        "partition": {
+          "mode": "subplate_widths",
+          "subplate_widths": [
+            200.0
+          ]
+        },
+        "thicknesses": 4.0,
+        "material_model_ids": "steel_shell",
+        "initial_imperfections": [
+          0.01
+        ],
+        "half_wave_candidates": [
+          1
+        ]
+      },
+      "minus": {
+        "partition": {
+          "mode": "subplate_widths",
+          "subplate_widths": [
+            200.0
+          ]
+        },
+        "thicknesses": 4.0,
+        "material_model_ids": "steel_shell",
+        "initial_imperfections": [
+          0.008
+        ],
+        "half_wave_candidates": [
+          1
+        ]
+      }
+    }
+  },
+  "materials": {
+    "uhpc_core": {
+      "material_model_id": "uhpc_spectral_uniaxial_v1",
+      "parameters": {
+        "elastic_modulus": 43400.0,
+        "poisson_ratio": 0.2,
+        "compressive_strength": 141.1,
+        "compressive_peak_strain": 0.0035,
+        "tensile_strength": 4.513133983249735,
+        "tensile_peak_strain": 0.001,
+        "tensile_shape": 0.4418
+      }
+    },
+    "steel_shell": {
+      "material_model_id": "steel_ideal_plastic_v1",
+      "parameters": {
+        "elastic_modulus": 206000.0,
+        "yield_strength": 355.0,
+        "poisson_ratio": 0.3
+      }
+    }
+  },
+  "basis": {
+    "inplane_ritz_level": 1,
+    "global_modes": [
+      [
+        1,
+        1
+      ]
+    ]
+  },
+  "imperfections": {
+    "global_mode_amplitudes": [
+      0.2
+    ],
+    "local_mode_half_waves": {
+      "plus": [
+        1
+      ],
+      "minus": [
+        1
+      ]
+    }
+  },
+  "integration": {
+    "inplane_order": 2,
+    "core_order_x": 2,
+    "core_order_y": 2,
+    "through_thickness_order": 2,
+    "shell_order_x_per_half_wave": 2,
+    "shell_order_y": 2,
+    "shell_segments_per_half_wave": 1
+  },
+  "continuation": {
+    "initial_step": 1e-05,
+    "minimum_step": 1e-08,
+    "maximum_step": 1e-05,
+    "residual_tolerance": 1e-07,
+    "newton_max_iterations": 12,
+    "postpeak_minimum_points": 0,
+    "maximum_load_parameter": 2e-05,
+    "maximum_steps": 4,
+    "arc_length_lambda_scale": 1e-05,
+    "arc_length_initial_radius": 0.05,
+    "peak_slope_fraction": 0.12,
+    "jacobian_mode": "analytic",
+    "peak_refinement_tolerance": 1e-07,
+    "peak_force_relative_tolerance": 1e-09,
+    "peak_refinement_max_iterations": 10,
+    "force_energy_relative_tolerance": 1e-09,
+    "force_energy_absolute_tolerance": 1e-06,
+    "maximum_eta_jump": 10.0,
+    "maximum_local_jump": 10.0,
+    "predictor_distance_limit": 20.0
+  },
+  "layer1": {
+    "enabled": false
+  },
+  "trace": {
+    "enabled": true,
+    "save_matrices": true
+  }
+}

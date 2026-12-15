@@ -1,0 +1,297 @@
+{
+  "milestone": "M8",
+  "status": "PASS",
+  "dynamic_dof_count": 8,
+  "analytic_jacobian_block_count": 25,
+  "all_25_jacobian_blocks_present": true,
+  "hybrid_check_passed": true,
+  "hybrid_maximum_absolute_error": 0.34466031566262245,
+  "hybrid_maximum_relative_error": 2.575317622571456e-07,
+  "hybrid_load_maximum_absolute_error": 0.5286595225334167,
+  "hybrid_load_maximum_relative_error": 6.891445931399487e-09,
+  "imperfect": {
+    "mode": "imperfect_direct",
+    "status": "postpeak_complete",
+    "zero_load_verified": true,
+    "jacobian_mode": "analytic",
+    "branch": {
+      "name": "imperfect",
+      "status": "postpeak_complete",
+      "point_count": 9,
+      "arc_length_used": true,
+      "peak_bracket": [
+        6,
+        7
+      ],
+      "postpeak_point_count": 2,
+      "rejected_steps": 0,
+      "maximum_scaled_residual_norm": 9.158003727528706e-09,
+      "points": [
+        {
+          "index": 0,
+          "method": "zero",
+          "lambda": 0.0,
+          "force_N": 0.0,
+          "iterations": 0,
+          "step_size": 0.0,
+          "scaled_residual_norm": 0.0,
+          "valid": true
+        },
+        {
+          "index": 1,
+          "method": "load_control",
+          "lambda": 0.0003,
+          "force_N": 530006.9186490148,
+          "iterations": 3,
+          "step_size": 0.0003,
+          "scaled_residual_norm": 2.8423670588417216e-10,
+          "valid": true
+        },
+        {
+          "index": 2,
+          "method": "load_control",
+          "lambda": 0.000735,
+          "force_N": 1298954.404815489,
+          "iterations": 4,
+          "step_size": 0.000435,
+          "scaled_residual_norm": 6.966145311076427e-10,
+          "valid": true
+        },
+        {
+          "index": 3,
+          "method": "load_control",
+          "lambda": 0.0013657499999999998,
+          "force_N": 2410177.2824871195,
+          "iterations": 3,
+          "step_size": 0.0006307499999999998,
+          "scaled_residual_norm": 1.2925507710677092e-09,
+          "valid": true
+        },
+        {
+          "index": 4,
+          "method": "load_control",
+          "lambda": 0.0021657499999999997,
+          "force_N": 3372442.936752701,
+          "iterations": 4,
+          "step_size": 0.0007999999999999999,
+          "scaled_residual_norm": 1.808602939690537e-09,
+          "valid": true
+        },
+        {
+          "index": 5,
+          "method": "load_control",
+          "lambda": 0.0029657499999999996,
+          "force_N": 3927633.4232856687,
+          "iterations": 3,
+          "step_size": 0.0007999999999999999,
+          "scaled_residual_norm": 2.1063453077196312e-09,
+          "valid": true
+        },
+        {
+          "index": 6,
+          "method": "load_control",
+          "lambda": 0.0037657499999999996,
+          "force_N": 4110302.3927726517,
+          "iterations": 7,
+          "step_size": 0.0007999999999999999,
+          "scaled_residual_norm": 2.204308606550868e-09,
+          "valid": true
+        },
+        {
+          "index": 7,
+          "method": "load_control",
+          "lambda": 0.0045657499999999995,
+          "force_N": 3899922.129569284,
+          "iterations": 5,
+          "step_size": 0.0007999999999999999,
+          "scaled_residual_norm": 2.0914840548480443e-09,
+          "valid": true
+        },
+        {
+          "index": 8,
+          "method": "arc_length",
+          "lambda": 0.004796494399415595,
+          "force_N": 3799402.7263481487,
+          "iterations": 2,
+          "step_size": 0.8,
+          "scaled_residual_norm": 9.158003727528706e-09,
+          "valid": true
+        }
+      ]
+    }
+  },
+  "perfect": {
+    "mode": "perfect_bifurcation",
+    "status": "postbifurcation_paths_complete",
+    "zero_load_verified": true,
+    "jacobian_mode": "analytic",
+    "flat_branch_point_count": 5,
+    "flat_branch": [
+      {
+        "index": 0,
+        "method": "flat_branch",
+        "lambda": 0.0,
+        "force_N": 0.0,
+        "iterations": 0,
+        "step_size": 0.0,
+        "scaled_residual_norm": 0.0,
+        "valid": true
+      },
+      {
+        "index": 1,
+        "method": "flat_branch",
+        "lambda": 0.0001,
+        "force_N": 176987.52440388422,
+        "iterations": 2,
+        "step_size": 0.0,
+        "scaled_residual_norm": 2.4898964742461036e-10,
+        "valid": true
+      },
+      {
+        "index": 2,
+        "method": "flat_branch",
+        "lambda": 0.000245,
+        "force_N": 433572.0515597832,
+        "iterations": 2,
+        "step_size": 0.0,
+        "scaled_residual_norm": 7.329706672147456e-10,
+        "valid": true
+      },
+      {
+        "index": 3,
+        "method": "flat_branch",
+        "lambda": 0.000445,
+        "force_N": 787377.4691285765,
+        "iterations": 2,
+        "step_size": 0.0,
+        "scaled_residual_norm": 1.871921568420973e-09,
+        "valid": true
+      },
+      {
+        "index": 4,
+        "method": "flat_branch",
+        "lambda": 0.000645,
+        "force_N": 1141041.0364403932,
+        "iterations": 2,
+        "step_size": 0.0,
+        "scaled_residual_norm": 1.8756547069032988e-09,
+        "valid": true
+      }
+    ],
+    "branches": [
+      {
+        "name": "positive",
+        "status": "maximum_steps_reached",
+        "point_count": 4,
+        "arc_length_used": true,
+        "peak_bracket": null,
+        "postpeak_point_count": 0,
+        "rejected_steps": 0,
+        "maximum_scaled_residual_norm": 2.5317341851801854e-09,
+        "points": [
+          {
+            "index": 0,
+            "method": "flat_branch",
+            "lambda": 0.0004831477355957031,
+            "force_N": 854846.5250592537,
+            "iterations": 0,
+            "step_size": 0.0,
+            "scaled_residual_norm": 2.9469054370234066e-10,
+            "valid": true
+          },
+          {
+            "index": 1,
+            "method": "bifurcation_launch",
+            "lambda": 0.00048315320298690186,
+            "force_N": 854856.1878065313,
+            "iterations": 1,
+            "step_size": 0.001,
+            "scaled_residual_norm": 3.278725887034231e-11,
+            "valid": true
+          },
+          {
+            "index": 2,
+            "method": "arc_length",
+            "lambda": 0.000488987451509168,
+            "force_N": 864910.7850291937,
+            "iterations": 3,
+            "step_size": 0.2,
+            "scaled_residual_norm": 4.7623446137585624e-15,
+            "valid": true
+          },
+          {
+            "index": 3,
+            "method": "arc_length",
+            "lambda": 0.0005091841502588528,
+            "force_N": 899588.7167659142,
+            "iterations": 3,
+            "step_size": 0.29,
+            "scaled_residual_norm": 2.5317341851801854e-09,
+            "valid": true
+          }
+        ]
+      },
+      {
+        "name": "negative",
+        "status": "maximum_steps_reached",
+        "point_count": 4,
+        "arc_length_used": true,
+        "peak_bracket": null,
+        "postpeak_point_count": 0,
+        "rejected_steps": 0,
+        "maximum_scaled_residual_norm": 2.9469054370234066e-10,
+        "points": [
+          {
+            "index": 0,
+            "method": "flat_branch",
+            "lambda": 0.0004831477355957031,
+            "force_N": 854846.5250592537,
+            "iterations": 0,
+            "step_size": 0.0,
+            "scaled_residual_norm": 2.9469054370234066e-10,
+            "valid": true
+          },
+          {
+            "index": 1,
+            "method": "bifurcation_launch",
+            "lambda": 0.00048314259083422024,
+            "force_N": 854837.4196223393,
+            "iterations": 1,
+            "step_size": 0.001,
+            "scaled_residual_norm": 3.3448705075015265e-11,
+            "valid": true
+          },
+          {
+            "index": 2,
+            "method": "arc_length",
+            "lambda": 0.0004870351771167224,
+            "force_N": 861443.2087496715,
+            "iterations": 3,
+            "step_size": 0.2,
+            "scaled_residual_norm": 1.6479421412656917e-15,
+            "valid": true
+          },
+          {
+            "index": 3,
+            "method": "arc_length",
+            "lambda": 0.0005062871390225318,
+            "force_N": 894327.7496139718,
+            "iterations": 3,
+            "step_size": 0.29,
+            "scaled_residual_norm": 2.653359422430381e-10,
+            "valid": true
+          }
+        ]
+      }
+    ]
+  },
+  "formal_solve_path_present": true,
+  "analytic_jacobian_present": true,
+  "hybrid_check_present": true,
+  "adaptive_load_control_present": true,
+  "pseudo_arc_length_present": true,
+  "valid_postpeak_points_present": true,
+  "formal_peak_refinement_deferred_to": "M9",
+  "nu_created": false,
+  "rho_created": false
+}

@@ -1,0 +1,177 @@
+{
+  "scope": "R12 final solver gate for source-locked Nguyen N-module complete Branch C; Y disabled; no Swartz calculation",
+  "degenerations": {
+    "branch_p": {
+      "zero_load_matrix_relative_difference": 0.0,
+      "compressed_matrix_relative_difference": 0.0,
+      "independent_branch_p_critical_factor": 16.355505416509747,
+      "complete_branch_c_critical_factor": 16.355505416509747,
+      "critical_factor_relative_difference": 0.0,
+      "mode_absolute_correlation": 1.0
+    },
+    "branch_a": {
+      "membrane_state_fraction_of_branch_p_critical": 0.3,
+      "rows": [
+        {
+          "imperfection_amplitude": 1.25,
+          "zero_increment_residual_relative_difference": 0.0,
+          "transverse_correction_relative_difference": 0.0198582974920001
+        },
+        {
+          "imperfection_amplitude": 0.625,
+          "zero_increment_residual_relative_difference": 0.0,
+          "transverse_correction_relative_difference": 0.0050450509256202165
+        },
+        {
+          "imperfection_amplitude": 0.3125,
+          "zero_increment_residual_relative_difference": 0.0,
+          "transverse_correction_relative_difference": 0.001266396206779948
+        },
+        {
+          "imperfection_amplitude": 0.15625,
+          "zero_increment_residual_relative_difference": 0.0,
+          "transverse_correction_relative_difference": 0.000316921549275649
+        }
+      ],
+      "successive_error_reduction_ratios_when_q0_is_halved": [
+        3.9361936647961207,
+        3.9837855630097105,
+        3.9959296225655954
+      ],
+      "observed_order": "quadratic in q0 (relative correction difference)"
+    }
+  },
+  "nonlinear_global_audits": {
+    "actual_nguyen_source_tangent_complete_remap_differences": {
+      "U": {
+        "source_state_labels": [
+          "U"
+        ],
+        "global_source_tangent_vs_complete_remap_relative_difference": 0.09981197655297602
+      },
+      "TC": {
+        "source_state_labels": [
+          "TC"
+        ],
+        "global_source_tangent_vs_complete_remap_relative_difference": 0.044315846080691175
+      },
+      "TT": {
+        "source_state_labels": [
+          "TT"
+        ],
+        "global_source_tangent_vs_complete_remap_relative_difference": 0.264887448737961
+      },
+      "CC": {
+        "source_state_labels": [
+          "CC"
+        ],
+        "global_source_tangent_vs_complete_remap_relative_difference": 0.15622776376889635
+      },
+      "TCX": {
+        "source_state_labels": [
+          "TCX"
+        ],
+        "global_source_tangent_vs_complete_remap_relative_difference": 0.20821246674817967
+      }
+    },
+    "mixed_source_return_structural_jacobian_relative_error": 2.7530345985130434e-10,
+    "source_newton_constructed_equilibria": {
+      "U": {
+        "converged": true,
+        "reason": "CONVERGED",
+        "iteration_records": 12,
+        "free_residual_norm": 1.4187910308026907e-06,
+        "solution_relative_difference_from_constructed_equilibrium": 1.963955458819102e-12
+      },
+      "TC": {
+        "converged": true,
+        "reason": "CONVERGED",
+        "iteration_records": 4,
+        "free_residual_norm": 7.9119139138424e-10,
+        "solution_relative_difference_from_constructed_equilibrium": 1.7134466501387954e-15
+      },
+      "TT": {
+        "converged": true,
+        "reason": "CONVERGED",
+        "iteration_records": 2,
+        "free_residual_norm": 6.301164130741662e-12,
+        "solution_relative_difference_from_constructed_equilibrium": 2.63385563229197e-16
+      },
+      "CC": {
+        "converged": true,
+        "reason": "CONVERGED",
+        "iteration_records": 14,
+        "free_residual_norm": 3.7303258283437033e-07,
+        "solution_relative_difference_from_constructed_equilibrium": 4.424341626645287e-12
+      },
+      "TCX": {
+        "converged": true,
+        "reason": "CONVERGED",
+        "iteration_records": 2,
+        "free_residual_norm": 2.9103830456733704e-11,
+        "solution_relative_difference_from_constructed_equilibrium": 6.048581703211919e-16
+      },
+      "STEEL_FIRST_YIELD": {
+        "converged": true,
+        "reason": "CONVERGED",
+        "iteration_records": 4,
+        "free_residual_norm": 1.940758552268432e-09
+      }
+    }
+  },
+  "inherited_arc_length_peak_audit": {
+    "scope": "R11 augmented numerical-solver audit only; scalar fold is an algorithm fixture, not a Branch-C physical/material substitute",
+    "fold_fixture": {
+      "accepted_steps": 45,
+      "rejected_attempts": 0,
+      "path_converged": true,
+      "peak_confirmed": true,
+      "converged_peak_load": 0.3847241049291154,
+      "quadratic_peak_load": 0.3849152806755233,
+      "exact_peak_load": 0.3849001794597505,
+      "quadratic_peak_absolute_error": 1.5101215772750365e-05,
+      "post_peak_load": 0.3795433108244513,
+      "max_equilibrium_residual": 7.85722181761983e-12,
+      "max_arc_length_absolute_error": 1.0909270709014152e-10,
+      "minimum_load_increment": -0.04333800298575774
+    },
+    "accepted_rejected_transaction": {
+      "path_converged_after_cutbacks": true,
+      "accepted_steps": 5,
+      "rejected_attempts": 5,
+      "rejection_reasons": [
+        "MAX_ITERATIONS",
+        "MAX_ITERATIONS",
+        "MAX_ITERATIONS",
+        "MAX_ITERATIONS",
+        "MAX_ITERATIONS"
+      ],
+      "first_accepted_requested_step_size": 0.125
+    },
+    "branch_c_low_load": {
+      "converged": true,
+      "accepted_steps": 6,
+      "rejected_attempts": 0,
+      "final_load_factor": 0.4738228254942168,
+      "max_free_residual_norm": 6.920734224091575e-09,
+      "max_arc_length_absolute_error": 7.965336723536609e-12,
+      "source_states": [
+        "U"
+      ]
+    },
+    "swartz_started": false,
+    "Y_module_enabled": false
+  },
+  "gate": {
+    "residual_and_structural_jacobian": "PASS",
+    "nguyen_source_tangent_identity": "SOURCE_DEFINED_APPROXIMATE_TANGENT_RETAINED",
+    "branch_p_degeneration": "PASS",
+    "branch_a_degeneration": "PASS_ASYMPTOTIC",
+    "newton_all_source_states": "PASS",
+    "constant_arc_length": "PASS_R11",
+    "limit_point_and_post_peak_confirmation": "PASS_R11",
+    "full_solver_authorization": "PASS_READY_FOR_SWARTZ_24_PANEL_CALCULATION",
+    "swartz_started_in_R12": false,
+    "Y_module_enabled": false
+  }
+}

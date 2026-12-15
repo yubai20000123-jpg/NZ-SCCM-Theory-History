@@ -1,0 +1,6 @@
+﻿原文公式/来源,物理量,程序变量,代码函数,测试,状态
+Nguyen Ch.3 / Appendix B d(7),concrete tensile strength ft,NguyenConcreteParameters.ft,"build_swartz_model(..., tensile_strength_mpa=...)",test_r13_swartz_input_mapping + production guard,BLOCKED: source value absent
+Nguyen Ch.6 w0 and q0,initial imperfection field,imperfection_nodal_vector,"build_swartz_model(..., imperfection_nodal_vector=...)",test_r13_swartz_input_mapping + production guard,"BLOCKED: amplitude closed, field shape absent"
+Nguyen Ch.5 mesh,32 concrete + 76 reinforcement elements,"StructuredRectangleMesh(4,8), reinforcement lines",swartz_mesh / swartz_reinforcement_lines,test_r13_swartz_input_mapping,PASS
+Source boundary conditions,U/V/W constrained sets,DirichletBoundary,swartz_boundary,test_r13_swartz_input_mapping,PASS
+No-silent-assumption contract,missing source input must stop,SwartzSourceInputNotClosedError,build_swartz_model,run_swartz_case case1 exits before assembly,PASS

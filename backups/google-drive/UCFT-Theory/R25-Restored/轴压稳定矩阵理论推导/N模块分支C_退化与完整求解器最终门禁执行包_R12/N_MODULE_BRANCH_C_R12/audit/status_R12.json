@@ -1,0 +1,51 @@
+{
+  "project": "N-Y system",
+  "active_scope": "N module, Nguyen complete Branch C; Y module disabled",
+  "stage": "R12_DEGENERATIONS_NONLINEAR_GLOBAL_AUDIT_FINAL_SOLVER_GATE",
+  "decision": "PASS_READY_FOR_SWARTZ_24_PANEL_CALCULATION",
+  "tests": {
+    "pytest": "51 passed",
+    "compileall": "PASS",
+    "branch_p_matrix_relative_difference_zero_load": 0.0,
+    "branch_p_matrix_relative_difference_compressed": 0.0,
+    "branch_p_critical_factor": 16.355505416509747,
+    "branch_p_mode_absolute_correlation": 1.0,
+    "branch_a_last_relative_correction_difference": 0.000316921549275649,
+    "branch_a_halving_error_ratios": [
+      3.9361936647961207,
+      3.9837855630097105,
+      3.9959296225655954
+    ],
+    "mixed_source_return_structural_jacobian_relative_error": 2.7530345985130434e-10,
+    "newton_source_states": [
+      "U",
+      "TC",
+      "TT",
+      "CC",
+      "TCX",
+      "STEEL_FIRST_YIELD"
+    ],
+    "arc_length_peak": "PASS_R11"
+  },
+  "implemented_in_R12": [
+    "independent Branch-P transverse matrix and critical eigenpair degeneration",
+    "independent Branch-A small-imperfection linear system and asymptotic degeneration",
+    "mixed Nguyen source-return layer/global structural Jacobian audit",
+    "source Newton equilibrium audits for U, TC, TT, CC and TCX",
+    "source steel first-yield global Newton audit",
+    "formal full-solver authorization gate"
+  ],
+  "source_tangent_note": "Nguyen Eqs. 3.25 and 3.30 define a source algorithmic tangent with frozen dilation coefficients/principal transformation. It is retained; full remapping finite-difference differences are audit data, not a substitute tangent.",
+  "swartz_computation_authorized": true,
+  "swartz_computation_started": false,
+  "next_stage": "R13: build the 24 Swartz panel inputs with b/400 imperfection and compute Branch-C Pcr and Pu; Y remains disabled.",
+  "Y_module_enabled": false,
+  "forbidden_substitutions": [
+    "Y module",
+    "Branch A production path",
+    "Branch P production path",
+    "LFEM Mindlin kinematics",
+    "non-Nguyen material",
+    "test-result back-fitting"
+  ]
+}
