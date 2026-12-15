@@ -1,0 +1,24 @@
+{
+  "C0_rule": "C0 = full panel width B/400 per case, no FEM fitted",
+  "C0_by_case_mm": {
+    "BH005": 0.625,
+    "BH010": 1.25,
+    "BH020": 2.5,
+    "BH032": 4.0,
+    "BH050": 6.25,
+    "BH060": 7.5,
+    "BH070": 8.75,
+    "BH085": 10.625,
+    "BH100": 12.5
+  },
+  "only_initial_mode": "global C",
+  "epsilon_max": 0.0055,
+  "reference": "stress-free initial shape, metric difference; bending relative to initial",
+  "analytic_kernel_match": 5.566107574850321e-10,
+  "no_FEM_read": true,
+  "paths_sha256": {
+    "01_缺陷R16全部根支_无FEM.csv": "b97fd625b149cbb45ff0cf136711336681e03e45b3890d437e590ee1844a3724",
+    "02_缺陷R16连续稳定路径_无FEM.csv": "22e0d964ab7082b7e20532682e88d4157d23af08c8865bfec012d9706b4b3e64",
+    "03_根支数量稳定性诊断_无FEM.csv": "0589679a7dc11efc4b76dacad255e278d4ef6325f468dec08903aae51e17f7b0"
+  }
+}
