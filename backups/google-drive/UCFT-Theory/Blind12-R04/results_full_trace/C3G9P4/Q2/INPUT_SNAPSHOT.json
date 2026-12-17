@@ -1,0 +1,103 @@
+{
+  "case_id": "C3G9P4",
+  "anonymous": true,
+  "case": {
+    "Bc": 2000,
+    "ac": 3400,
+    "tc": 20,
+    "fc": 130,
+    "Ec": 41500,
+    "eps_c0": 0.0033,
+    "fct": 4.3327,
+    "fy": 275,
+    "eta0": 4.444,
+    "upper_shell": {
+      "ts": 8,
+      "widths": [
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200
+      ],
+      "m": [
+        17,
+        17,
+        17,
+        17,
+        17,
+        17,
+        17,
+        17,
+        17,
+        17
+      ],
+      "A0": [
+        0.1111,
+        0.1111,
+        0.1111,
+        0.1111,
+        0.1111,
+        0.1111,
+        0.1111,
+        0.1111,
+        0.1111,
+        0.1111
+      ]
+    },
+    "lower_shell": {
+      "ts": 5,
+      "widths": [
+        500,
+        500,
+        500,
+        500
+      ],
+      "m": [
+        7,
+        7,
+        7,
+        7
+      ],
+      "A0": [
+        0.7143,
+        0.7143,
+        0.7143,
+        0.7143
+      ]
+    }
+  },
+  "common": {
+    "UHPC": {
+      "nu_c": 0.2,
+      "tension_peak_strain": 0.001,
+      "tension_shape_parameter": 0.4418
+    },
+    "steel": {
+      "E_s": 206000.0,
+      "nu_s": 0.3,
+      "steel_model": "ideal_elastoplastic"
+    },
+    "integration_minimum": {
+      "UHPC_inplane_x": 16,
+      "UHPC_inplane_y": 16,
+      "UHPC_thickness": 7,
+      "shell_transverse_per_subplate": 8,
+      "shell_axial_per_halfwave": 8,
+      "segment_each_halfwave": true
+    },
+    "PBL_independent_force_term": false,
+    "PBL_explicit_spring_energy": false
+  },
+  "units": {
+    "length": "mm",
+    "stress": "MPa",
+    "force": "N"
+  },
+  "source_sha256": "05766f0960874409d774d36463671722bbaffee437fb88352226421596280875"
+}
