@@ -1,0 +1,6506 @@
+{
+  "frames": [
+    {
+      "Delta_mm": 0.06664292514324188,
+      "P_N": 3312.7034797668457,
+      "added_w_over_t": 0.9928562641143799,
+      "archived_npz_sha256": "d4cf4e80fdae54a2429f19b773bf4e4fdad00e4e9a9a459c450d2fc8c0eb1802",
+      "boundary": "SSSS",
+      "bt": "200",
+      "case": "BT200_A_SSSS_STEEL",
+      "definitions_file": "DATA_DICTIONARY.md",
+      "element_type": "S4R",
+      "extra_blocks": [
+        {
+          "array": "EXTRA000_DATA",
+          "components": [],
+          "element_labels_array": "EXTRA000_ELEMENT_ID",
+          "field": "AC YIELD",
+          "position": "INTEGRATION_POINT",
+          "section_point_description": "SNEG, (fraction = -1.0)",
+          "section_point_number": 1
+        },
+        {
+          "array": "EXTRA001_DATA",
+          "components": [],
+          "element_labels_array": "EXTRA001_ELEMENT_ID",
+          "field": "AC YIELD",
+          "position": "INTEGRATION_POINT",
+          "section_point_description": "fraction = -0.750000",
+          "section_point_number": 2
+        },
+        {
+          "array": "EXTRA002_DATA",
+          "components": [],
+          "element_labels_array": "EXTRA002_ELEMENT_ID",
+          "field": "AC YIELD",
+          "position": "INTEGRATION_POINT",
+          "section_point_description": "fraction = -0.500000",
+          "section_point_number": 3
+        },
+        {
+          "array": "EXTRA003_DATA",
+          "components": [],
+          "element_labels_array": "EXTRA003_ELEMENT_ID",
+          "field": "AC YIELD",
+          "position": "INTEGRATION_POINT",
+          "section_point_description": "fraction = -0.250000",
+          "section_point_number": 4
+        },
+        {
+          "array": "EXTRA004_DATA",
+          "components": [],
+          "element_labels_array": "EXTRA004_ELEMENT_ID",
+          "field": "AC YIELD",
+          "position": "INTEGRATION_POINT",
+          "section_point_description": "Mid, (fraction = 0.0)",
+          "section_point_number": 5
+        },
+        {
+          "array": "EXTRA005_DATA",
+          "components": [],
+          "element_labels_array": "EXTRA005_ELEMENT_ID",
+          "field": "AC YIELD",
+          "position": "INTEGRATION_POINT",
+          "section_point_description": "fraction = 0.250000",
+          "section_point_number": 6
+        },
+        {
+          "array": "EXTRA006_DATA",
+          "components": [],
+          "element_labels_array": "EXTRA006_ELEMENT_ID",
+          "field": "AC YIELD",
+          "position": "INTEGRATION_POINT",
+          "section_point_description": "fraction = 0.500000",
+          "section_point_number": 7
+        },
+        {
+          "array": "EXTRA007_DATA",
+          "components": [],
+          "element_labels_array": "EXTRA007_ELEMENT_ID",
+          "field": "AC YIELD",
+          "position": "INTEGRATION_POINT",
+          "section_point_description": "fraction = 0.750000",
+          "section_point_number": 8
+        },
+        {
+          "array": "EXTRA008_DATA",
+          "components": [],
+          "element_labels_array": "EXTRA008_ELEMENT_ID",
+          "field": "AC YIELD",
+          "position": "INTEGRATION_POINT",
+          "section_point_description": "SPOS, (fraction = 1.0)",
+          "section_point_number": 9
+        },
+        {
+          "array": "EXTRA009_DATA",
+          "components": [
+            "RM1",
+            "RM2",
+            "RM3"
+          ],
+          "field": "RM",
+          "node_labels_array": "EXTRA009_NODE_ID",
+          "position": "NODAL",
+          "section_point_description": null,
+          "section_point_number": null
+        }
+      ],
+      "fields": {
+        "EXTRA000_DATA": {
+          "dtype": "float32",
+          "shape": [
+            1800,
+            1
+          ]
+        },
+        "EXTRA000_ELEMENT_ID": {
+          "dtype": "int32",
+          "shape": [
+            1800
+          ]
+        },
+        "EXTRA001_DATA": {
+          "dtype": "float32",
+          "shape": [
+            1800,
+            1
+          ]
+        },
+        "EXTRA001_ELEMENT_ID": {
+          "dtype": "int32",
+          "shape": [
+            1800
+          ]
+        },
+        "EXTRA002_DATA": {
+          "dtype": "float32",
+          "shape": [
+            1800,
+            1
+          ]
+        },
+        "EXTRA002_ELEMENT_ID": {
+          "dtype": "int32",
+          "shape": [
+            1800
+          ]
+        },
+        "EXTRA003_DATA": {
+          "dtype": "float32",
+          "shape": [
+            1800,
+            1
+          ]
+        },
+        "EXTRA003_ELEMENT_ID": {
+          "dtype": "int32",
+          "shape": [
+            1800
+          ]
+        },
+        "EXTRA004_DATA": {
+          "dtype": "float32",
+          "shape": [
+            1800,
+            1
+          ]
+        },
+        "EXTRA004_ELEMENT_ID": {
+          "dtype": "int32",
+          "shape": [
+            1800
+          ]
+        },
+        "EXTRA005_DATA": {
+          "dtype": "float32",
+          "shape": [
+            1800,
+            1
+          ]
+        },
+        "EXTRA005_ELEMENT_ID": {
+          "dtype": "int32",
+          "shape": [
+            1800
+          ]
+        },
+        "EXTRA006_DATA": {
+          "dtype": "float32",
+          "shape": [
+            1800,
+            1
+          ]
+        },
+        "EXTRA006_ELEMENT_ID": {
+          "dtype": "int32",
+          "shape": [
+            1800
+          ]
+        },
+        "EXTRA007_DATA": {
+          "dtype": "float32",
+          "shape": [
+            1800,
+            1
+          ]
+        },
+        "EXTRA007_ELEMENT_ID": {
+          "dtype": "int32",
+          "shape": [
+            1800
+          ]
+        },
+        "EXTRA008_DATA": {
+          "dtype": "float32",
+          "shape": [
+            1800,
+            1
+          ]
+        },
+        "EXTRA008_ELEMENT_ID": {
+          "dtype": "int32",
+          "shape": [
+            1800
+          ]
+        },
+        "EXTRA009_DATA": {
+          "dtype": "float32",
+          "shape": [
+            1891,
+            3
+          ]
+        },
+        "EXTRA009_NODE_ID": {
+          "dtype": "int32",
+          "shape": [
+            1891
+          ]
+        },
+        "LE": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            9,
+            4
+          ]
+        },
+        "M_global_integrated": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            3,
+            3
+          ]
+        },
+        "M_global_native": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            3,
+            3
+          ]
+        },
+        "M_local_integrated": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            3
+          ]
+        },
+        "N_global_integrated": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            3,
+            3
+          ]
+        },
+        "N_global_native": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            3,
+            3
+          ]
+        },
+        "N_local_integrated": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            3
+          ]
+        },
+        "PE": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            9,
+            4
+          ]
+        },
+        "PEEQ": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            9,
+            1
+          ]
+        },
+        "Q_global_tangent_N_per_mm": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            3
+          ]
+        },
+        "RF": {
+          "dtype": "float64",
+          "shape": [
+            1891,
+            3
+          ]
+        },
+        "S": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            9,
+            4
+          ]
+        },
+        "SF": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            6
+          ]
+        },
+        "SM": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            3
+          ]
+        },
+        "STH": {
+          "dtype": "float64",
+          "shape": [
+            1800
+          ]
+        },
+        "U": {
+          "dtype": "float64",
+          "shape": [
+            1891,
+            3
+          ]
+        },
+        "UR": {
+          "dtype": "float64",
+          "shape": [
+            1891,
+            3
+          ]
+        },
+        "basis": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            3,
+            3
+          ]
+        },
+        "connectivity": {
+          "dtype": "int32",
+          "shape": [
+            1800,
+            4
+          ]
+        },
+        "current_axial_Pcuts_N": {
+          "dtype": "float64",
+          "shape": [
+            60
+          ]
+        },
+        "current_coordinates_mm": {
+          "dtype": "float64",
+          "shape": [
+            1891,
+            3
+          ]
+        },
+        "current_cut_force_vector_N": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            3
+          ]
+        },
+        "current_cut_length_mm": {
+          "dtype": "float64",
+          "shape": [
+            1800
+          ]
+        },
+        "current_cut_normal": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            3
+          ]
+        },
+        "current_cut_traction_N_per_mm": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            3
+          ]
+        },
+        "current_normal": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            3
+          ]
+        },
+        "element_current_area_mm2": {
+          "dtype": "float64",
+          "shape": [
+            1800
+          ]
+        },
+        "element_id": {
+          "dtype": "int32",
+          "shape": [
+            1800
+          ]
+        },
+        "element_reference_area_mm2": {
+          "dtype": "float64",
+          "shape": [
+            1800
+          ]
+        },
+        "initial_coordinates_mm": {
+          "dtype": "float64",
+          "shape": [
+            1891,
+            3
+          ]
+        },
+        "initial_imperfection_mm": {
+          "dtype": "float64",
+          "shape": [
+            1891
+          ]
+        },
+        "ip_current_midsurface_mm": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            3
+          ]
+        },
+        "ip_id": {
+          "dtype": "int32",
+          "shape": [
+            1800
+          ]
+        },
+        "ip_reference_midsurface_mm": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            3
+          ]
+        },
+        "ip_thickness_current_coordinates_mm": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            9,
+            3
+          ]
+        },
+        "node_BC_mask": {
+          "dtype": "uint8",
+          "shape": [
+            1891,
+            6
+          ]
+        },
+        "node_boundary_flags": {
+          "dtype": "uint8",
+          "shape": [
+            1891
+          ]
+        },
+        "node_id": {
+          "dtype": "int32",
+          "shape": [
+            1891
+          ]
+        },
+        "nominal_thickness_mm": {
+          "dtype": "float64",
+          "shape": []
+        },
+        "section_point_id": {
+          "dtype": "int32",
+          "shape": [
+            9
+          ]
+        },
+        "section_weight_current_mm": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            9
+          ]
+        },
+        "section_weight_reference_mm": {
+          "dtype": "float64",
+          "shape": [
+            9
+          ]
+        },
+        "section_z_current_mm": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            9
+          ]
+        },
+        "section_z_reference_mm": {
+          "dtype": "float64",
+          "shape": [
+            9
+          ]
+        }
+      },
+      "file": "frame_00018.npz",
+      "frame_id": 18,
+      "global_frame": 18,
+      "increment_id": 18,
+      "raw_component_labels": {
+        "LE": [
+          "LE11",
+          "LE22",
+          "LE33",
+          "LE12"
+        ],
+        "PE": [
+          "PE11",
+          "PE22",
+          "PE33",
+          "PE12"
+        ],
+        "PEEQ": [],
+        "S": [
+          "S11",
+          "S22",
+          "S33",
+          "S12"
+        ],
+        "SF": [
+          "SF1",
+          "SF2",
+          "SF6",
+          "SF3",
+          "SF4",
+          "SF5"
+        ],
+        "SM": [
+          "SM2",
+          "SM1",
+          "SM3"
+        ]
+      },
+      "raw_value_roundtrip": "EXACT_PASS",
+      "series": "A",
+      "source_raw_sha256": "ac95c092c8970079551cdeb14a6da1bebc5a97cf841fdead8910bfae77924d2a",
+      "step_name": "PRE",
+      "strain_is_engineering_tensor": {
+        "LE": true,
+        "PE": true
+      },
+      "thickness_M_SM_relative_L2": 5.282777244600811e-08,
+      "thickness_N_SF_relative_L2": 3.779213346736806e-08,
+      "time": 0.13328585028648376,
+      "total_w_over_t": 1.069574922323227
+    },
+    {
+      "Delta_mm": 0.20414292812347412,
+      "P_N": 6154.764400959015,
+      "added_w_over_t": 2.158463954925537,
+      "archived_npz_sha256": "c4bd2edcc30c691e8d70459306f1a487aac37d8f7d934b5ba5fabada0c1c36e2",
+      "boundary": "SSSS",
+      "bt": "200",
+      "case": "BT200_A_SSSS_STEEL",
+      "definitions_file": "DATA_DICTIONARY.md",
+      "element_type": "S4R",
+      "extra_blocks": [
+        {
+          "array": "EXTRA000_DATA",
+          "components": [],
+          "element_labels_array": "EXTRA000_ELEMENT_ID",
+          "field": "AC YIELD",
+          "position": "INTEGRATION_POINT",
+          "section_point_description": "SNEG, (fraction = -1.0)",
+          "section_point_number": 1
+        },
+        {
+          "array": "EXTRA001_DATA",
+          "components": [],
+          "element_labels_array": "EXTRA001_ELEMENT_ID",
+          "field": "AC YIELD",
+          "position": "INTEGRATION_POINT",
+          "section_point_description": "fraction = -0.750000",
+          "section_point_number": 2
+        },
+        {
+          "array": "EXTRA002_DATA",
+          "components": [],
+          "element_labels_array": "EXTRA002_ELEMENT_ID",
+          "field": "AC YIELD",
+          "position": "INTEGRATION_POINT",
+          "section_point_description": "fraction = -0.500000",
+          "section_point_number": 3
+        },
+        {
+          "array": "EXTRA003_DATA",
+          "components": [],
+          "element_labels_array": "EXTRA003_ELEMENT_ID",
+          "field": "AC YIELD",
+          "position": "INTEGRATION_POINT",
+          "section_point_description": "fraction = -0.250000",
+          "section_point_number": 4
+        },
+        {
+          "array": "EXTRA004_DATA",
+          "components": [],
+          "element_labels_array": "EXTRA004_ELEMENT_ID",
+          "field": "AC YIELD",
+          "position": "INTEGRATION_POINT",
+          "section_point_description": "Mid, (fraction = 0.0)",
+          "section_point_number": 5
+        },
+        {
+          "array": "EXTRA005_DATA",
+          "components": [],
+          "element_labels_array": "EXTRA005_ELEMENT_ID",
+          "field": "AC YIELD",
+          "position": "INTEGRATION_POINT",
+          "section_point_description": "fraction = 0.250000",
+          "section_point_number": 6
+        },
+        {
+          "array": "EXTRA006_DATA",
+          "components": [],
+          "element_labels_array": "EXTRA006_ELEMENT_ID",
+          "field": "AC YIELD",
+          "position": "INTEGRATION_POINT",
+          "section_point_description": "fraction = 0.500000",
+          "section_point_number": 7
+        },
+        {
+          "array": "EXTRA007_DATA",
+          "components": [],
+          "element_labels_array": "EXTRA007_ELEMENT_ID",
+          "field": "AC YIELD",
+          "position": "INTEGRATION_POINT",
+          "section_point_description": "fraction = 0.750000",
+          "section_point_number": 8
+        },
+        {
+          "array": "EXTRA008_DATA",
+          "components": [],
+          "element_labels_array": "EXTRA008_ELEMENT_ID",
+          "field": "AC YIELD",
+          "position": "INTEGRATION_POINT",
+          "section_point_description": "SPOS, (fraction = 1.0)",
+          "section_point_number": 9
+        },
+        {
+          "array": "EXTRA009_DATA",
+          "components": [
+            "RM1",
+            "RM2",
+            "RM3"
+          ],
+          "field": "RM",
+          "node_labels_array": "EXTRA009_NODE_ID",
+          "position": "NODAL",
+          "section_point_description": null,
+          "section_point_number": null
+        }
+      ],
+      "fields": {
+        "EXTRA000_DATA": {
+          "dtype": "float32",
+          "shape": [
+            1800,
+            1
+          ]
+        },
+        "EXTRA000_ELEMENT_ID": {
+          "dtype": "int32",
+          "shape": [
+            1800
+          ]
+        },
+        "EXTRA001_DATA": {
+          "dtype": "float32",
+          "shape": [
+            1800,
+            1
+          ]
+        },
+        "EXTRA001_ELEMENT_ID": {
+          "dtype": "int32",
+          "shape": [
+            1800
+          ]
+        },
+        "EXTRA002_DATA": {
+          "dtype": "float32",
+          "shape": [
+            1800,
+            1
+          ]
+        },
+        "EXTRA002_ELEMENT_ID": {
+          "dtype": "int32",
+          "shape": [
+            1800
+          ]
+        },
+        "EXTRA003_DATA": {
+          "dtype": "float32",
+          "shape": [
+            1800,
+            1
+          ]
+        },
+        "EXTRA003_ELEMENT_ID": {
+          "dtype": "int32",
+          "shape": [
+            1800
+          ]
+        },
+        "EXTRA004_DATA": {
+          "dtype": "float32",
+          "shape": [
+            1800,
+            1
+          ]
+        },
+        "EXTRA004_ELEMENT_ID": {
+          "dtype": "int32",
+          "shape": [
+            1800
+          ]
+        },
+        "EXTRA005_DATA": {
+          "dtype": "float32",
+          "shape": [
+            1800,
+            1
+          ]
+        },
+        "EXTRA005_ELEMENT_ID": {
+          "dtype": "int32",
+          "shape": [
+            1800
+          ]
+        },
+        "EXTRA006_DATA": {
+          "dtype": "float32",
+          "shape": [
+            1800,
+            1
+          ]
+        },
+        "EXTRA006_ELEMENT_ID": {
+          "dtype": "int32",
+          "shape": [
+            1800
+          ]
+        },
+        "EXTRA007_DATA": {
+          "dtype": "float32",
+          "shape": [
+            1800,
+            1
+          ]
+        },
+        "EXTRA007_ELEMENT_ID": {
+          "dtype": "int32",
+          "shape": [
+            1800
+          ]
+        },
+        "EXTRA008_DATA": {
+          "dtype": "float32",
+          "shape": [
+            1800,
+            1
+          ]
+        },
+        "EXTRA008_ELEMENT_ID": {
+          "dtype": "int32",
+          "shape": [
+            1800
+          ]
+        },
+        "EXTRA009_DATA": {
+          "dtype": "float32",
+          "shape": [
+            1891,
+            3
+          ]
+        },
+        "EXTRA009_NODE_ID": {
+          "dtype": "int32",
+          "shape": [
+            1891
+          ]
+        },
+        "LE": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            9,
+            4
+          ]
+        },
+        "M_global_integrated": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            3,
+            3
+          ]
+        },
+        "M_global_native": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            3,
+            3
+          ]
+        },
+        "M_local_integrated": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            3
+          ]
+        },
+        "N_global_integrated": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            3,
+            3
+          ]
+        },
+        "N_global_native": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            3,
+            3
+          ]
+        },
+        "N_local_integrated": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            3
+          ]
+        },
+        "PE": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            9,
+            4
+          ]
+        },
+        "PEEQ": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            9,
+            1
+          ]
+        },
+        "Q_global_tangent_N_per_mm": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            3
+          ]
+        },
+        "RF": {
+          "dtype": "float64",
+          "shape": [
+            1891,
+            3
+          ]
+        },
+        "S": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            9,
+            4
+          ]
+        },
+        "SF": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            6
+          ]
+        },
+        "SM": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            3
+          ]
+        },
+        "STH": {
+          "dtype": "float64",
+          "shape": [
+            1800
+          ]
+        },
+        "U": {
+          "dtype": "float64",
+          "shape": [
+            1891,
+            3
+          ]
+        },
+        "UR": {
+          "dtype": "float64",
+          "shape": [
+            1891,
+            3
+          ]
+        },
+        "basis": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            3,
+            3
+          ]
+        },
+        "connectivity": {
+          "dtype": "int32",
+          "shape": [
+            1800,
+            4
+          ]
+        },
+        "current_axial_Pcuts_N": {
+          "dtype": "float64",
+          "shape": [
+            60
+          ]
+        },
+        "current_coordinates_mm": {
+          "dtype": "float64",
+          "shape": [
+            1891,
+            3
+          ]
+        },
+        "current_cut_force_vector_N": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            3
+          ]
+        },
+        "current_cut_length_mm": {
+          "dtype": "float64",
+          "shape": [
+            1800
+          ]
+        },
+        "current_cut_normal": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            3
+          ]
+        },
+        "current_cut_traction_N_per_mm": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            3
+          ]
+        },
+        "current_normal": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            3
+          ]
+        },
+        "element_current_area_mm2": {
+          "dtype": "float64",
+          "shape": [
+            1800
+          ]
+        },
+        "element_id": {
+          "dtype": "int32",
+          "shape": [
+            1800
+          ]
+        },
+        "element_reference_area_mm2": {
+          "dtype": "float64",
+          "shape": [
+            1800
+          ]
+        },
+        "initial_coordinates_mm": {
+          "dtype": "float64",
+          "shape": [
+            1891,
+            3
+          ]
+        },
+        "initial_imperfection_mm": {
+          "dtype": "float64",
+          "shape": [
+            1891
+          ]
+        },
+        "ip_current_midsurface_mm": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            3
+          ]
+        },
+        "ip_id": {
+          "dtype": "int32",
+          "shape": [
+            1800
+          ]
+        },
+        "ip_reference_midsurface_mm": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            3
+          ]
+        },
+        "ip_thickness_current_coordinates_mm": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            9,
+            3
+          ]
+        },
+        "node_BC_mask": {
+          "dtype": "uint8",
+          "shape": [
+            1891,
+            6
+          ]
+        },
+        "node_boundary_flags": {
+          "dtype": "uint8",
+          "shape": [
+            1891
+          ]
+        },
+        "node_id": {
+          "dtype": "int32",
+          "shape": [
+            1891
+          ]
+        },
+        "nominal_thickness_mm": {
+          "dtype": "float64",
+          "shape": []
+        },
+        "section_point_id": {
+          "dtype": "int32",
+          "shape": [
+            9
+          ]
+        },
+        "section_weight_current_mm": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            9
+          ]
+        },
+        "section_weight_reference_mm": {
+          "dtype": "float64",
+          "shape": [
+            9
+          ]
+        },
+        "section_z_current_mm": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            9
+          ]
+        },
+        "section_z_reference_mm": {
+          "dtype": "float64",
+          "shape": [
+            9
+          ]
+        }
+      },
+      "file": "frame_00029.npz",
+      "frame_id": 29,
+      "global_frame": 29,
+      "increment_id": 29,
+      "raw_component_labels": {
+        "LE": [
+          "LE11",
+          "LE22",
+          "LE33",
+          "LE12"
+        ],
+        "PE": [
+          "PE11",
+          "PE22",
+          "PE33",
+          "PE12"
+        ],
+        "PEEQ": [],
+        "S": [
+          "S11",
+          "S22",
+          "S33",
+          "S12"
+        ],
+        "SF": [
+          "SF1",
+          "SF2",
+          "SF6",
+          "SF3",
+          "SF4",
+          "SF5"
+        ],
+        "SM": [
+          "SM2",
+          "SM1",
+          "SM3"
+        ]
+      },
+      "raw_value_roundtrip": "EXACT_PASS",
+      "series": "A",
+      "source_raw_sha256": "a0627404fa19af375141d1042dbcf84a766b9d1eae05f796a9df178db3fbd675",
+      "step_name": "PRE",
+      "strain_is_engineering_tensor": {
+        "LE": true,
+        "PE": true
+      },
+      "thickness_M_SM_relative_L2": 5.7815614953634574e-08,
+      "thickness_N_SF_relative_L2": 3.7555457322939025e-08,
+      "time": 0.40828585624694824,
+      "total_w_over_t": 2.19379793604215
+    },
+    {
+      "Delta_mm": 0.2541429400444031,
+      "P_N": 6974.615518093109,
+      "added_w_over_t": 2.4310708045959473,
+      "archived_npz_sha256": "ea60318e79d2c1406e4d6141578d0909465fb9e5f1a8f6bb90818a38895787ff",
+      "boundary": "SSSS",
+      "bt": "200",
+      "case": "BT200_A_SSSS_STEEL",
+      "definitions_file": "DATA_DICTIONARY.md",
+      "element_type": "S4R",
+      "extra_blocks": [
+        {
+          "array": "EXTRA000_DATA",
+          "components": [],
+          "element_labels_array": "EXTRA000_ELEMENT_ID",
+          "field": "AC YIELD",
+          "position": "INTEGRATION_POINT",
+          "section_point_description": "SNEG, (fraction = -1.0)",
+          "section_point_number": 1
+        },
+        {
+          "array": "EXTRA001_DATA",
+          "components": [],
+          "element_labels_array": "EXTRA001_ELEMENT_ID",
+          "field": "AC YIELD",
+          "position": "INTEGRATION_POINT",
+          "section_point_description": "fraction = -0.750000",
+          "section_point_number": 2
+        },
+        {
+          "array": "EXTRA002_DATA",
+          "components": [],
+          "element_labels_array": "EXTRA002_ELEMENT_ID",
+          "field": "AC YIELD",
+          "position": "INTEGRATION_POINT",
+          "section_point_description": "fraction = -0.500000",
+          "section_point_number": 3
+        },
+        {
+          "array": "EXTRA003_DATA",
+          "components": [],
+          "element_labels_array": "EXTRA003_ELEMENT_ID",
+          "field": "AC YIELD",
+          "position": "INTEGRATION_POINT",
+          "section_point_description": "fraction = -0.250000",
+          "section_point_number": 4
+        },
+        {
+          "array": "EXTRA004_DATA",
+          "components": [],
+          "element_labels_array": "EXTRA004_ELEMENT_ID",
+          "field": "AC YIELD",
+          "position": "INTEGRATION_POINT",
+          "section_point_description": "Mid, (fraction = 0.0)",
+          "section_point_number": 5
+        },
+        {
+          "array": "EXTRA005_DATA",
+          "components": [],
+          "element_labels_array": "EXTRA005_ELEMENT_ID",
+          "field": "AC YIELD",
+          "position": "INTEGRATION_POINT",
+          "section_point_description": "fraction = 0.250000",
+          "section_point_number": 6
+        },
+        {
+          "array": "EXTRA006_DATA",
+          "components": [],
+          "element_labels_array": "EXTRA006_ELEMENT_ID",
+          "field": "AC YIELD",
+          "position": "INTEGRATION_POINT",
+          "section_point_description": "fraction = 0.500000",
+          "section_point_number": 7
+        },
+        {
+          "array": "EXTRA007_DATA",
+          "components": [],
+          "element_labels_array": "EXTRA007_ELEMENT_ID",
+          "field": "AC YIELD",
+          "position": "INTEGRATION_POINT",
+          "section_point_description": "fraction = 0.750000",
+          "section_point_number": 8
+        },
+        {
+          "array": "EXTRA008_DATA",
+          "components": [],
+          "element_labels_array": "EXTRA008_ELEMENT_ID",
+          "field": "AC YIELD",
+          "position": "INTEGRATION_POINT",
+          "section_point_description": "SPOS, (fraction = 1.0)",
+          "section_point_number": 9
+        },
+        {
+          "array": "EXTRA009_DATA",
+          "components": [
+            "RM1",
+            "RM2",
+            "RM3"
+          ],
+          "field": "RM",
+          "node_labels_array": "EXTRA009_NODE_ID",
+          "position": "NODAL",
+          "section_point_description": null,
+          "section_point_number": null
+        }
+      ],
+      "fields": {
+        "EXTRA000_DATA": {
+          "dtype": "float32",
+          "shape": [
+            1800,
+            1
+          ]
+        },
+        "EXTRA000_ELEMENT_ID": {
+          "dtype": "int32",
+          "shape": [
+            1800
+          ]
+        },
+        "EXTRA001_DATA": {
+          "dtype": "float32",
+          "shape": [
+            1800,
+            1
+          ]
+        },
+        "EXTRA001_ELEMENT_ID": {
+          "dtype": "int32",
+          "shape": [
+            1800
+          ]
+        },
+        "EXTRA002_DATA": {
+          "dtype": "float32",
+          "shape": [
+            1800,
+            1
+          ]
+        },
+        "EXTRA002_ELEMENT_ID": {
+          "dtype": "int32",
+          "shape": [
+            1800
+          ]
+        },
+        "EXTRA003_DATA": {
+          "dtype": "float32",
+          "shape": [
+            1800,
+            1
+          ]
+        },
+        "EXTRA003_ELEMENT_ID": {
+          "dtype": "int32",
+          "shape": [
+            1800
+          ]
+        },
+        "EXTRA004_DATA": {
+          "dtype": "float32",
+          "shape": [
+            1800,
+            1
+          ]
+        },
+        "EXTRA004_ELEMENT_ID": {
+          "dtype": "int32",
+          "shape": [
+            1800
+          ]
+        },
+        "EXTRA005_DATA": {
+          "dtype": "float32",
+          "shape": [
+            1800,
+            1
+          ]
+        },
+        "EXTRA005_ELEMENT_ID": {
+          "dtype": "int32",
+          "shape": [
+            1800
+          ]
+        },
+        "EXTRA006_DATA": {
+          "dtype": "float32",
+          "shape": [
+            1800,
+            1
+          ]
+        },
+        "EXTRA006_ELEMENT_ID": {
+          "dtype": "int32",
+          "shape": [
+            1800
+          ]
+        },
+        "EXTRA007_DATA": {
+          "dtype": "float32",
+          "shape": [
+            1800,
+            1
+          ]
+        },
+        "EXTRA007_ELEMENT_ID": {
+          "dtype": "int32",
+          "shape": [
+            1800
+          ]
+        },
+        "EXTRA008_DATA": {
+          "dtype": "float32",
+          "shape": [
+            1800,
+            1
+          ]
+        },
+        "EXTRA008_ELEMENT_ID": {
+          "dtype": "int32",
+          "shape": [
+            1800
+          ]
+        },
+        "EXTRA009_DATA": {
+          "dtype": "float32",
+          "shape": [
+            1891,
+            3
+          ]
+        },
+        "EXTRA009_NODE_ID": {
+          "dtype": "int32",
+          "shape": [
+            1891
+          ]
+        },
+        "LE": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            9,
+            4
+          ]
+        },
+        "M_global_integrated": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            3,
+            3
+          ]
+        },
+        "M_global_native": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            3,
+            3
+          ]
+        },
+        "M_local_integrated": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            3
+          ]
+        },
+        "N_global_integrated": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            3,
+            3
+          ]
+        },
+        "N_global_native": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            3,
+            3
+          ]
+        },
+        "N_local_integrated": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            3
+          ]
+        },
+        "PE": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            9,
+            4
+          ]
+        },
+        "PEEQ": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            9,
+            1
+          ]
+        },
+        "Q_global_tangent_N_per_mm": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            3
+          ]
+        },
+        "RF": {
+          "dtype": "float64",
+          "shape": [
+            1891,
+            3
+          ]
+        },
+        "S": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            9,
+            4
+          ]
+        },
+        "SF": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            6
+          ]
+        },
+        "SM": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            3
+          ]
+        },
+        "STH": {
+          "dtype": "float64",
+          "shape": [
+            1800
+          ]
+        },
+        "U": {
+          "dtype": "float64",
+          "shape": [
+            1891,
+            3
+          ]
+        },
+        "UR": {
+          "dtype": "float64",
+          "shape": [
+            1891,
+            3
+          ]
+        },
+        "basis": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            3,
+            3
+          ]
+        },
+        "connectivity": {
+          "dtype": "int32",
+          "shape": [
+            1800,
+            4
+          ]
+        },
+        "current_axial_Pcuts_N": {
+          "dtype": "float64",
+          "shape": [
+            60
+          ]
+        },
+        "current_coordinates_mm": {
+          "dtype": "float64",
+          "shape": [
+            1891,
+            3
+          ]
+        },
+        "current_cut_force_vector_N": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            3
+          ]
+        },
+        "current_cut_length_mm": {
+          "dtype": "float64",
+          "shape": [
+            1800
+          ]
+        },
+        "current_cut_normal": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            3
+          ]
+        },
+        "current_cut_traction_N_per_mm": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            3
+          ]
+        },
+        "current_normal": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            3
+          ]
+        },
+        "element_current_area_mm2": {
+          "dtype": "float64",
+          "shape": [
+            1800
+          ]
+        },
+        "element_id": {
+          "dtype": "int32",
+          "shape": [
+            1800
+          ]
+        },
+        "element_reference_area_mm2": {
+          "dtype": "float64",
+          "shape": [
+            1800
+          ]
+        },
+        "initial_coordinates_mm": {
+          "dtype": "float64",
+          "shape": [
+            1891,
+            3
+          ]
+        },
+        "initial_imperfection_mm": {
+          "dtype": "float64",
+          "shape": [
+            1891
+          ]
+        },
+        "ip_current_midsurface_mm": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            3
+          ]
+        },
+        "ip_id": {
+          "dtype": "int32",
+          "shape": [
+            1800
+          ]
+        },
+        "ip_reference_midsurface_mm": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            3
+          ]
+        },
+        "ip_thickness_current_coordinates_mm": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            9,
+            3
+          ]
+        },
+        "node_BC_mask": {
+          "dtype": "uint8",
+          "shape": [
+            1891,
+            6
+          ]
+        },
+        "node_boundary_flags": {
+          "dtype": "uint8",
+          "shape": [
+            1891
+          ]
+        },
+        "node_id": {
+          "dtype": "int32",
+          "shape": [
+            1891
+          ]
+        },
+        "nominal_thickness_mm": {
+          "dtype": "float64",
+          "shape": []
+        },
+        "section_point_id": {
+          "dtype": "int32",
+          "shape": [
+            9
+          ]
+        },
+        "section_weight_current_mm": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            9
+          ]
+        },
+        "section_weight_reference_mm": {
+          "dtype": "float64",
+          "shape": [
+            9
+          ]
+        },
+        "section_z_current_mm": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            9
+          ]
+        },
+        "section_z_reference_mm": {
+          "dtype": "float64",
+          "shape": [
+            9
+          ]
+        }
+      },
+      "file": "frame_00033.npz",
+      "frame_id": 33,
+      "global_frame": 33,
+      "increment_id": 33,
+      "raw_component_labels": {
+        "LE": [
+          "LE11",
+          "LE22",
+          "LE33",
+          "LE12"
+        ],
+        "PE": [
+          "PE11",
+          "PE22",
+          "PE33",
+          "PE12"
+        ],
+        "PEEQ": [],
+        "S": [
+          "S11",
+          "S22",
+          "S33",
+          "S12"
+        ],
+        "SF": [
+          "SF1",
+          "SF2",
+          "SF6",
+          "SF3",
+          "SF4",
+          "SF5"
+        ],
+        "SM": [
+          "SM2",
+          "SM1",
+          "SM3"
+        ]
+      },
+      "raw_value_roundtrip": "EXACT_PASS",
+      "series": "A",
+      "source_raw_sha256": "04626c98c729176936e031c6c2cb3c3656bf18005110e1ac14c7e8f09d7b767a",
+      "step_name": "PRE",
+      "strain_is_engineering_tensor": {
+        "LE": true,
+        "PE": true
+      },
+      "thickness_M_SM_relative_L2": 5.3033155575686785e-08,
+      "thickness_N_SF_relative_L2": 3.4808044775036845e-08,
+      "time": 0.5082858800888062,
+      "total_w_over_t": 2.460639347632726
+    },
+    {
+      "Delta_mm": 0.3791429400444031,
+      "P_N": 7750.311530828476,
+      "added_w_over_t": 2.999455134073893,
+      "archived_npz_sha256": "91ee21fa670acb899392c3d0a0f32caf18d063c65467dc6e93e8e350941d7a60",
+      "boundary": "SSSS",
+      "bt": "200",
+      "case": "BT200_A_SSSS_STEEL",
+      "definitions_file": "DATA_DICTIONARY.md",
+      "element_type": "S4R",
+      "extra_blocks": [
+        {
+          "array": "EXTRA000_DATA",
+          "components": [],
+          "element_labels_array": "EXTRA000_ELEMENT_ID",
+          "field": "AC YIELD",
+          "position": "INTEGRATION_POINT",
+          "section_point_description": "SNEG, (fraction = -1.0)",
+          "section_point_number": 1
+        },
+        {
+          "array": "EXTRA001_DATA",
+          "components": [],
+          "element_labels_array": "EXTRA001_ELEMENT_ID",
+          "field": "AC YIELD",
+          "position": "INTEGRATION_POINT",
+          "section_point_description": "fraction = -0.750000",
+          "section_point_number": 2
+        },
+        {
+          "array": "EXTRA002_DATA",
+          "components": [],
+          "element_labels_array": "EXTRA002_ELEMENT_ID",
+          "field": "AC YIELD",
+          "position": "INTEGRATION_POINT",
+          "section_point_description": "fraction = -0.500000",
+          "section_point_number": 3
+        },
+        {
+          "array": "EXTRA003_DATA",
+          "components": [],
+          "element_labels_array": "EXTRA003_ELEMENT_ID",
+          "field": "AC YIELD",
+          "position": "INTEGRATION_POINT",
+          "section_point_description": "fraction = -0.250000",
+          "section_point_number": 4
+        },
+        {
+          "array": "EXTRA004_DATA",
+          "components": [],
+          "element_labels_array": "EXTRA004_ELEMENT_ID",
+          "field": "AC YIELD",
+          "position": "INTEGRATION_POINT",
+          "section_point_description": "Mid, (fraction = 0.0)",
+          "section_point_number": 5
+        },
+        {
+          "array": "EXTRA005_DATA",
+          "components": [],
+          "element_labels_array": "EXTRA005_ELEMENT_ID",
+          "field": "AC YIELD",
+          "position": "INTEGRATION_POINT",
+          "section_point_description": "fraction = 0.250000",
+          "section_point_number": 6
+        },
+        {
+          "array": "EXTRA006_DATA",
+          "components": [],
+          "element_labels_array": "EXTRA006_ELEMENT_ID",
+          "field": "AC YIELD",
+          "position": "INTEGRATION_POINT",
+          "section_point_description": "fraction = 0.500000",
+          "section_point_number": 7
+        },
+        {
+          "array": "EXTRA007_DATA",
+          "components": [],
+          "element_labels_array": "EXTRA007_ELEMENT_ID",
+          "field": "AC YIELD",
+          "position": "INTEGRATION_POINT",
+          "section_point_description": "fraction = 0.750000",
+          "section_point_number": 8
+        },
+        {
+          "array": "EXTRA008_DATA",
+          "components": [],
+          "element_labels_array": "EXTRA008_ELEMENT_ID",
+          "field": "AC YIELD",
+          "position": "INTEGRATION_POINT",
+          "section_point_description": "SPOS, (fraction = 1.0)",
+          "section_point_number": 9
+        },
+        {
+          "array": "EXTRA009_DATA",
+          "components": [
+            "RM1",
+            "RM2",
+            "RM3"
+          ],
+          "field": "RM",
+          "node_labels_array": "EXTRA009_NODE_ID",
+          "position": "NODAL",
+          "section_point_description": null,
+          "section_point_number": null
+        }
+      ],
+      "fields": {
+        "EXTRA000_DATA": {
+          "dtype": "float32",
+          "shape": [
+            1800,
+            1
+          ]
+        },
+        "EXTRA000_ELEMENT_ID": {
+          "dtype": "int32",
+          "shape": [
+            1800
+          ]
+        },
+        "EXTRA001_DATA": {
+          "dtype": "float32",
+          "shape": [
+            1800,
+            1
+          ]
+        },
+        "EXTRA001_ELEMENT_ID": {
+          "dtype": "int32",
+          "shape": [
+            1800
+          ]
+        },
+        "EXTRA002_DATA": {
+          "dtype": "float32",
+          "shape": [
+            1800,
+            1
+          ]
+        },
+        "EXTRA002_ELEMENT_ID": {
+          "dtype": "int32",
+          "shape": [
+            1800
+          ]
+        },
+        "EXTRA003_DATA": {
+          "dtype": "float32",
+          "shape": [
+            1800,
+            1
+          ]
+        },
+        "EXTRA003_ELEMENT_ID": {
+          "dtype": "int32",
+          "shape": [
+            1800
+          ]
+        },
+        "EXTRA004_DATA": {
+          "dtype": "float32",
+          "shape": [
+            1800,
+            1
+          ]
+        },
+        "EXTRA004_ELEMENT_ID": {
+          "dtype": "int32",
+          "shape": [
+            1800
+          ]
+        },
+        "EXTRA005_DATA": {
+          "dtype": "float32",
+          "shape": [
+            1800,
+            1
+          ]
+        },
+        "EXTRA005_ELEMENT_ID": {
+          "dtype": "int32",
+          "shape": [
+            1800
+          ]
+        },
+        "EXTRA006_DATA": {
+          "dtype": "float32",
+          "shape": [
+            1800,
+            1
+          ]
+        },
+        "EXTRA006_ELEMENT_ID": {
+          "dtype": "int32",
+          "shape": [
+            1800
+          ]
+        },
+        "EXTRA007_DATA": {
+          "dtype": "float32",
+          "shape": [
+            1800,
+            1
+          ]
+        },
+        "EXTRA007_ELEMENT_ID": {
+          "dtype": "int32",
+          "shape": [
+            1800
+          ]
+        },
+        "EXTRA008_DATA": {
+          "dtype": "float32",
+          "shape": [
+            1800,
+            1
+          ]
+        },
+        "EXTRA008_ELEMENT_ID": {
+          "dtype": "int32",
+          "shape": [
+            1800
+          ]
+        },
+        "EXTRA009_DATA": {
+          "dtype": "float32",
+          "shape": [
+            1891,
+            3
+          ]
+        },
+        "EXTRA009_NODE_ID": {
+          "dtype": "int32",
+          "shape": [
+            1891
+          ]
+        },
+        "LE": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            9,
+            4
+          ]
+        },
+        "M_global_integrated": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            3,
+            3
+          ]
+        },
+        "M_global_native": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            3,
+            3
+          ]
+        },
+        "M_local_integrated": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            3
+          ]
+        },
+        "N_global_integrated": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            3,
+            3
+          ]
+        },
+        "N_global_native": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            3,
+            3
+          ]
+        },
+        "N_local_integrated": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            3
+          ]
+        },
+        "PE": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            9,
+            4
+          ]
+        },
+        "PEEQ": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            9,
+            1
+          ]
+        },
+        "Q_global_tangent_N_per_mm": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            3
+          ]
+        },
+        "RF": {
+          "dtype": "float64",
+          "shape": [
+            1891,
+            3
+          ]
+        },
+        "S": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            9,
+            4
+          ]
+        },
+        "SF": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            6
+          ]
+        },
+        "SM": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            3
+          ]
+        },
+        "STH": {
+          "dtype": "float64",
+          "shape": [
+            1800
+          ]
+        },
+        "U": {
+          "dtype": "float64",
+          "shape": [
+            1891,
+            3
+          ]
+        },
+        "UR": {
+          "dtype": "float64",
+          "shape": [
+            1891,
+            3
+          ]
+        },
+        "basis": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            3,
+            3
+          ]
+        },
+        "connectivity": {
+          "dtype": "int32",
+          "shape": [
+            1800,
+            4
+          ]
+        },
+        "current_axial_Pcuts_N": {
+          "dtype": "float64",
+          "shape": [
+            60
+          ]
+        },
+        "current_coordinates_mm": {
+          "dtype": "float64",
+          "shape": [
+            1891,
+            3
+          ]
+        },
+        "current_cut_force_vector_N": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            3
+          ]
+        },
+        "current_cut_length_mm": {
+          "dtype": "float64",
+          "shape": [
+            1800
+          ]
+        },
+        "current_cut_normal": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            3
+          ]
+        },
+        "current_cut_traction_N_per_mm": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            3
+          ]
+        },
+        "current_normal": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            3
+          ]
+        },
+        "element_current_area_mm2": {
+          "dtype": "float64",
+          "shape": [
+            1800
+          ]
+        },
+        "element_id": {
+          "dtype": "int32",
+          "shape": [
+            1800
+          ]
+        },
+        "element_reference_area_mm2": {
+          "dtype": "float64",
+          "shape": [
+            1800
+          ]
+        },
+        "initial_coordinates_mm": {
+          "dtype": "float64",
+          "shape": [
+            1891,
+            3
+          ]
+        },
+        "initial_imperfection_mm": {
+          "dtype": "float64",
+          "shape": [
+            1891
+          ]
+        },
+        "ip_current_midsurface_mm": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            3
+          ]
+        },
+        "ip_id": {
+          "dtype": "int32",
+          "shape": [
+            1800
+          ]
+        },
+        "ip_reference_midsurface_mm": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            3
+          ]
+        },
+        "ip_thickness_current_coordinates_mm": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            9,
+            3
+          ]
+        },
+        "node_BC_mask": {
+          "dtype": "uint8",
+          "shape": [
+            1891,
+            6
+          ]
+        },
+        "node_boundary_flags": {
+          "dtype": "uint8",
+          "shape": [
+            1891
+          ]
+        },
+        "node_id": {
+          "dtype": "int32",
+          "shape": [
+            1891
+          ]
+        },
+        "nominal_thickness_mm": {
+          "dtype": "float64",
+          "shape": []
+        },
+        "section_point_id": {
+          "dtype": "int32",
+          "shape": [
+            9
+          ]
+        },
+        "section_weight_current_mm": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            9
+          ]
+        },
+        "section_weight_reference_mm": {
+          "dtype": "float64",
+          "shape": [
+            9
+          ]
+        },
+        "section_z_current_mm": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            9
+          ]
+        },
+        "section_z_reference_mm": {
+          "dtype": "float64",
+          "shape": [
+            9
+          ]
+        }
+      },
+      "file": "frame_00043.npz",
+      "frame_id": 43,
+      "global_frame": 43,
+      "increment_id": 43,
+      "raw_component_labels": {
+        "LE": [
+          "LE11",
+          "LE22",
+          "LE33",
+          "LE12"
+        ],
+        "PE": [
+          "PE11",
+          "PE22",
+          "PE33",
+          "PE12"
+        ],
+        "PEEQ": [],
+        "S": [
+          "S11",
+          "S22",
+          "S33",
+          "S12"
+        ],
+        "SF": [
+          "SF1",
+          "SF2",
+          "SF6",
+          "SF3",
+          "SF4",
+          "SF5"
+        ],
+        "SM": [
+          "SM2",
+          "SM1",
+          "SM3"
+        ]
+      },
+      "raw_value_roundtrip": "EXACT_PASS",
+      "series": "A",
+      "source_raw_sha256": "eb05c6d484e7a92148e79ff3afd706b4f84ab114e1cc553b73c365ca6e59a403",
+      "step_name": "PRE",
+      "strain_is_engineering_tensor": {
+        "LE": true,
+        "PE": true
+      },
+      "thickness_M_SM_relative_L2": 5.39596502335894e-08,
+      "thickness_N_SF_relative_L2": 3.653072335692156e-08,
+      "time": 0.7582858800888062,
+      "total_w_over_t": 2.999455134073893
+    },
+    {
+      "Delta_mm": 0.531499981880188,
+      "P_N": 7140.393520951271,
+      "added_w_over_t": 4.018716176350911,
+      "archived_npz_sha256": "5ef8bdfeef12153cf6e4ef5c3f4419ff1346313ac299a5d4439f8153caaed182",
+      "boundary": "SSSS",
+      "bt": "200",
+      "case": "BT200_A_SSSS_STEEL",
+      "definitions_file": "DATA_DICTIONARY.md",
+      "element_type": "S4R",
+      "extra_blocks": [
+        {
+          "array": "EXTRA000_DATA",
+          "components": [],
+          "element_labels_array": "EXTRA000_ELEMENT_ID",
+          "field": "AC YIELD",
+          "position": "INTEGRATION_POINT",
+          "section_point_description": "SNEG, (fraction = -1.0)",
+          "section_point_number": 1
+        },
+        {
+          "array": "EXTRA001_DATA",
+          "components": [],
+          "element_labels_array": "EXTRA001_ELEMENT_ID",
+          "field": "AC YIELD",
+          "position": "INTEGRATION_POINT",
+          "section_point_description": "fraction = -0.750000",
+          "section_point_number": 2
+        },
+        {
+          "array": "EXTRA002_DATA",
+          "components": [],
+          "element_labels_array": "EXTRA002_ELEMENT_ID",
+          "field": "AC YIELD",
+          "position": "INTEGRATION_POINT",
+          "section_point_description": "fraction = -0.500000",
+          "section_point_number": 3
+        },
+        {
+          "array": "EXTRA003_DATA",
+          "components": [],
+          "element_labels_array": "EXTRA003_ELEMENT_ID",
+          "field": "AC YIELD",
+          "position": "INTEGRATION_POINT",
+          "section_point_description": "fraction = -0.250000",
+          "section_point_number": 4
+        },
+        {
+          "array": "EXTRA004_DATA",
+          "components": [],
+          "element_labels_array": "EXTRA004_ELEMENT_ID",
+          "field": "AC YIELD",
+          "position": "INTEGRATION_POINT",
+          "section_point_description": "Mid, (fraction = 0.0)",
+          "section_point_number": 5
+        },
+        {
+          "array": "EXTRA005_DATA",
+          "components": [],
+          "element_labels_array": "EXTRA005_ELEMENT_ID",
+          "field": "AC YIELD",
+          "position": "INTEGRATION_POINT",
+          "section_point_description": "fraction = 0.250000",
+          "section_point_number": 6
+        },
+        {
+          "array": "EXTRA006_DATA",
+          "components": [],
+          "element_labels_array": "EXTRA006_ELEMENT_ID",
+          "field": "AC YIELD",
+          "position": "INTEGRATION_POINT",
+          "section_point_description": "fraction = 0.500000",
+          "section_point_number": 7
+        },
+        {
+          "array": "EXTRA007_DATA",
+          "components": [],
+          "element_labels_array": "EXTRA007_ELEMENT_ID",
+          "field": "AC YIELD",
+          "position": "INTEGRATION_POINT",
+          "section_point_description": "fraction = 0.750000",
+          "section_point_number": 8
+        },
+        {
+          "array": "EXTRA008_DATA",
+          "components": [],
+          "element_labels_array": "EXTRA008_ELEMENT_ID",
+          "field": "AC YIELD",
+          "position": "INTEGRATION_POINT",
+          "section_point_description": "SPOS, (fraction = 1.0)",
+          "section_point_number": 9
+        },
+        {
+          "array": "EXTRA009_DATA",
+          "components": [
+            "RM1",
+            "RM2",
+            "RM3"
+          ],
+          "field": "RM",
+          "node_labels_array": "EXTRA009_NODE_ID",
+          "position": "NODAL",
+          "section_point_description": null,
+          "section_point_number": null
+        }
+      ],
+      "fields": {
+        "EXTRA000_DATA": {
+          "dtype": "float32",
+          "shape": [
+            1800,
+            1
+          ]
+        },
+        "EXTRA000_ELEMENT_ID": {
+          "dtype": "int32",
+          "shape": [
+            1800
+          ]
+        },
+        "EXTRA001_DATA": {
+          "dtype": "float32",
+          "shape": [
+            1800,
+            1
+          ]
+        },
+        "EXTRA001_ELEMENT_ID": {
+          "dtype": "int32",
+          "shape": [
+            1800
+          ]
+        },
+        "EXTRA002_DATA": {
+          "dtype": "float32",
+          "shape": [
+            1800,
+            1
+          ]
+        },
+        "EXTRA002_ELEMENT_ID": {
+          "dtype": "int32",
+          "shape": [
+            1800
+          ]
+        },
+        "EXTRA003_DATA": {
+          "dtype": "float32",
+          "shape": [
+            1800,
+            1
+          ]
+        },
+        "EXTRA003_ELEMENT_ID": {
+          "dtype": "int32",
+          "shape": [
+            1800
+          ]
+        },
+        "EXTRA004_DATA": {
+          "dtype": "float32",
+          "shape": [
+            1800,
+            1
+          ]
+        },
+        "EXTRA004_ELEMENT_ID": {
+          "dtype": "int32",
+          "shape": [
+            1800
+          ]
+        },
+        "EXTRA005_DATA": {
+          "dtype": "float32",
+          "shape": [
+            1800,
+            1
+          ]
+        },
+        "EXTRA005_ELEMENT_ID": {
+          "dtype": "int32",
+          "shape": [
+            1800
+          ]
+        },
+        "EXTRA006_DATA": {
+          "dtype": "float32",
+          "shape": [
+            1800,
+            1
+          ]
+        },
+        "EXTRA006_ELEMENT_ID": {
+          "dtype": "int32",
+          "shape": [
+            1800
+          ]
+        },
+        "EXTRA007_DATA": {
+          "dtype": "float32",
+          "shape": [
+            1800,
+            1
+          ]
+        },
+        "EXTRA007_ELEMENT_ID": {
+          "dtype": "int32",
+          "shape": [
+            1800
+          ]
+        },
+        "EXTRA008_DATA": {
+          "dtype": "float32",
+          "shape": [
+            1800,
+            1
+          ]
+        },
+        "EXTRA008_ELEMENT_ID": {
+          "dtype": "int32",
+          "shape": [
+            1800
+          ]
+        },
+        "EXTRA009_DATA": {
+          "dtype": "float32",
+          "shape": [
+            1891,
+            3
+          ]
+        },
+        "EXTRA009_NODE_ID": {
+          "dtype": "int32",
+          "shape": [
+            1891
+          ]
+        },
+        "LE": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            9,
+            4
+          ]
+        },
+        "M_global_integrated": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            3,
+            3
+          ]
+        },
+        "M_global_native": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            3,
+            3
+          ]
+        },
+        "M_local_integrated": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            3
+          ]
+        },
+        "N_global_integrated": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            3,
+            3
+          ]
+        },
+        "N_global_native": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            3,
+            3
+          ]
+        },
+        "N_local_integrated": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            3
+          ]
+        },
+        "PE": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            9,
+            4
+          ]
+        },
+        "PEEQ": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            9,
+            1
+          ]
+        },
+        "Q_global_tangent_N_per_mm": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            3
+          ]
+        },
+        "RF": {
+          "dtype": "float64",
+          "shape": [
+            1891,
+            3
+          ]
+        },
+        "S": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            9,
+            4
+          ]
+        },
+        "SF": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            6
+          ]
+        },
+        "SM": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            3
+          ]
+        },
+        "STH": {
+          "dtype": "float64",
+          "shape": [
+            1800
+          ]
+        },
+        "U": {
+          "dtype": "float64",
+          "shape": [
+            1891,
+            3
+          ]
+        },
+        "UR": {
+          "dtype": "float64",
+          "shape": [
+            1891,
+            3
+          ]
+        },
+        "basis": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            3,
+            3
+          ]
+        },
+        "connectivity": {
+          "dtype": "int32",
+          "shape": [
+            1800,
+            4
+          ]
+        },
+        "current_axial_Pcuts_N": {
+          "dtype": "float64",
+          "shape": [
+            60
+          ]
+        },
+        "current_coordinates_mm": {
+          "dtype": "float64",
+          "shape": [
+            1891,
+            3
+          ]
+        },
+        "current_cut_force_vector_N": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            3
+          ]
+        },
+        "current_cut_length_mm": {
+          "dtype": "float64",
+          "shape": [
+            1800
+          ]
+        },
+        "current_cut_normal": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            3
+          ]
+        },
+        "current_cut_traction_N_per_mm": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            3
+          ]
+        },
+        "current_normal": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            3
+          ]
+        },
+        "element_current_area_mm2": {
+          "dtype": "float64",
+          "shape": [
+            1800
+          ]
+        },
+        "element_id": {
+          "dtype": "int32",
+          "shape": [
+            1800
+          ]
+        },
+        "element_reference_area_mm2": {
+          "dtype": "float64",
+          "shape": [
+            1800
+          ]
+        },
+        "initial_coordinates_mm": {
+          "dtype": "float64",
+          "shape": [
+            1891,
+            3
+          ]
+        },
+        "initial_imperfection_mm": {
+          "dtype": "float64",
+          "shape": [
+            1891
+          ]
+        },
+        "ip_current_midsurface_mm": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            3
+          ]
+        },
+        "ip_id": {
+          "dtype": "int32",
+          "shape": [
+            1800
+          ]
+        },
+        "ip_reference_midsurface_mm": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            3
+          ]
+        },
+        "ip_thickness_current_coordinates_mm": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            9,
+            3
+          ]
+        },
+        "node_BC_mask": {
+          "dtype": "uint8",
+          "shape": [
+            1891,
+            6
+          ]
+        },
+        "node_boundary_flags": {
+          "dtype": "uint8",
+          "shape": [
+            1891
+          ]
+        },
+        "node_id": {
+          "dtype": "int32",
+          "shape": [
+            1891
+          ]
+        },
+        "nominal_thickness_mm": {
+          "dtype": "float64",
+          "shape": []
+        },
+        "section_point_id": {
+          "dtype": "int32",
+          "shape": [
+            9
+          ]
+        },
+        "section_weight_current_mm": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            9
+          ]
+        },
+        "section_weight_reference_mm": {
+          "dtype": "float64",
+          "shape": [
+            9
+          ]
+        },
+        "section_z_current_mm": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            9
+          ]
+        },
+        "section_z_reference_mm": {
+          "dtype": "float64",
+          "shape": [
+            9
+          ]
+        }
+      },
+      "file": "frame_00057.npz",
+      "frame_id": 4,
+      "global_frame": 57,
+      "increment_id": 4,
+      "raw_component_labels": {
+        "LE": [
+          "LE11",
+          "LE22",
+          "LE33",
+          "LE12"
+        ],
+        "PE": [
+          "PE11",
+          "PE22",
+          "PE33",
+          "PE12"
+        ],
+        "PEEQ": [],
+        "S": [
+          "S11",
+          "S22",
+          "S33",
+          "S12"
+        ],
+        "SF": [
+          "SF1",
+          "SF2",
+          "SF6",
+          "SF3",
+          "SF4",
+          "SF5"
+        ],
+        "SM": [
+          "SM2",
+          "SM1",
+          "SM3"
+        ]
+      },
+      "raw_value_roundtrip": "EXACT_PASS",
+      "series": "A",
+      "source_raw_sha256": "7db5e10dd568c8ec0b1545d870fac8a887dcdb377d24f9cee70b88c32186b073",
+      "step_name": "POST",
+      "strain_is_engineering_tensor": {
+        "LE": true,
+        "PE": true
+      },
+      "thickness_M_SM_relative_L2": 5.522101445197688e-08,
+      "thickness_N_SF_relative_L2": 3.5853334184517536e-08,
+      "time": 1.0089999996125698,
+      "total_w_over_t": 4.018716176350911
+    },
+    {
+      "Delta_mm": 1.0094687938690186,
+      "P_N": 5803.062908172607,
+      "added_w_over_t": 6.508421579996745,
+      "archived_npz_sha256": "31012a9ccca313b47708835918fda499e52309d9129c2a91f9e33e2335b59b97",
+      "boundary": "SSSS",
+      "bt": "200",
+      "case": "BT200_A_SSSS_STEEL",
+      "definitions_file": "DATA_DICTIONARY.md",
+      "element_type": "S4R",
+      "extra_blocks": [
+        {
+          "array": "EXTRA000_DATA",
+          "components": [],
+          "element_labels_array": "EXTRA000_ELEMENT_ID",
+          "field": "AC YIELD",
+          "position": "INTEGRATION_POINT",
+          "section_point_description": "SNEG, (fraction = -1.0)",
+          "section_point_number": 1
+        },
+        {
+          "array": "EXTRA001_DATA",
+          "components": [],
+          "element_labels_array": "EXTRA001_ELEMENT_ID",
+          "field": "AC YIELD",
+          "position": "INTEGRATION_POINT",
+          "section_point_description": "fraction = -0.750000",
+          "section_point_number": 2
+        },
+        {
+          "array": "EXTRA002_DATA",
+          "components": [],
+          "element_labels_array": "EXTRA002_ELEMENT_ID",
+          "field": "AC YIELD",
+          "position": "INTEGRATION_POINT",
+          "section_point_description": "fraction = -0.500000",
+          "section_point_number": 3
+        },
+        {
+          "array": "EXTRA003_DATA",
+          "components": [],
+          "element_labels_array": "EXTRA003_ELEMENT_ID",
+          "field": "AC YIELD",
+          "position": "INTEGRATION_POINT",
+          "section_point_description": "fraction = -0.250000",
+          "section_point_number": 4
+        },
+        {
+          "array": "EXTRA004_DATA",
+          "components": [],
+          "element_labels_array": "EXTRA004_ELEMENT_ID",
+          "field": "AC YIELD",
+          "position": "INTEGRATION_POINT",
+          "section_point_description": "Mid, (fraction = 0.0)",
+          "section_point_number": 5
+        },
+        {
+          "array": "EXTRA005_DATA",
+          "components": [],
+          "element_labels_array": "EXTRA005_ELEMENT_ID",
+          "field": "AC YIELD",
+          "position": "INTEGRATION_POINT",
+          "section_point_description": "fraction = 0.250000",
+          "section_point_number": 6
+        },
+        {
+          "array": "EXTRA006_DATA",
+          "components": [],
+          "element_labels_array": "EXTRA006_ELEMENT_ID",
+          "field": "AC YIELD",
+          "position": "INTEGRATION_POINT",
+          "section_point_description": "fraction = 0.500000",
+          "section_point_number": 7
+        },
+        {
+          "array": "EXTRA007_DATA",
+          "components": [],
+          "element_labels_array": "EXTRA007_ELEMENT_ID",
+          "field": "AC YIELD",
+          "position": "INTEGRATION_POINT",
+          "section_point_description": "fraction = 0.750000",
+          "section_point_number": 8
+        },
+        {
+          "array": "EXTRA008_DATA",
+          "components": [],
+          "element_labels_array": "EXTRA008_ELEMENT_ID",
+          "field": "AC YIELD",
+          "position": "INTEGRATION_POINT",
+          "section_point_description": "SPOS, (fraction = 1.0)",
+          "section_point_number": 9
+        },
+        {
+          "array": "EXTRA009_DATA",
+          "components": [
+            "RM1",
+            "RM2",
+            "RM3"
+          ],
+          "field": "RM",
+          "node_labels_array": "EXTRA009_NODE_ID",
+          "position": "NODAL",
+          "section_point_description": null,
+          "section_point_number": null
+        }
+      ],
+      "fields": {
+        "EXTRA000_DATA": {
+          "dtype": "float32",
+          "shape": [
+            1800,
+            1
+          ]
+        },
+        "EXTRA000_ELEMENT_ID": {
+          "dtype": "int32",
+          "shape": [
+            1800
+          ]
+        },
+        "EXTRA001_DATA": {
+          "dtype": "float32",
+          "shape": [
+            1800,
+            1
+          ]
+        },
+        "EXTRA001_ELEMENT_ID": {
+          "dtype": "int32",
+          "shape": [
+            1800
+          ]
+        },
+        "EXTRA002_DATA": {
+          "dtype": "float32",
+          "shape": [
+            1800,
+            1
+          ]
+        },
+        "EXTRA002_ELEMENT_ID": {
+          "dtype": "int32",
+          "shape": [
+            1800
+          ]
+        },
+        "EXTRA003_DATA": {
+          "dtype": "float32",
+          "shape": [
+            1800,
+            1
+          ]
+        },
+        "EXTRA003_ELEMENT_ID": {
+          "dtype": "int32",
+          "shape": [
+            1800
+          ]
+        },
+        "EXTRA004_DATA": {
+          "dtype": "float32",
+          "shape": [
+            1800,
+            1
+          ]
+        },
+        "EXTRA004_ELEMENT_ID": {
+          "dtype": "int32",
+          "shape": [
+            1800
+          ]
+        },
+        "EXTRA005_DATA": {
+          "dtype": "float32",
+          "shape": [
+            1800,
+            1
+          ]
+        },
+        "EXTRA005_ELEMENT_ID": {
+          "dtype": "int32",
+          "shape": [
+            1800
+          ]
+        },
+        "EXTRA006_DATA": {
+          "dtype": "float32",
+          "shape": [
+            1800,
+            1
+          ]
+        },
+        "EXTRA006_ELEMENT_ID": {
+          "dtype": "int32",
+          "shape": [
+            1800
+          ]
+        },
+        "EXTRA007_DATA": {
+          "dtype": "float32",
+          "shape": [
+            1800,
+            1
+          ]
+        },
+        "EXTRA007_ELEMENT_ID": {
+          "dtype": "int32",
+          "shape": [
+            1800
+          ]
+        },
+        "EXTRA008_DATA": {
+          "dtype": "float32",
+          "shape": [
+            1800,
+            1
+          ]
+        },
+        "EXTRA008_ELEMENT_ID": {
+          "dtype": "int32",
+          "shape": [
+            1800
+          ]
+        },
+        "EXTRA009_DATA": {
+          "dtype": "float32",
+          "shape": [
+            1891,
+            3
+          ]
+        },
+        "EXTRA009_NODE_ID": {
+          "dtype": "int32",
+          "shape": [
+            1891
+          ]
+        },
+        "LE": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            9,
+            4
+          ]
+        },
+        "M_global_integrated": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            3,
+            3
+          ]
+        },
+        "M_global_native": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            3,
+            3
+          ]
+        },
+        "M_local_integrated": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            3
+          ]
+        },
+        "N_global_integrated": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            3,
+            3
+          ]
+        },
+        "N_global_native": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            3,
+            3
+          ]
+        },
+        "N_local_integrated": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            3
+          ]
+        },
+        "PE": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            9,
+            4
+          ]
+        },
+        "PEEQ": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            9,
+            1
+          ]
+        },
+        "Q_global_tangent_N_per_mm": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            3
+          ]
+        },
+        "RF": {
+          "dtype": "float64",
+          "shape": [
+            1891,
+            3
+          ]
+        },
+        "S": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            9,
+            4
+          ]
+        },
+        "SF": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            6
+          ]
+        },
+        "SM": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            3
+          ]
+        },
+        "STH": {
+          "dtype": "float64",
+          "shape": [
+            1800
+          ]
+        },
+        "U": {
+          "dtype": "float64",
+          "shape": [
+            1891,
+            3
+          ]
+        },
+        "UR": {
+          "dtype": "float64",
+          "shape": [
+            1891,
+            3
+          ]
+        },
+        "basis": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            3,
+            3
+          ]
+        },
+        "connectivity": {
+          "dtype": "int32",
+          "shape": [
+            1800,
+            4
+          ]
+        },
+        "current_axial_Pcuts_N": {
+          "dtype": "float64",
+          "shape": [
+            60
+          ]
+        },
+        "current_coordinates_mm": {
+          "dtype": "float64",
+          "shape": [
+            1891,
+            3
+          ]
+        },
+        "current_cut_force_vector_N": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            3
+          ]
+        },
+        "current_cut_length_mm": {
+          "dtype": "float64",
+          "shape": [
+            1800
+          ]
+        },
+        "current_cut_normal": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            3
+          ]
+        },
+        "current_cut_traction_N_per_mm": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            3
+          ]
+        },
+        "current_normal": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            3
+          ]
+        },
+        "element_current_area_mm2": {
+          "dtype": "float64",
+          "shape": [
+            1800
+          ]
+        },
+        "element_id": {
+          "dtype": "int32",
+          "shape": [
+            1800
+          ]
+        },
+        "element_reference_area_mm2": {
+          "dtype": "float64",
+          "shape": [
+            1800
+          ]
+        },
+        "initial_coordinates_mm": {
+          "dtype": "float64",
+          "shape": [
+            1891,
+            3
+          ]
+        },
+        "initial_imperfection_mm": {
+          "dtype": "float64",
+          "shape": [
+            1891
+          ]
+        },
+        "ip_current_midsurface_mm": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            3
+          ]
+        },
+        "ip_id": {
+          "dtype": "int32",
+          "shape": [
+            1800
+          ]
+        },
+        "ip_reference_midsurface_mm": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            3
+          ]
+        },
+        "ip_thickness_current_coordinates_mm": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            9,
+            3
+          ]
+        },
+        "node_BC_mask": {
+          "dtype": "uint8",
+          "shape": [
+            1891,
+            6
+          ]
+        },
+        "node_boundary_flags": {
+          "dtype": "uint8",
+          "shape": [
+            1891
+          ]
+        },
+        "node_id": {
+          "dtype": "int32",
+          "shape": [
+            1891
+          ]
+        },
+        "nominal_thickness_mm": {
+          "dtype": "float64",
+          "shape": []
+        },
+        "section_point_id": {
+          "dtype": "int32",
+          "shape": [
+            9
+          ]
+        },
+        "section_weight_current_mm": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            9
+          ]
+        },
+        "section_weight_reference_mm": {
+          "dtype": "float64",
+          "shape": [
+            9
+          ]
+        },
+        "section_z_current_mm": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            9
+          ]
+        },
+        "section_z_reference_mm": {
+          "dtype": "float64",
+          "shape": [
+            9
+          ]
+        }
+      },
+      "file": "frame_00066.npz",
+      "frame_id": 13,
+      "global_frame": 66,
+      "increment_id": 13,
+      "raw_component_labels": {
+        "LE": [
+          "LE11",
+          "LE22",
+          "LE33",
+          "LE12"
+        ],
+        "PE": [
+          "PE11",
+          "PE22",
+          "PE33",
+          "PE12"
+        ],
+        "PEEQ": [],
+        "S": [
+          "S11",
+          "S22",
+          "S33",
+          "S12"
+        ],
+        "SF": [
+          "SF1",
+          "SF2",
+          "SF6",
+          "SF3",
+          "SF4",
+          "SF5"
+        ],
+        "SM": [
+          "SM2",
+          "SM1",
+          "SM3"
+        ]
+      },
+      "raw_value_roundtrip": "EXACT_PASS",
+      "series": "A",
+      "source_raw_sha256": "67837c9d2b0f38affeaa8302e1df48697866504ab708beca11d52cc15785340e",
+      "step_name": "POST",
+      "strain_is_engineering_tensor": {
+        "LE": true,
+        "PE": true
+      },
+      "thickness_M_SM_relative_L2": 5.402373497446758e-08,
+      "thickness_N_SF_relative_L2": 4.146105645064243e-08,
+      "time": 1.1455624997615814,
+      "total_w_over_t": 6.508421579996745
+    },
+    {
+      "Delta_mm": 1.639468789100647,
+      "P_N": 5133.656099319458,
+      "added_w_over_t": 7.992547353108724,
+      "archived_npz_sha256": "4ad1ecb82d156220059197d5396d8c57eabc6a487ecdff1b0ceefff3e2316a1f",
+      "boundary": "SSSS",
+      "bt": "200",
+      "case": "BT200_A_SSSS_STEEL",
+      "definitions_file": "DATA_DICTIONARY.md",
+      "element_type": "S4R",
+      "extra_blocks": [
+        {
+          "array": "EXTRA000_DATA",
+          "components": [],
+          "element_labels_array": "EXTRA000_ELEMENT_ID",
+          "field": "AC YIELD",
+          "position": "INTEGRATION_POINT",
+          "section_point_description": "SNEG, (fraction = -1.0)",
+          "section_point_number": 1
+        },
+        {
+          "array": "EXTRA001_DATA",
+          "components": [],
+          "element_labels_array": "EXTRA001_ELEMENT_ID",
+          "field": "AC YIELD",
+          "position": "INTEGRATION_POINT",
+          "section_point_description": "fraction = -0.750000",
+          "section_point_number": 2
+        },
+        {
+          "array": "EXTRA002_DATA",
+          "components": [],
+          "element_labels_array": "EXTRA002_ELEMENT_ID",
+          "field": "AC YIELD",
+          "position": "INTEGRATION_POINT",
+          "section_point_description": "fraction = -0.500000",
+          "section_point_number": 3
+        },
+        {
+          "array": "EXTRA003_DATA",
+          "components": [],
+          "element_labels_array": "EXTRA003_ELEMENT_ID",
+          "field": "AC YIELD",
+          "position": "INTEGRATION_POINT",
+          "section_point_description": "fraction = -0.250000",
+          "section_point_number": 4
+        },
+        {
+          "array": "EXTRA004_DATA",
+          "components": [],
+          "element_labels_array": "EXTRA004_ELEMENT_ID",
+          "field": "AC YIELD",
+          "position": "INTEGRATION_POINT",
+          "section_point_description": "Mid, (fraction = 0.0)",
+          "section_point_number": 5
+        },
+        {
+          "array": "EXTRA005_DATA",
+          "components": [],
+          "element_labels_array": "EXTRA005_ELEMENT_ID",
+          "field": "AC YIELD",
+          "position": "INTEGRATION_POINT",
+          "section_point_description": "fraction = 0.250000",
+          "section_point_number": 6
+        },
+        {
+          "array": "EXTRA006_DATA",
+          "components": [],
+          "element_labels_array": "EXTRA006_ELEMENT_ID",
+          "field": "AC YIELD",
+          "position": "INTEGRATION_POINT",
+          "section_point_description": "fraction = 0.500000",
+          "section_point_number": 7
+        },
+        {
+          "array": "EXTRA007_DATA",
+          "components": [],
+          "element_labels_array": "EXTRA007_ELEMENT_ID",
+          "field": "AC YIELD",
+          "position": "INTEGRATION_POINT",
+          "section_point_description": "fraction = 0.750000",
+          "section_point_number": 8
+        },
+        {
+          "array": "EXTRA008_DATA",
+          "components": [],
+          "element_labels_array": "EXTRA008_ELEMENT_ID",
+          "field": "AC YIELD",
+          "position": "INTEGRATION_POINT",
+          "section_point_description": "SPOS, (fraction = 1.0)",
+          "section_point_number": 9
+        },
+        {
+          "array": "EXTRA009_DATA",
+          "components": [
+            "RM1",
+            "RM2",
+            "RM3"
+          ],
+          "field": "RM",
+          "node_labels_array": "EXTRA009_NODE_ID",
+          "position": "NODAL",
+          "section_point_description": null,
+          "section_point_number": null
+        }
+      ],
+      "fields": {
+        "EXTRA000_DATA": {
+          "dtype": "float32",
+          "shape": [
+            1800,
+            1
+          ]
+        },
+        "EXTRA000_ELEMENT_ID": {
+          "dtype": "int32",
+          "shape": [
+            1800
+          ]
+        },
+        "EXTRA001_DATA": {
+          "dtype": "float32",
+          "shape": [
+            1800,
+            1
+          ]
+        },
+        "EXTRA001_ELEMENT_ID": {
+          "dtype": "int32",
+          "shape": [
+            1800
+          ]
+        },
+        "EXTRA002_DATA": {
+          "dtype": "float32",
+          "shape": [
+            1800,
+            1
+          ]
+        },
+        "EXTRA002_ELEMENT_ID": {
+          "dtype": "int32",
+          "shape": [
+            1800
+          ]
+        },
+        "EXTRA003_DATA": {
+          "dtype": "float32",
+          "shape": [
+            1800,
+            1
+          ]
+        },
+        "EXTRA003_ELEMENT_ID": {
+          "dtype": "int32",
+          "shape": [
+            1800
+          ]
+        },
+        "EXTRA004_DATA": {
+          "dtype": "float32",
+          "shape": [
+            1800,
+            1
+          ]
+        },
+        "EXTRA004_ELEMENT_ID": {
+          "dtype": "int32",
+          "shape": [
+            1800
+          ]
+        },
+        "EXTRA005_DATA": {
+          "dtype": "float32",
+          "shape": [
+            1800,
+            1
+          ]
+        },
+        "EXTRA005_ELEMENT_ID": {
+          "dtype": "int32",
+          "shape": [
+            1800
+          ]
+        },
+        "EXTRA006_DATA": {
+          "dtype": "float32",
+          "shape": [
+            1800,
+            1
+          ]
+        },
+        "EXTRA006_ELEMENT_ID": {
+          "dtype": "int32",
+          "shape": [
+            1800
+          ]
+        },
+        "EXTRA007_DATA": {
+          "dtype": "float32",
+          "shape": [
+            1800,
+            1
+          ]
+        },
+        "EXTRA007_ELEMENT_ID": {
+          "dtype": "int32",
+          "shape": [
+            1800
+          ]
+        },
+        "EXTRA008_DATA": {
+          "dtype": "float32",
+          "shape": [
+            1800,
+            1
+          ]
+        },
+        "EXTRA008_ELEMENT_ID": {
+          "dtype": "int32",
+          "shape": [
+            1800
+          ]
+        },
+        "EXTRA009_DATA": {
+          "dtype": "float32",
+          "shape": [
+            1891,
+            3
+          ]
+        },
+        "EXTRA009_NODE_ID": {
+          "dtype": "int32",
+          "shape": [
+            1891
+          ]
+        },
+        "LE": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            9,
+            4
+          ]
+        },
+        "M_global_integrated": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            3,
+            3
+          ]
+        },
+        "M_global_native": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            3,
+            3
+          ]
+        },
+        "M_local_integrated": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            3
+          ]
+        },
+        "N_global_integrated": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            3,
+            3
+          ]
+        },
+        "N_global_native": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            3,
+            3
+          ]
+        },
+        "N_local_integrated": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            3
+          ]
+        },
+        "PE": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            9,
+            4
+          ]
+        },
+        "PEEQ": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            9,
+            1
+          ]
+        },
+        "Q_global_tangent_N_per_mm": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            3
+          ]
+        },
+        "RF": {
+          "dtype": "float64",
+          "shape": [
+            1891,
+            3
+          ]
+        },
+        "S": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            9,
+            4
+          ]
+        },
+        "SF": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            6
+          ]
+        },
+        "SM": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            3
+          ]
+        },
+        "STH": {
+          "dtype": "float64",
+          "shape": [
+            1800
+          ]
+        },
+        "U": {
+          "dtype": "float64",
+          "shape": [
+            1891,
+            3
+          ]
+        },
+        "UR": {
+          "dtype": "float64",
+          "shape": [
+            1891,
+            3
+          ]
+        },
+        "basis": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            3,
+            3
+          ]
+        },
+        "connectivity": {
+          "dtype": "int32",
+          "shape": [
+            1800,
+            4
+          ]
+        },
+        "current_axial_Pcuts_N": {
+          "dtype": "float64",
+          "shape": [
+            60
+          ]
+        },
+        "current_coordinates_mm": {
+          "dtype": "float64",
+          "shape": [
+            1891,
+            3
+          ]
+        },
+        "current_cut_force_vector_N": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            3
+          ]
+        },
+        "current_cut_length_mm": {
+          "dtype": "float64",
+          "shape": [
+            1800
+          ]
+        },
+        "current_cut_normal": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            3
+          ]
+        },
+        "current_cut_traction_N_per_mm": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            3
+          ]
+        },
+        "current_normal": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            3
+          ]
+        },
+        "element_current_area_mm2": {
+          "dtype": "float64",
+          "shape": [
+            1800
+          ]
+        },
+        "element_id": {
+          "dtype": "int32",
+          "shape": [
+            1800
+          ]
+        },
+        "element_reference_area_mm2": {
+          "dtype": "float64",
+          "shape": [
+            1800
+          ]
+        },
+        "initial_coordinates_mm": {
+          "dtype": "float64",
+          "shape": [
+            1891,
+            3
+          ]
+        },
+        "initial_imperfection_mm": {
+          "dtype": "float64",
+          "shape": [
+            1891
+          ]
+        },
+        "ip_current_midsurface_mm": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            3
+          ]
+        },
+        "ip_id": {
+          "dtype": "int32",
+          "shape": [
+            1800
+          ]
+        },
+        "ip_reference_midsurface_mm": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            3
+          ]
+        },
+        "ip_thickness_current_coordinates_mm": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            9,
+            3
+          ]
+        },
+        "node_BC_mask": {
+          "dtype": "uint8",
+          "shape": [
+            1891,
+            6
+          ]
+        },
+        "node_boundary_flags": {
+          "dtype": "uint8",
+          "shape": [
+            1891
+          ]
+        },
+        "node_id": {
+          "dtype": "int32",
+          "shape": [
+            1891
+          ]
+        },
+        "nominal_thickness_mm": {
+          "dtype": "float64",
+          "shape": []
+        },
+        "section_point_id": {
+          "dtype": "int32",
+          "shape": [
+            9
+          ]
+        },
+        "section_weight_current_mm": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            9
+          ]
+        },
+        "section_weight_reference_mm": {
+          "dtype": "float64",
+          "shape": [
+            9
+          ]
+        },
+        "section_z_current_mm": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            9
+          ]
+        },
+        "section_z_reference_mm": {
+          "dtype": "float64",
+          "shape": [
+            9
+          ]
+        }
+      },
+      "file": "frame_00075.npz",
+      "frame_id": 22,
+      "global_frame": 75,
+      "increment_id": 22,
+      "raw_component_labels": {
+        "LE": [
+          "LE11",
+          "LE22",
+          "LE33",
+          "LE12"
+        ],
+        "PE": [
+          "PE11",
+          "PE22",
+          "PE33",
+          "PE12"
+        ],
+        "PEEQ": [],
+        "S": [
+          "S11",
+          "S22",
+          "S33",
+          "S12"
+        ],
+        "SF": [
+          "SF1",
+          "SF2",
+          "SF6",
+          "SF3",
+          "SF4",
+          "SF5"
+        ],
+        "SM": [
+          "SM2",
+          "SM1",
+          "SM3"
+        ]
+      },
+      "raw_value_roundtrip": "EXACT_PASS",
+      "series": "A",
+      "source_raw_sha256": "a1b6bb7fdd930bec5c30556d35f0ef18af4c09150da3b90f7cb3c22e7eb8c052",
+      "step_name": "POST",
+      "strain_is_engineering_tensor": {
+        "LE": true,
+        "PE": true
+      },
+      "thickness_M_SM_relative_L2": 5.493934615720522e-08,
+      "thickness_N_SF_relative_L2": 4.333895319156439e-08,
+      "time": 1.3255625069141388,
+      "total_w_over_t": 7.992547353108724
+    },
+    {
+      "Delta_mm": 5.021500110626221,
+      "P_N": 4514.792747497559,
+      "added_w_over_t": 13.525015513102213,
+      "archived_npz_sha256": "b1f21d4e0e6de7c99f83935c30df0a3287bf2704e2d42a359b8b74b16b48761d",
+      "boundary": "SSSS",
+      "bt": "200",
+      "case": "BT200_A_SSSS_STEEL",
+      "definitions_file": "DATA_DICTIONARY.md",
+      "element_type": "S4R",
+      "extra_blocks": [
+        {
+          "array": "EXTRA000_DATA",
+          "components": [],
+          "element_labels_array": "EXTRA000_ELEMENT_ID",
+          "field": "AC YIELD",
+          "position": "INTEGRATION_POINT",
+          "section_point_description": "SNEG, (fraction = -1.0)",
+          "section_point_number": 1
+        },
+        {
+          "array": "EXTRA001_DATA",
+          "components": [],
+          "element_labels_array": "EXTRA001_ELEMENT_ID",
+          "field": "AC YIELD",
+          "position": "INTEGRATION_POINT",
+          "section_point_description": "fraction = -0.750000",
+          "section_point_number": 2
+        },
+        {
+          "array": "EXTRA002_DATA",
+          "components": [],
+          "element_labels_array": "EXTRA002_ELEMENT_ID",
+          "field": "AC YIELD",
+          "position": "INTEGRATION_POINT",
+          "section_point_description": "fraction = -0.500000",
+          "section_point_number": 3
+        },
+        {
+          "array": "EXTRA003_DATA",
+          "components": [],
+          "element_labels_array": "EXTRA003_ELEMENT_ID",
+          "field": "AC YIELD",
+          "position": "INTEGRATION_POINT",
+          "section_point_description": "fraction = -0.250000",
+          "section_point_number": 4
+        },
+        {
+          "array": "EXTRA004_DATA",
+          "components": [],
+          "element_labels_array": "EXTRA004_ELEMENT_ID",
+          "field": "AC YIELD",
+          "position": "INTEGRATION_POINT",
+          "section_point_description": "Mid, (fraction = 0.0)",
+          "section_point_number": 5
+        },
+        {
+          "array": "EXTRA005_DATA",
+          "components": [],
+          "element_labels_array": "EXTRA005_ELEMENT_ID",
+          "field": "AC YIELD",
+          "position": "INTEGRATION_POINT",
+          "section_point_description": "fraction = 0.250000",
+          "section_point_number": 6
+        },
+        {
+          "array": "EXTRA006_DATA",
+          "components": [],
+          "element_labels_array": "EXTRA006_ELEMENT_ID",
+          "field": "AC YIELD",
+          "position": "INTEGRATION_POINT",
+          "section_point_description": "fraction = 0.500000",
+          "section_point_number": 7
+        },
+        {
+          "array": "EXTRA007_DATA",
+          "components": [],
+          "element_labels_array": "EXTRA007_ELEMENT_ID",
+          "field": "AC YIELD",
+          "position": "INTEGRATION_POINT",
+          "section_point_description": "fraction = 0.750000",
+          "section_point_number": 8
+        },
+        {
+          "array": "EXTRA008_DATA",
+          "components": [],
+          "element_labels_array": "EXTRA008_ELEMENT_ID",
+          "field": "AC YIELD",
+          "position": "INTEGRATION_POINT",
+          "section_point_description": "SPOS, (fraction = 1.0)",
+          "section_point_number": 9
+        },
+        {
+          "array": "EXTRA009_DATA",
+          "components": [
+            "RM1",
+            "RM2",
+            "RM3"
+          ],
+          "field": "RM",
+          "node_labels_array": "EXTRA009_NODE_ID",
+          "position": "NODAL",
+          "section_point_description": null,
+          "section_point_number": null
+        }
+      ],
+      "fields": {
+        "EXTRA000_DATA": {
+          "dtype": "float32",
+          "shape": [
+            1800,
+            1
+          ]
+        },
+        "EXTRA000_ELEMENT_ID": {
+          "dtype": "int32",
+          "shape": [
+            1800
+          ]
+        },
+        "EXTRA001_DATA": {
+          "dtype": "float32",
+          "shape": [
+            1800,
+            1
+          ]
+        },
+        "EXTRA001_ELEMENT_ID": {
+          "dtype": "int32",
+          "shape": [
+            1800
+          ]
+        },
+        "EXTRA002_DATA": {
+          "dtype": "float32",
+          "shape": [
+            1800,
+            1
+          ]
+        },
+        "EXTRA002_ELEMENT_ID": {
+          "dtype": "int32",
+          "shape": [
+            1800
+          ]
+        },
+        "EXTRA003_DATA": {
+          "dtype": "float32",
+          "shape": [
+            1800,
+            1
+          ]
+        },
+        "EXTRA003_ELEMENT_ID": {
+          "dtype": "int32",
+          "shape": [
+            1800
+          ]
+        },
+        "EXTRA004_DATA": {
+          "dtype": "float32",
+          "shape": [
+            1800,
+            1
+          ]
+        },
+        "EXTRA004_ELEMENT_ID": {
+          "dtype": "int32",
+          "shape": [
+            1800
+          ]
+        },
+        "EXTRA005_DATA": {
+          "dtype": "float32",
+          "shape": [
+            1800,
+            1
+          ]
+        },
+        "EXTRA005_ELEMENT_ID": {
+          "dtype": "int32",
+          "shape": [
+            1800
+          ]
+        },
+        "EXTRA006_DATA": {
+          "dtype": "float32",
+          "shape": [
+            1800,
+            1
+          ]
+        },
+        "EXTRA006_ELEMENT_ID": {
+          "dtype": "int32",
+          "shape": [
+            1800
+          ]
+        },
+        "EXTRA007_DATA": {
+          "dtype": "float32",
+          "shape": [
+            1800,
+            1
+          ]
+        },
+        "EXTRA007_ELEMENT_ID": {
+          "dtype": "int32",
+          "shape": [
+            1800
+          ]
+        },
+        "EXTRA008_DATA": {
+          "dtype": "float32",
+          "shape": [
+            1800,
+            1
+          ]
+        },
+        "EXTRA008_ELEMENT_ID": {
+          "dtype": "int32",
+          "shape": [
+            1800
+          ]
+        },
+        "EXTRA009_DATA": {
+          "dtype": "float32",
+          "shape": [
+            1891,
+            3
+          ]
+        },
+        "EXTRA009_NODE_ID": {
+          "dtype": "int32",
+          "shape": [
+            1891
+          ]
+        },
+        "LE": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            9,
+            4
+          ]
+        },
+        "M_global_integrated": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            3,
+            3
+          ]
+        },
+        "M_global_native": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            3,
+            3
+          ]
+        },
+        "M_local_integrated": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            3
+          ]
+        },
+        "N_global_integrated": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            3,
+            3
+          ]
+        },
+        "N_global_native": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            3,
+            3
+          ]
+        },
+        "N_local_integrated": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            3
+          ]
+        },
+        "PE": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            9,
+            4
+          ]
+        },
+        "PEEQ": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            9,
+            1
+          ]
+        },
+        "Q_global_tangent_N_per_mm": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            3
+          ]
+        },
+        "RF": {
+          "dtype": "float64",
+          "shape": [
+            1891,
+            3
+          ]
+        },
+        "S": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            9,
+            4
+          ]
+        },
+        "SF": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            6
+          ]
+        },
+        "SM": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            3
+          ]
+        },
+        "STH": {
+          "dtype": "float64",
+          "shape": [
+            1800
+          ]
+        },
+        "U": {
+          "dtype": "float64",
+          "shape": [
+            1891,
+            3
+          ]
+        },
+        "UR": {
+          "dtype": "float64",
+          "shape": [
+            1891,
+            3
+          ]
+        },
+        "basis": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            3,
+            3
+          ]
+        },
+        "connectivity": {
+          "dtype": "int32",
+          "shape": [
+            1800,
+            4
+          ]
+        },
+        "current_axial_Pcuts_N": {
+          "dtype": "float64",
+          "shape": [
+            60
+          ]
+        },
+        "current_coordinates_mm": {
+          "dtype": "float64",
+          "shape": [
+            1891,
+            3
+          ]
+        },
+        "current_cut_force_vector_N": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            3
+          ]
+        },
+        "current_cut_length_mm": {
+          "dtype": "float64",
+          "shape": [
+            1800
+          ]
+        },
+        "current_cut_normal": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            3
+          ]
+        },
+        "current_cut_traction_N_per_mm": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            3
+          ]
+        },
+        "current_normal": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            3
+          ]
+        },
+        "element_current_area_mm2": {
+          "dtype": "float64",
+          "shape": [
+            1800
+          ]
+        },
+        "element_id": {
+          "dtype": "int32",
+          "shape": [
+            1800
+          ]
+        },
+        "element_reference_area_mm2": {
+          "dtype": "float64",
+          "shape": [
+            1800
+          ]
+        },
+        "initial_coordinates_mm": {
+          "dtype": "float64",
+          "shape": [
+            1891,
+            3
+          ]
+        },
+        "initial_imperfection_mm": {
+          "dtype": "float64",
+          "shape": [
+            1891
+          ]
+        },
+        "ip_current_midsurface_mm": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            3
+          ]
+        },
+        "ip_id": {
+          "dtype": "int32",
+          "shape": [
+            1800
+          ]
+        },
+        "ip_reference_midsurface_mm": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            3
+          ]
+        },
+        "ip_thickness_current_coordinates_mm": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            9,
+            3
+          ]
+        },
+        "node_BC_mask": {
+          "dtype": "uint8",
+          "shape": [
+            1891,
+            6
+          ]
+        },
+        "node_boundary_flags": {
+          "dtype": "uint8",
+          "shape": [
+            1891
+          ]
+        },
+        "node_id": {
+          "dtype": "int32",
+          "shape": [
+            1891
+          ]
+        },
+        "nominal_thickness_mm": {
+          "dtype": "float64",
+          "shape": []
+        },
+        "section_point_id": {
+          "dtype": "int32",
+          "shape": [
+            9
+          ]
+        },
+        "section_weight_current_mm": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            9
+          ]
+        },
+        "section_weight_reference_mm": {
+          "dtype": "float64",
+          "shape": [
+            9
+          ]
+        },
+        "section_z_current_mm": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            9
+          ]
+        },
+        "section_z_reference_mm": {
+          "dtype": "float64",
+          "shape": [
+            9
+          ]
+        }
+      },
+      "file": "frame_00115.npz",
+      "frame_id": 6,
+      "global_frame": 115,
+      "increment_id": 6,
+      "raw_component_labels": {
+        "LE": [
+          "LE11",
+          "LE22",
+          "LE33",
+          "LE12"
+        ],
+        "PE": [
+          "PE11",
+          "PE22",
+          "PE33",
+          "PE12"
+        ],
+        "PEEQ": [],
+        "S": [
+          "S11",
+          "S22",
+          "S33",
+          "S12"
+        ],
+        "SF": [
+          "SF1",
+          "SF2",
+          "SF6",
+          "SF3",
+          "SF4",
+          "SF5"
+        ],
+        "SM": [
+          "SM2",
+          "SM1",
+          "SM3"
+        ]
+      },
+      "raw_value_roundtrip": "EXACT_PASS",
+      "series": "A",
+      "source_raw_sha256": "e9db48ae2fc64e2c3c3ec509eb1efe5f7fd99e071e4105bf9ef1e374adef0114",
+      "step_name": "LARGE",
+      "strain_is_engineering_tensor": {
+        "LE": true,
+        "PE": true
+      },
+      "thickness_M_SM_relative_L2": 5.60522492195075e-08,
+      "thickness_N_SF_relative_L2": 3.878151323387968e-08,
+      "time": 2.0283749997615814,
+      "total_w_over_t": 13.525015513102213
+    },
+    {
+      "Delta_mm": 14.136667251586914,
+      "P_N": 3887.8383226394653,
+      "added_w_over_t": 23.00317128499349,
+      "archived_npz_sha256": "ff841ff4c2437e2682ca4c95e9ab61a53c4755a50e5c4eecb7a01027aeb7cd40",
+      "boundary": "SSSS",
+      "bt": "200",
+      "case": "BT200_A_SSSS_STEEL",
+      "definitions_file": "DATA_DICTIONARY.md",
+      "element_type": "S4R",
+      "extra_blocks": [
+        {
+          "array": "EXTRA000_DATA",
+          "components": [],
+          "element_labels_array": "EXTRA000_ELEMENT_ID",
+          "field": "AC YIELD",
+          "position": "INTEGRATION_POINT",
+          "section_point_description": "SNEG, (fraction = -1.0)",
+          "section_point_number": 1
+        },
+        {
+          "array": "EXTRA001_DATA",
+          "components": [],
+          "element_labels_array": "EXTRA001_ELEMENT_ID",
+          "field": "AC YIELD",
+          "position": "INTEGRATION_POINT",
+          "section_point_description": "fraction = -0.750000",
+          "section_point_number": 2
+        },
+        {
+          "array": "EXTRA002_DATA",
+          "components": [],
+          "element_labels_array": "EXTRA002_ELEMENT_ID",
+          "field": "AC YIELD",
+          "position": "INTEGRATION_POINT",
+          "section_point_description": "fraction = -0.500000",
+          "section_point_number": 3
+        },
+        {
+          "array": "EXTRA003_DATA",
+          "components": [],
+          "element_labels_array": "EXTRA003_ELEMENT_ID",
+          "field": "AC YIELD",
+          "position": "INTEGRATION_POINT",
+          "section_point_description": "fraction = -0.250000",
+          "section_point_number": 4
+        },
+        {
+          "array": "EXTRA004_DATA",
+          "components": [],
+          "element_labels_array": "EXTRA004_ELEMENT_ID",
+          "field": "AC YIELD",
+          "position": "INTEGRATION_POINT",
+          "section_point_description": "Mid, (fraction = 0.0)",
+          "section_point_number": 5
+        },
+        {
+          "array": "EXTRA005_DATA",
+          "components": [],
+          "element_labels_array": "EXTRA005_ELEMENT_ID",
+          "field": "AC YIELD",
+          "position": "INTEGRATION_POINT",
+          "section_point_description": "fraction = 0.250000",
+          "section_point_number": 6
+        },
+        {
+          "array": "EXTRA006_DATA",
+          "components": [],
+          "element_labels_array": "EXTRA006_ELEMENT_ID",
+          "field": "AC YIELD",
+          "position": "INTEGRATION_POINT",
+          "section_point_description": "fraction = 0.500000",
+          "section_point_number": 7
+        },
+        {
+          "array": "EXTRA007_DATA",
+          "components": [],
+          "element_labels_array": "EXTRA007_ELEMENT_ID",
+          "field": "AC YIELD",
+          "position": "INTEGRATION_POINT",
+          "section_point_description": "fraction = 0.750000",
+          "section_point_number": 8
+        },
+        {
+          "array": "EXTRA008_DATA",
+          "components": [],
+          "element_labels_array": "EXTRA008_ELEMENT_ID",
+          "field": "AC YIELD",
+          "position": "INTEGRATION_POINT",
+          "section_point_description": "SPOS, (fraction = 1.0)",
+          "section_point_number": 9
+        },
+        {
+          "array": "EXTRA009_DATA",
+          "components": [
+            "RM1",
+            "RM2",
+            "RM3"
+          ],
+          "field": "RM",
+          "node_labels_array": "EXTRA009_NODE_ID",
+          "position": "NODAL",
+          "section_point_description": null,
+          "section_point_number": null
+        }
+      ],
+      "fields": {
+        "EXTRA000_DATA": {
+          "dtype": "float32",
+          "shape": [
+            1800,
+            1
+          ]
+        },
+        "EXTRA000_ELEMENT_ID": {
+          "dtype": "int32",
+          "shape": [
+            1800
+          ]
+        },
+        "EXTRA001_DATA": {
+          "dtype": "float32",
+          "shape": [
+            1800,
+            1
+          ]
+        },
+        "EXTRA001_ELEMENT_ID": {
+          "dtype": "int32",
+          "shape": [
+            1800
+          ]
+        },
+        "EXTRA002_DATA": {
+          "dtype": "float32",
+          "shape": [
+            1800,
+            1
+          ]
+        },
+        "EXTRA002_ELEMENT_ID": {
+          "dtype": "int32",
+          "shape": [
+            1800
+          ]
+        },
+        "EXTRA003_DATA": {
+          "dtype": "float32",
+          "shape": [
+            1800,
+            1
+          ]
+        },
+        "EXTRA003_ELEMENT_ID": {
+          "dtype": "int32",
+          "shape": [
+            1800
+          ]
+        },
+        "EXTRA004_DATA": {
+          "dtype": "float32",
+          "shape": [
+            1800,
+            1
+          ]
+        },
+        "EXTRA004_ELEMENT_ID": {
+          "dtype": "int32",
+          "shape": [
+            1800
+          ]
+        },
+        "EXTRA005_DATA": {
+          "dtype": "float32",
+          "shape": [
+            1800,
+            1
+          ]
+        },
+        "EXTRA005_ELEMENT_ID": {
+          "dtype": "int32",
+          "shape": [
+            1800
+          ]
+        },
+        "EXTRA006_DATA": {
+          "dtype": "float32",
+          "shape": [
+            1800,
+            1
+          ]
+        },
+        "EXTRA006_ELEMENT_ID": {
+          "dtype": "int32",
+          "shape": [
+            1800
+          ]
+        },
+        "EXTRA007_DATA": {
+          "dtype": "float32",
+          "shape": [
+            1800,
+            1
+          ]
+        },
+        "EXTRA007_ELEMENT_ID": {
+          "dtype": "int32",
+          "shape": [
+            1800
+          ]
+        },
+        "EXTRA008_DATA": {
+          "dtype": "float32",
+          "shape": [
+            1800,
+            1
+          ]
+        },
+        "EXTRA008_ELEMENT_ID": {
+          "dtype": "int32",
+          "shape": [
+            1800
+          ]
+        },
+        "EXTRA009_DATA": {
+          "dtype": "float32",
+          "shape": [
+            1891,
+            3
+          ]
+        },
+        "EXTRA009_NODE_ID": {
+          "dtype": "int32",
+          "shape": [
+            1891
+          ]
+        },
+        "LE": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            9,
+            4
+          ]
+        },
+        "M_global_integrated": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            3,
+            3
+          ]
+        },
+        "M_global_native": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            3,
+            3
+          ]
+        },
+        "M_local_integrated": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            3
+          ]
+        },
+        "N_global_integrated": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            3,
+            3
+          ]
+        },
+        "N_global_native": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            3,
+            3
+          ]
+        },
+        "N_local_integrated": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            3
+          ]
+        },
+        "PE": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            9,
+            4
+          ]
+        },
+        "PEEQ": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            9,
+            1
+          ]
+        },
+        "Q_global_tangent_N_per_mm": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            3
+          ]
+        },
+        "RF": {
+          "dtype": "float64",
+          "shape": [
+            1891,
+            3
+          ]
+        },
+        "S": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            9,
+            4
+          ]
+        },
+        "SF": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            6
+          ]
+        },
+        "SM": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            3
+          ]
+        },
+        "STH": {
+          "dtype": "float64",
+          "shape": [
+            1800
+          ]
+        },
+        "U": {
+          "dtype": "float64",
+          "shape": [
+            1891,
+            3
+          ]
+        },
+        "UR": {
+          "dtype": "float64",
+          "shape": [
+            1891,
+            3
+          ]
+        },
+        "basis": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            3,
+            3
+          ]
+        },
+        "connectivity": {
+          "dtype": "int32",
+          "shape": [
+            1800,
+            4
+          ]
+        },
+        "current_axial_Pcuts_N": {
+          "dtype": "float64",
+          "shape": [
+            60
+          ]
+        },
+        "current_coordinates_mm": {
+          "dtype": "float64",
+          "shape": [
+            1891,
+            3
+          ]
+        },
+        "current_cut_force_vector_N": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            3
+          ]
+        },
+        "current_cut_length_mm": {
+          "dtype": "float64",
+          "shape": [
+            1800
+          ]
+        },
+        "current_cut_normal": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            3
+          ]
+        },
+        "current_cut_traction_N_per_mm": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            3
+          ]
+        },
+        "current_normal": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            3
+          ]
+        },
+        "element_current_area_mm2": {
+          "dtype": "float64",
+          "shape": [
+            1800
+          ]
+        },
+        "element_id": {
+          "dtype": "int32",
+          "shape": [
+            1800
+          ]
+        },
+        "element_reference_area_mm2": {
+          "dtype": "float64",
+          "shape": [
+            1800
+          ]
+        },
+        "initial_coordinates_mm": {
+          "dtype": "float64",
+          "shape": [
+            1891,
+            3
+          ]
+        },
+        "initial_imperfection_mm": {
+          "dtype": "float64",
+          "shape": [
+            1891
+          ]
+        },
+        "ip_current_midsurface_mm": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            3
+          ]
+        },
+        "ip_id": {
+          "dtype": "int32",
+          "shape": [
+            1800
+          ]
+        },
+        "ip_reference_midsurface_mm": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            3
+          ]
+        },
+        "ip_thickness_current_coordinates_mm": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            9,
+            3
+          ]
+        },
+        "node_BC_mask": {
+          "dtype": "uint8",
+          "shape": [
+            1891,
+            6
+          ]
+        },
+        "node_boundary_flags": {
+          "dtype": "uint8",
+          "shape": [
+            1891
+          ]
+        },
+        "node_id": {
+          "dtype": "int32",
+          "shape": [
+            1891
+          ]
+        },
+        "nominal_thickness_mm": {
+          "dtype": "float64",
+          "shape": []
+        },
+        "section_point_id": {
+          "dtype": "int32",
+          "shape": [
+            9
+          ]
+        },
+        "section_weight_current_mm": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            9
+          ]
+        },
+        "section_weight_reference_mm": {
+          "dtype": "float64",
+          "shape": [
+            9
+          ]
+        },
+        "section_z_current_mm": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            9
+          ]
+        },
+        "section_z_reference_mm": {
+          "dtype": "float64",
+          "shape": [
+            9
+          ]
+        }
+      },
+      "file": "frame_00149.npz",
+      "frame_id": 40,
+      "global_frame": 149,
+      "increment_id": 40,
+      "raw_component_labels": {
+        "LE": [
+          "LE11",
+          "LE22",
+          "LE33",
+          "LE12"
+        ],
+        "PE": [
+          "PE11",
+          "PE22",
+          "PE33",
+          "PE12"
+        ],
+        "PEEQ": [],
+        "S": [
+          "S11",
+          "S22",
+          "S33",
+          "S12"
+        ],
+        "SF": [
+          "SF1",
+          "SF2",
+          "SF6",
+          "SF3",
+          "SF4",
+          "SF5"
+        ],
+        "SM": [
+          "SM2",
+          "SM1",
+          "SM3"
+        ]
+      },
+      "raw_value_roundtrip": "EXACT_PASS",
+      "series": "A",
+      "source_raw_sha256": "12b774d52466ce11393df70013e18ec6107eba258ed5acba5cff50e7e97d7e36",
+      "step_name": "LARGE",
+      "strain_is_engineering_tensor": {
+        "LE": true,
+        "PE": true
+      },
+      "thickness_M_SM_relative_L2": 5.2470354838637904e-08,
+      "thickness_N_SF_relative_L2": 3.726342680130575e-08,
+      "time": 2.281574100255966,
+      "total_w_over_t": 23.00317128499349
+    },
+    {
+      "Delta_mm": 20.065763473510742,
+      "P_N": 2680.205089569092,
+      "added_w_over_t": 30.35675303141276,
+      "archived_npz_sha256": "43c991f1eb762f13cefdb7be836893c7d91bc1858630f24974f27dfb8254e682",
+      "boundary": "SSSS",
+      "bt": "200",
+      "case": "BT200_A_SSSS_STEEL",
+      "definitions_file": "DATA_DICTIONARY.md",
+      "element_type": "S4R",
+      "extra_blocks": [
+        {
+          "array": "EXTRA000_DATA",
+          "components": [],
+          "element_labels_array": "EXTRA000_ELEMENT_ID",
+          "field": "AC YIELD",
+          "position": "INTEGRATION_POINT",
+          "section_point_description": "SNEG, (fraction = -1.0)",
+          "section_point_number": 1
+        },
+        {
+          "array": "EXTRA001_DATA",
+          "components": [],
+          "element_labels_array": "EXTRA001_ELEMENT_ID",
+          "field": "AC YIELD",
+          "position": "INTEGRATION_POINT",
+          "section_point_description": "fraction = -0.750000",
+          "section_point_number": 2
+        },
+        {
+          "array": "EXTRA002_DATA",
+          "components": [],
+          "element_labels_array": "EXTRA002_ELEMENT_ID",
+          "field": "AC YIELD",
+          "position": "INTEGRATION_POINT",
+          "section_point_description": "fraction = -0.500000",
+          "section_point_number": 3
+        },
+        {
+          "array": "EXTRA003_DATA",
+          "components": [],
+          "element_labels_array": "EXTRA003_ELEMENT_ID",
+          "field": "AC YIELD",
+          "position": "INTEGRATION_POINT",
+          "section_point_description": "fraction = -0.250000",
+          "section_point_number": 4
+        },
+        {
+          "array": "EXTRA004_DATA",
+          "components": [],
+          "element_labels_array": "EXTRA004_ELEMENT_ID",
+          "field": "AC YIELD",
+          "position": "INTEGRATION_POINT",
+          "section_point_description": "Mid, (fraction = 0.0)",
+          "section_point_number": 5
+        },
+        {
+          "array": "EXTRA005_DATA",
+          "components": [],
+          "element_labels_array": "EXTRA005_ELEMENT_ID",
+          "field": "AC YIELD",
+          "position": "INTEGRATION_POINT",
+          "section_point_description": "fraction = 0.250000",
+          "section_point_number": 6
+        },
+        {
+          "array": "EXTRA006_DATA",
+          "components": [],
+          "element_labels_array": "EXTRA006_ELEMENT_ID",
+          "field": "AC YIELD",
+          "position": "INTEGRATION_POINT",
+          "section_point_description": "fraction = 0.500000",
+          "section_point_number": 7
+        },
+        {
+          "array": "EXTRA007_DATA",
+          "components": [],
+          "element_labels_array": "EXTRA007_ELEMENT_ID",
+          "field": "AC YIELD",
+          "position": "INTEGRATION_POINT",
+          "section_point_description": "fraction = 0.750000",
+          "section_point_number": 8
+        },
+        {
+          "array": "EXTRA008_DATA",
+          "components": [],
+          "element_labels_array": "EXTRA008_ELEMENT_ID",
+          "field": "AC YIELD",
+          "position": "INTEGRATION_POINT",
+          "section_point_description": "SPOS, (fraction = 1.0)",
+          "section_point_number": 9
+        },
+        {
+          "array": "EXTRA009_DATA",
+          "components": [
+            "RM1",
+            "RM2",
+            "RM3"
+          ],
+          "field": "RM",
+          "node_labels_array": "EXTRA009_NODE_ID",
+          "position": "NODAL",
+          "section_point_description": null,
+          "section_point_number": null
+        }
+      ],
+      "fields": {
+        "EXTRA000_DATA": {
+          "dtype": "float32",
+          "shape": [
+            1800,
+            1
+          ]
+        },
+        "EXTRA000_ELEMENT_ID": {
+          "dtype": "int32",
+          "shape": [
+            1800
+          ]
+        },
+        "EXTRA001_DATA": {
+          "dtype": "float32",
+          "shape": [
+            1800,
+            1
+          ]
+        },
+        "EXTRA001_ELEMENT_ID": {
+          "dtype": "int32",
+          "shape": [
+            1800
+          ]
+        },
+        "EXTRA002_DATA": {
+          "dtype": "float32",
+          "shape": [
+            1800,
+            1
+          ]
+        },
+        "EXTRA002_ELEMENT_ID": {
+          "dtype": "int32",
+          "shape": [
+            1800
+          ]
+        },
+        "EXTRA003_DATA": {
+          "dtype": "float32",
+          "shape": [
+            1800,
+            1
+          ]
+        },
+        "EXTRA003_ELEMENT_ID": {
+          "dtype": "int32",
+          "shape": [
+            1800
+          ]
+        },
+        "EXTRA004_DATA": {
+          "dtype": "float32",
+          "shape": [
+            1800,
+            1
+          ]
+        },
+        "EXTRA004_ELEMENT_ID": {
+          "dtype": "int32",
+          "shape": [
+            1800
+          ]
+        },
+        "EXTRA005_DATA": {
+          "dtype": "float32",
+          "shape": [
+            1800,
+            1
+          ]
+        },
+        "EXTRA005_ELEMENT_ID": {
+          "dtype": "int32",
+          "shape": [
+            1800
+          ]
+        },
+        "EXTRA006_DATA": {
+          "dtype": "float32",
+          "shape": [
+            1800,
+            1
+          ]
+        },
+        "EXTRA006_ELEMENT_ID": {
+          "dtype": "int32",
+          "shape": [
+            1800
+          ]
+        },
+        "EXTRA007_DATA": {
+          "dtype": "float32",
+          "shape": [
+            1800,
+            1
+          ]
+        },
+        "EXTRA007_ELEMENT_ID": {
+          "dtype": "int32",
+          "shape": [
+            1800
+          ]
+        },
+        "EXTRA008_DATA": {
+          "dtype": "float32",
+          "shape": [
+            1800,
+            1
+          ]
+        },
+        "EXTRA008_ELEMENT_ID": {
+          "dtype": "int32",
+          "shape": [
+            1800
+          ]
+        },
+        "EXTRA009_DATA": {
+          "dtype": "float32",
+          "shape": [
+            1891,
+            3
+          ]
+        },
+        "EXTRA009_NODE_ID": {
+          "dtype": "int32",
+          "shape": [
+            1891
+          ]
+        },
+        "LE": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            9,
+            4
+          ]
+        },
+        "M_global_integrated": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            3,
+            3
+          ]
+        },
+        "M_global_native": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            3,
+            3
+          ]
+        },
+        "M_local_integrated": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            3
+          ]
+        },
+        "N_global_integrated": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            3,
+            3
+          ]
+        },
+        "N_global_native": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            3,
+            3
+          ]
+        },
+        "N_local_integrated": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            3
+          ]
+        },
+        "PE": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            9,
+            4
+          ]
+        },
+        "PEEQ": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            9,
+            1
+          ]
+        },
+        "Q_global_tangent_N_per_mm": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            3
+          ]
+        },
+        "RF": {
+          "dtype": "float64",
+          "shape": [
+            1891,
+            3
+          ]
+        },
+        "S": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            9,
+            4
+          ]
+        },
+        "SF": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            6
+          ]
+        },
+        "SM": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            3
+          ]
+        },
+        "STH": {
+          "dtype": "float64",
+          "shape": [
+            1800
+          ]
+        },
+        "U": {
+          "dtype": "float64",
+          "shape": [
+            1891,
+            3
+          ]
+        },
+        "UR": {
+          "dtype": "float64",
+          "shape": [
+            1891,
+            3
+          ]
+        },
+        "basis": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            3,
+            3
+          ]
+        },
+        "connectivity": {
+          "dtype": "int32",
+          "shape": [
+            1800,
+            4
+          ]
+        },
+        "current_axial_Pcuts_N": {
+          "dtype": "float64",
+          "shape": [
+            60
+          ]
+        },
+        "current_coordinates_mm": {
+          "dtype": "float64",
+          "shape": [
+            1891,
+            3
+          ]
+        },
+        "current_cut_force_vector_N": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            3
+          ]
+        },
+        "current_cut_length_mm": {
+          "dtype": "float64",
+          "shape": [
+            1800
+          ]
+        },
+        "current_cut_normal": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            3
+          ]
+        },
+        "current_cut_traction_N_per_mm": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            3
+          ]
+        },
+        "current_normal": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            3
+          ]
+        },
+        "element_current_area_mm2": {
+          "dtype": "float64",
+          "shape": [
+            1800
+          ]
+        },
+        "element_id": {
+          "dtype": "int32",
+          "shape": [
+            1800
+          ]
+        },
+        "element_reference_area_mm2": {
+          "dtype": "float64",
+          "shape": [
+            1800
+          ]
+        },
+        "initial_coordinates_mm": {
+          "dtype": "float64",
+          "shape": [
+            1891,
+            3
+          ]
+        },
+        "initial_imperfection_mm": {
+          "dtype": "float64",
+          "shape": [
+            1891
+          ]
+        },
+        "ip_current_midsurface_mm": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            3
+          ]
+        },
+        "ip_id": {
+          "dtype": "int32",
+          "shape": [
+            1800
+          ]
+        },
+        "ip_reference_midsurface_mm": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            3
+          ]
+        },
+        "ip_thickness_current_coordinates_mm": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            9,
+            3
+          ]
+        },
+        "node_BC_mask": {
+          "dtype": "uint8",
+          "shape": [
+            1891,
+            6
+          ]
+        },
+        "node_boundary_flags": {
+          "dtype": "uint8",
+          "shape": [
+            1891
+          ]
+        },
+        "node_id": {
+          "dtype": "int32",
+          "shape": [
+            1891
+          ]
+        },
+        "nominal_thickness_mm": {
+          "dtype": "float64",
+          "shape": []
+        },
+        "section_point_id": {
+          "dtype": "int32",
+          "shape": [
+            9
+          ]
+        },
+        "section_weight_current_mm": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            9
+          ]
+        },
+        "section_weight_reference_mm": {
+          "dtype": "float64",
+          "shape": [
+            9
+          ]
+        },
+        "section_z_current_mm": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            9
+          ]
+        },
+        "section_z_reference_mm": {
+          "dtype": "float64",
+          "shape": [
+            9
+          ]
+        }
+      },
+      "file": "frame_00167.npz",
+      "frame_id": 58,
+      "global_frame": 167,
+      "increment_id": 58,
+      "raw_component_labels": {
+        "LE": [
+          "LE11",
+          "LE22",
+          "LE33",
+          "LE12"
+        ],
+        "PE": [
+          "PE11",
+          "PE22",
+          "PE33",
+          "PE12"
+        ],
+        "PEEQ": [],
+        "S": [
+          "S11",
+          "S22",
+          "S33",
+          "S12"
+        ],
+        "SF": [
+          "SF1",
+          "SF2",
+          "SF6",
+          "SF3",
+          "SF4",
+          "SF5"
+        ],
+        "SM": [
+          "SM2",
+          "SM1",
+          "SM3"
+        ]
+      },
+      "raw_value_roundtrip": "EXACT_PASS",
+      "series": "A",
+      "source_raw_sha256": "3fe81a4452efdacbb27d3d3e8d7451bbe83b9dcfff1cc02799da2719774b7a5f",
+      "step_name": "LARGE",
+      "strain_is_engineering_tensor": {
+        "LE": true,
+        "PE": true
+      },
+      "thickness_M_SM_relative_L2": 5.4835632710582554e-08,
+      "thickness_N_SF_relative_L2": 4.020986514296459e-08,
+      "time": 2.4462712109088898,
+      "total_w_over_t": 30.35675303141276
+    },
+    {
+      "Delta_mm": 40.0,
+      "P_N": 2238.964412689209,
+      "added_w_over_t": 43.35014343261719,
+      "archived_npz_sha256": "52a8d3b8f09207caf121e884c6468af70055191b04924db36e53f7ec2cb7283d",
+      "boundary": "SSSS",
+      "bt": "200",
+      "case": "BT200_A_SSSS_STEEL",
+      "definitions_file": "DATA_DICTIONARY.md",
+      "element_type": "S4R",
+      "extra_blocks": [
+        {
+          "array": "EXTRA000_DATA",
+          "components": [],
+          "element_labels_array": "EXTRA000_ELEMENT_ID",
+          "field": "AC YIELD",
+          "position": "INTEGRATION_POINT",
+          "section_point_description": "SNEG, (fraction = -1.0)",
+          "section_point_number": 1
+        },
+        {
+          "array": "EXTRA001_DATA",
+          "components": [],
+          "element_labels_array": "EXTRA001_ELEMENT_ID",
+          "field": "AC YIELD",
+          "position": "INTEGRATION_POINT",
+          "section_point_description": "fraction = -0.750000",
+          "section_point_number": 2
+        },
+        {
+          "array": "EXTRA002_DATA",
+          "components": [],
+          "element_labels_array": "EXTRA002_ELEMENT_ID",
+          "field": "AC YIELD",
+          "position": "INTEGRATION_POINT",
+          "section_point_description": "fraction = -0.500000",
+          "section_point_number": 3
+        },
+        {
+          "array": "EXTRA003_DATA",
+          "components": [],
+          "element_labels_array": "EXTRA003_ELEMENT_ID",
+          "field": "AC YIELD",
+          "position": "INTEGRATION_POINT",
+          "section_point_description": "fraction = -0.250000",
+          "section_point_number": 4
+        },
+        {
+          "array": "EXTRA004_DATA",
+          "components": [],
+          "element_labels_array": "EXTRA004_ELEMENT_ID",
+          "field": "AC YIELD",
+          "position": "INTEGRATION_POINT",
+          "section_point_description": "Mid, (fraction = 0.0)",
+          "section_point_number": 5
+        },
+        {
+          "array": "EXTRA005_DATA",
+          "components": [],
+          "element_labels_array": "EXTRA005_ELEMENT_ID",
+          "field": "AC YIELD",
+          "position": "INTEGRATION_POINT",
+          "section_point_description": "fraction = 0.250000",
+          "section_point_number": 6
+        },
+        {
+          "array": "EXTRA006_DATA",
+          "components": [],
+          "element_labels_array": "EXTRA006_ELEMENT_ID",
+          "field": "AC YIELD",
+          "position": "INTEGRATION_POINT",
+          "section_point_description": "fraction = 0.500000",
+          "section_point_number": 7
+        },
+        {
+          "array": "EXTRA007_DATA",
+          "components": [],
+          "element_labels_array": "EXTRA007_ELEMENT_ID",
+          "field": "AC YIELD",
+          "position": "INTEGRATION_POINT",
+          "section_point_description": "fraction = 0.750000",
+          "section_point_number": 8
+        },
+        {
+          "array": "EXTRA008_DATA",
+          "components": [],
+          "element_labels_array": "EXTRA008_ELEMENT_ID",
+          "field": "AC YIELD",
+          "position": "INTEGRATION_POINT",
+          "section_point_description": "SPOS, (fraction = 1.0)",
+          "section_point_number": 9
+        },
+        {
+          "array": "EXTRA009_DATA",
+          "components": [
+            "RM1",
+            "RM2",
+            "RM3"
+          ],
+          "field": "RM",
+          "node_labels_array": "EXTRA009_NODE_ID",
+          "position": "NODAL",
+          "section_point_description": null,
+          "section_point_number": null
+        }
+      ],
+      "fields": {
+        "EXTRA000_DATA": {
+          "dtype": "float32",
+          "shape": [
+            1800,
+            1
+          ]
+        },
+        "EXTRA000_ELEMENT_ID": {
+          "dtype": "int32",
+          "shape": [
+            1800
+          ]
+        },
+        "EXTRA001_DATA": {
+          "dtype": "float32",
+          "shape": [
+            1800,
+            1
+          ]
+        },
+        "EXTRA001_ELEMENT_ID": {
+          "dtype": "int32",
+          "shape": [
+            1800
+          ]
+        },
+        "EXTRA002_DATA": {
+          "dtype": "float32",
+          "shape": [
+            1800,
+            1
+          ]
+        },
+        "EXTRA002_ELEMENT_ID": {
+          "dtype": "int32",
+          "shape": [
+            1800
+          ]
+        },
+        "EXTRA003_DATA": {
+          "dtype": "float32",
+          "shape": [
+            1800,
+            1
+          ]
+        },
+        "EXTRA003_ELEMENT_ID": {
+          "dtype": "int32",
+          "shape": [
+            1800
+          ]
+        },
+        "EXTRA004_DATA": {
+          "dtype": "float32",
+          "shape": [
+            1800,
+            1
+          ]
+        },
+        "EXTRA004_ELEMENT_ID": {
+          "dtype": "int32",
+          "shape": [
+            1800
+          ]
+        },
+        "EXTRA005_DATA": {
+          "dtype": "float32",
+          "shape": [
+            1800,
+            1
+          ]
+        },
+        "EXTRA005_ELEMENT_ID": {
+          "dtype": "int32",
+          "shape": [
+            1800
+          ]
+        },
+        "EXTRA006_DATA": {
+          "dtype": "float32",
+          "shape": [
+            1800,
+            1
+          ]
+        },
+        "EXTRA006_ELEMENT_ID": {
+          "dtype": "int32",
+          "shape": [
+            1800
+          ]
+        },
+        "EXTRA007_DATA": {
+          "dtype": "float32",
+          "shape": [
+            1800,
+            1
+          ]
+        },
+        "EXTRA007_ELEMENT_ID": {
+          "dtype": "int32",
+          "shape": [
+            1800
+          ]
+        },
+        "EXTRA008_DATA": {
+          "dtype": "float32",
+          "shape": [
+            1800,
+            1
+          ]
+        },
+        "EXTRA008_ELEMENT_ID": {
+          "dtype": "int32",
+          "shape": [
+            1800
+          ]
+        },
+        "EXTRA009_DATA": {
+          "dtype": "float32",
+          "shape": [
+            1891,
+            3
+          ]
+        },
+        "EXTRA009_NODE_ID": {
+          "dtype": "int32",
+          "shape": [
+            1891
+          ]
+        },
+        "LE": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            9,
+            4
+          ]
+        },
+        "M_global_integrated": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            3,
+            3
+          ]
+        },
+        "M_global_native": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            3,
+            3
+          ]
+        },
+        "M_local_integrated": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            3
+          ]
+        },
+        "N_global_integrated": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            3,
+            3
+          ]
+        },
+        "N_global_native": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            3,
+            3
+          ]
+        },
+        "N_local_integrated": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            3
+          ]
+        },
+        "PE": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            9,
+            4
+          ]
+        },
+        "PEEQ": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            9,
+            1
+          ]
+        },
+        "Q_global_tangent_N_per_mm": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            3
+          ]
+        },
+        "RF": {
+          "dtype": "float64",
+          "shape": [
+            1891,
+            3
+          ]
+        },
+        "S": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            9,
+            4
+          ]
+        },
+        "SF": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            6
+          ]
+        },
+        "SM": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            3
+          ]
+        },
+        "STH": {
+          "dtype": "float64",
+          "shape": [
+            1800
+          ]
+        },
+        "U": {
+          "dtype": "float64",
+          "shape": [
+            1891,
+            3
+          ]
+        },
+        "UR": {
+          "dtype": "float64",
+          "shape": [
+            1891,
+            3
+          ]
+        },
+        "basis": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            3,
+            3
+          ]
+        },
+        "connectivity": {
+          "dtype": "int32",
+          "shape": [
+            1800,
+            4
+          ]
+        },
+        "current_axial_Pcuts_N": {
+          "dtype": "float64",
+          "shape": [
+            60
+          ]
+        },
+        "current_coordinates_mm": {
+          "dtype": "float64",
+          "shape": [
+            1891,
+            3
+          ]
+        },
+        "current_cut_force_vector_N": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            3
+          ]
+        },
+        "current_cut_length_mm": {
+          "dtype": "float64",
+          "shape": [
+            1800
+          ]
+        },
+        "current_cut_normal": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            3
+          ]
+        },
+        "current_cut_traction_N_per_mm": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            3
+          ]
+        },
+        "current_normal": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            3
+          ]
+        },
+        "element_current_area_mm2": {
+          "dtype": "float64",
+          "shape": [
+            1800
+          ]
+        },
+        "element_id": {
+          "dtype": "int32",
+          "shape": [
+            1800
+          ]
+        },
+        "element_reference_area_mm2": {
+          "dtype": "float64",
+          "shape": [
+            1800
+          ]
+        },
+        "initial_coordinates_mm": {
+          "dtype": "float64",
+          "shape": [
+            1891,
+            3
+          ]
+        },
+        "initial_imperfection_mm": {
+          "dtype": "float64",
+          "shape": [
+            1891
+          ]
+        },
+        "ip_current_midsurface_mm": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            3
+          ]
+        },
+        "ip_id": {
+          "dtype": "int32",
+          "shape": [
+            1800
+          ]
+        },
+        "ip_reference_midsurface_mm": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            3
+          ]
+        },
+        "ip_thickness_current_coordinates_mm": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            9,
+            3
+          ]
+        },
+        "node_BC_mask": {
+          "dtype": "uint8",
+          "shape": [
+            1891,
+            6
+          ]
+        },
+        "node_boundary_flags": {
+          "dtype": "uint8",
+          "shape": [
+            1891
+          ]
+        },
+        "node_id": {
+          "dtype": "int32",
+          "shape": [
+            1891
+          ]
+        },
+        "nominal_thickness_mm": {
+          "dtype": "float64",
+          "shape": []
+        },
+        "section_point_id": {
+          "dtype": "int32",
+          "shape": [
+            9
+          ]
+        },
+        "section_weight_current_mm": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            9
+          ]
+        },
+        "section_weight_reference_mm": {
+          "dtype": "float64",
+          "shape": [
+            9
+          ]
+        },
+        "section_z_current_mm": {
+          "dtype": "float64",
+          "shape": [
+            1800,
+            9
+          ]
+        },
+        "section_z_reference_mm": {
+          "dtype": "float64",
+          "shape": [
+            9
+          ]
+        }
+      },
+      "file": "frame_00205.npz",
+      "frame_id": 96,
+      "global_frame": 205,
+      "increment_id": 96,
+      "raw_component_labels": {
+        "LE": [
+          "LE11",
+          "LE22",
+          "LE33",
+          "LE12"
+        ],
+        "PE": [
+          "PE11",
+          "PE22",
+          "PE33",
+          "PE12"
+        ],
+        "PEEQ": [],
+        "S": [
+          "S11",
+          "S22",
+          "S33",
+          "S12"
+        ],
+        "SF": [
+          "SF1",
+          "SF2",
+          "SF6",
+          "SF3",
+          "SF4",
+          "SF5"
+        ],
+        "SM": [
+          "SM2",
+          "SM1",
+          "SM3"
+        ]
+      },
+      "raw_value_roundtrip": "EXACT_PASS",
+      "series": "A",
+      "source_raw_sha256": "ffbd750fcca3779ab5d780d5afd6aa554027a016d0cbff65e8f47a122c7a0f15",
+      "step_name": "LARGE",
+      "strain_is_engineering_tensor": {
+        "LE": true,
+        "PE": true
+      },
+      "thickness_M_SM_relative_L2": 5.243410358802009e-08,
+      "thickness_N_SF_relative_L2": 3.934908803182038e-08,
+      "time": 3.0,
+      "total_w_over_t": 43.35014343261719
+    }
+  ],
+  "note": "Public metadata derived from source companion JSON. Machine-specific source paths omitted; native identifiers and field definitions retained."
+}
