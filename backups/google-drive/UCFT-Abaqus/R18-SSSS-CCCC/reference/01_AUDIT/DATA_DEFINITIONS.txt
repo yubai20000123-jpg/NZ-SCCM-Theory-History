@@ -1,0 +1,55 @@
+Units: mm,N,MPa;Nx,Ny,Nxy N/mm;Mx,My,Mxy N.mm/mm;curvature1/mm;rotationrad.
+Globalx=axial,y=width,z=outofplane. Shell local stress is transformed using
+actual per-frame material basis, stored in all raw fields.
+Steel tension-positive;applied compression P=(leftRF1-rightRF1)/2 positive.
+Delta=leftU1-rightU1;left stationary,rightnegative. Total target40mm.
+Initial coordinates X0 include geometric imperfection. Added displacement=U.
+Current coordinates=X0+U. Totalw=X0z+U3. w/t data distinguish added andtotal.
+SeriesA initialsin²(2pi*x/a)sin²(pi*y/b)*0.1t is identical in eachC/S pair.
+SeriesB initial shape is ownboundaryLBA first mode,maxabs0.1t;SSSS reused.
+Both series retain complete9Simpson section points,weights[1,4,2,4,2,4,2,4,1]/24.
+Current thickness STH multiplies weights,zfractions[-.5..+.5,step.125].
+No contact,concrete,foundation. U2minimal singlecorneranchor identical.
+CCCC:U3four edges0;UR2left/right0;UR1bottom/top0. UR3free.
+SSSS:U3four edges0;UR1/2free. NonloadedU2freeexceptanchor.
+
+All full curves use every saved converged field frame. At sharedstep time,
+duplicate starting frame is removed by exporter;step/frame mapping retained.
+Maximumload is only called confirmedpeak if following true savedframes drop
+atleast2percent. Successfulsolve alone is not peakconfirmation.
+Full spatial fields retain9pointS/LE/PE/PEEQ,SF/SM,U/RF/UR,basis,STH.
+Sourceoriginals remain read-only;seriesBSSSS data are indexed without copy.
+
+Connected width:reference x/y width containing current global absolute peak
+above50or80percent of that peak absoluteheight. Crossings interpolated only
+for geometricwidthmeasurement,not to fabricateequilibrated fieldstates.
+Lobe tracking:centerline signedsegments,nearestprevioussame-sign peak withinb/2;
+newtrack otherwise. TrackIDs permit modechanges;not guaranteedmaterialtracking.
+Small-slope curvature:second derivatives in referencegrid;finite-rotation
+curvature is not claimed. Bandrotationdifference is slopeangle difference.
+Candidateplasticbands:transverseyieldedcoverage>=50percent,stripmeanPEEQ>=
+50percentcurrentmaximum,andPEEQ>1e-8. These thresholds are auditable detection
+rules,not fittedstrengthcoefficientsor proof of a plastichingemechanism.
+Bandrelative shortening:meanU1difference between adjacentboundingcuts.
+Fullthicknessyieldedmeansall9pointsPEEQ>1e-8;not a continuousmaterialproof.
+
+Regionalshares:crest>=80percentlocalcutabsolutepeak;edgesouter10percenteach;
+transitionnotcrestandnotedges;yieldedatcutmask independent. Crest/edges may
+overlap;yieldedmask overlaps. All shares not additive. Current cuttraction
+includes SF4/SF5,actualshellnormal anddeformedcutlength;errorvsendRF retained.
+Referenceprojectedcutintegrals retainedseparately,not exact finite-rotationforce.
+IntrinsicMx and geometricaxialmoment evaluatedseparately aboutnominalz0.
+SF3 is inplanemembraneshear;SF4/SF5 transverse shears. Tensorprojection retains
+xycomponents;don't confuse Nxy with transverseQ.
+
+FULL_MECHANICS.csv plastic_volume_fraction uses currentQ4surfacearea from2x2
+Gaussquadrature times currentSTH times Simpsonsectionweight. The separately
+saved plastic_fraction_reference_projected is the equal-reference-cell
+thicknesspointfraction. full_thickness_area_fraction uses referenceprojected
+area;full_thickness_current_area_fraction uses actualcurrentcurvedarea.
+Older exporter-derived FRAME_HISTORY_FULL.csv fields are retained as traceable
+intermediates;the matchedstudy FULL_MECHANICS definitions are authoritative.
+Matching SAME_DELTA,SAME_ADDED_W_OVER_T and SAME_TOTAL_W_OVER_T differ from OWN_PEAK_RATIO_UP/DOWN.
+All identifynearestsavedrealframe,recordactualvalueandresidual. Unattained
+eventsNOT_AVAILABLE. Sourcefields andnodal/elementIDs preserved inselectedNPZ.
+Pairclouds sharecolorscale;originalstatealignmenterrors remainexplicit.
