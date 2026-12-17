@@ -1,0 +1,33 @@
+{
+  "UHPC": {
+    "rule": "tensor-product Gauss-Legendre",
+    "x_order": 28,
+    "y_order": 28,
+    "z_order": 13,
+    "points": 10192
+  },
+  "shell": {
+    "rule": "each local halfwave segmented; tensor-product Gauss-Legendre",
+    "x_per_halfwave": 16,
+    "y_order": 16,
+    "subplate_points": [
+      1536,
+      1536,
+      1536,
+      1536,
+      1536,
+      3328,
+      3328,
+      3328,
+      3328,
+      3328,
+      3328,
+      3328,
+      3328,
+      3328,
+      3328
+    ],
+    "total_points": 40960
+  },
+  "total_material_points": 51152
+}

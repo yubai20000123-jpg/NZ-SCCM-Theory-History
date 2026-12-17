@@ -1,0 +1,85 @@
+{
+  "case_id": "P7K4M2",
+  "anonymous": true,
+  "case": {
+    "Bc": 1950,
+    "ac": 3510,
+    "tc": 30,
+    "fc": 160,
+    "Ec": 46000,
+    "eps_c0": 0.0036,
+    "fct": 4.8067,
+    "fy": 355,
+    "eta0": 2.438,
+    "upper_shell": {
+      "ts": 10,
+      "widths": [
+        390,
+        390,
+        390,
+        390,
+        390
+      ],
+      "m": [
+        9,
+        9,
+        9,
+        9,
+        9
+      ],
+      "A0": [
+        0.2438,
+        0.2438,
+        0.2438,
+        0.2438,
+        0.2438
+      ]
+    },
+    "lower_shell": {
+      "ts": 7,
+      "widths": [
+        650,
+        650,
+        650
+      ],
+      "m": [
+        5,
+        5,
+        5
+      ],
+      "A0": [
+        1.625,
+        1.625,
+        1.625
+      ]
+    }
+  },
+  "common": {
+    "UHPC": {
+      "nu_c": 0.2,
+      "tension_peak_strain": 0.001,
+      "tension_shape_parameter": 0.4418
+    },
+    "steel": {
+      "E_s": 206000.0,
+      "nu_s": 0.3,
+      "steel_model": "ideal_elastoplastic"
+    },
+    "integration_minimum": {
+      "UHPC_inplane_x": 16,
+      "UHPC_inplane_y": 16,
+      "UHPC_thickness": 7,
+      "shell_transverse_per_subplate": 8,
+      "shell_axial_per_halfwave": 8,
+      "segment_each_halfwave": true
+    },
+    "PBL_independent_force_term": false,
+    "PBL_explicit_spring_energy": false
+  },
+  "units": {
+    "length": "mm",
+    "stress": "MPa",
+    "force": "N"
+  },
+  "source_sha256": "05766f0960874409d774d36463671722bbaffee437fb88352226421596280875"
+}
